@@ -3368,3 +3368,21 @@ Attempt counter starts at 96.
 - Passed the screen: 0. Confirmed on unseen years: 0. Candidates: 0.
 - Totals under version 4: 20360 of 20360 catalogue ideas screened, 284 survivors (439 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
 - Every screened idea is in `lab/screen/log.csv`.
+
+### 2026-11-29 · screen survivor 440 · `mass_index_bulge_hi27_lo26.5.follow.against_trend.ny.stop2_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 4d8283df59). No stated reason.
+- Screen years: 323 trades, profit factor 1.22, t-stat 1.65
+- Confirm years: 201 trades, profit factor 1.13, +18.7R, t-stat 0.79 (needed 3.69); markets 9 of 15; double-cost profit factor 1.07; beats 90% of random entries
+- Failed: profit factor >= 1.15; beats 95% of random entries; t-stat >= 3.69 (bar for survivor 440)
+
+### 2026-11-29 · screen survivor 441 · `mass_index_bulge_hi27_lo26.5.fade.against_trend.ny.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 18efd5a90e). No stated reason.
+- Screen years: 159 trades, profit factor 1.38, t-stat 1.84
+- Confirm years: 131 trades, profit factor 1.05, +4.5R, t-stat 0.24 (needed 3.69); markets 7 of 15; double-cost profit factor 1.00; beats 78% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.69 (bar for survivor 441)
+
+### 2026-11-29 · screen batch · 640 ideas
+- New triggers registered: hook_reversal, mass_index_bulge, pocket_pivot, turn_key.
+- Passed the screen: 2. Confirmed on unseen years: 0. Candidates: 0.
+- Totals under version 4: 21000 of 21000 catalogue ideas screened, 286 survivors (441 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
+- Every screened idea is in `lab/screen/log.csv`.

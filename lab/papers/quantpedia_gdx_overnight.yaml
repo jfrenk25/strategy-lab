@@ -1,0 +1,35 @@
+id: quantpedia_gdx_overnight
+title: "Dangers of Relying on OHLC Prices - the Case of Overnight Drift in GDX ETF"
+authors: "Cyril Dujava (Quantpedia)"
+published: "2025-02-14"      # date of the blog post
+url: "https://quantpedia.com/dangers-of-relying-on-ohlc-prices-the-case-of-overnight-drift-in-gdx-etf/"
+found: "2026-11-29"
+status: cant_test
+market: "GDX, a US-listed fund of gold mining shares (GLD and SPY are looked at more briefly)"
+timeframe: "Daily, held overnight; the fill prices come from 1-minute bars"
+data_needed:
+  - "daily closing-auction prices of GDX"
+  - "1-minute bars of GDX around the New York open, for the 09:31 exit"
+testable_here: false
+why_not: "The rule trades a gold miners fund from the New York close to 09:31 the next morning. The lab holds no fund prices and no 1-minute bars of it; gold itself is a different market."
+missing_data: [etf_prices, one_minute_bars]
+formulas:
+  - name: "Overnight return"
+    definition: "r(d) = P_0931(d) / P_close(d - 1) - 1"
+    variables: "P_close(d - 1): the closing-auction price of day d - 1. P_0931(d): the price one minute after the New York open on day d. The naive version uses the official open of day d in place of P_0931."
+rules:
+  entry_long: "Buy GDX at the close (a market-on-close order), every trading day. There is no signal."
+  entry_short: ""
+  exit: "Sell at 09:31 New York time the next trading day. The naive version sells at the official open."
+  holding_period: "One night"
+reported_results:
+  sample_period: "Not stated for GDX; the GLD part covers about 20 years"
+  markets: "GDX; daily bars from Yahoo Finance for the naive version, 1-minute bars in QuantConnect for the 09:31 version"
+  headline: "Naive version on daily open and close prices: about 30% a year, which the author calls unreachable. Selling at 09:31 instead: 8.58% a year before fees and slippage, largest drawdown 40.7%, yearly volatility 16.9%."
+  costs_included: "No. The 8.58% is stated before fees and slippage."
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "The post is mostly a warning: the official opening price in daily data is often not a price anyone could have traded at, and using it made an overnight rule look three to four times better than it was. That bears on any lab idea that would fill at a session's first print. The rule is not approximated with the lab's gold bars: gold trades nearly round the clock and has no closing auction, and the fund holds mining shares, not gold. Even if the data were here, the rule leaves at a set time, which the lab's engines cannot do. No loser is named."

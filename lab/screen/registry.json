@@ -1207,5 +1207,62 @@
   ],
   "timed": false,
   "universe": "fifteen"
+ },
+ {
+  "name": "hook_reversal",
+  "hash": "0b90dc022b4a",
+  "added": "2026-11-29",
+  "source": "T. Bulkowski, \"Hook Reversal, Uptrend\" and \"Hook Reversal, Downtrend\", https://www.thepatternsite.com/HRU.html and https://thepatternsite.com/HRD.html",
+  "summary": "An inside bar after a five-bar run: -1 when the run was up and the bar opens in the top quarter of its range and closes in the bottom quarter; +1 when the run was down and it opens in the bottom quarter and closes in the top quarter.",
+  "variants": [
+   {
+    "edge": 0.25
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
+ },
+ {
+  "name": "mass_index_bulge",
+  "hash": "438a1c5a39b5",
+  "added": "2026-11-29",
+  "source": "D. Dorsey, Mass Index (1992), as described at https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/mass-index and https://en.wikipedia.org/wiki/Mass_index",
+  "summary": "When the Mass Index (25-bar sum of the 9-bar average range over its own 9-bar average) falls back below lo after having been above hi: -1 if the 9-bar average close is above its level 9 bars ago, +1 if below.",
+  "variants": [
+   {
+    "hi": 27.0,
+    "lo": 26.5
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
+ },
+ {
+  "name": "pocket_pivot",
+  "hash": "9bf02c6ad7f0",
+  "added": "2026-11-29",
+  "source": "G. Morales and C. Kacher, \"Trade Like an O'Neil Disciple\", 2010, as described at https://chartmill.com/documentation/technical-analysis/indicators/36-Pocket-Pivots",
+  "summary": "+1 on an up-close bar that rises off or through its n-bar average of closes on more volume than any down-close bar of the n bars before; -1 for the mirror image.",
+  "variants": [
+   {
+    "n": 10
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
+ },
+ {
+  "name": "turn_key",
+  "hash": "713c07262802",
+  "added": "2026-11-29",
+  "source": "T. Bulkowski, \"Bulkowski on the Bullish Turn-Key Pattern\", https://www.thepatternsite.com/TurnkeyBull.html",
+  "summary": "+1 when bar 2 has a lower low and higher close than bar 1, bar 3 a higher high and a close between those two closes, and this bar a lower low and higher close than bar 3; -1 for the mirror image.",
+  "variants": [
+   {
+    "strict": 0
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
  }
 ]

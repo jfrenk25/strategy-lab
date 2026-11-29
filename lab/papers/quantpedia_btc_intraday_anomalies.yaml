@@ -1,0 +1,34 @@
+id: quantpedia_btc_intraday_anomalies
+title: "Are There Seasonal Intraday or Overnight Anomalies in Bitcoin?"
+authors: "Matus Padysak, Radovan Vojtko (Quantpedia)"
+published: "2022-02-18"      # date of the blog post
+url: "https://quantpedia.com/are-there-seasonal-intraday-or-overnight-anomalies-in-bitcoin/"
+found: "2026-11-29"
+status: extracted
+market: "Bitcoin against the US dollar (hourly prices from the Gemini exchange)"
+timeframe: "1-hour bars in UTC; one trade a day, held two hours"
+data_needed:
+  - "1-hour bars of bitcoin, time-stamped in UTC"
+testable_here: true
+why_not: ""
+missing_data: []
+formulas:
+  - name: "Hourly return"
+    definition: "r(h) = P(h + 1) / P(h) - 1"
+    variables: "P(h): bitcoin price at UTC hour h. The post's own return formula is an image and was not read; this is the plain hourly return its text describes. The rule uses no other quantity."
+rules:
+  entry_long: "Buy bitcoin at 21:00 UTC, every day."
+  entry_short: ""
+  exit: "Sell at 23:00 UTC the same day."
+  holding_period: "Two hours a day (the 21:00 and 22:00 UTC bars)"
+reported_results:
+  sample_period: "9 October 2015 to 3 February 2022"
+  markets: "Bitcoin, Gemini hourly data"
+  headline: "33% a year with 20.93% yearly volatility and a largest drawdown of 22.45%, by the authors' count. The strongest hours were 22:00 and 23:00 UTC and the weakest 03:00 and 04:00. No Sharpe ratio is given."
+  costs_included: "No costs are mentioned"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: pending
+may_stop_working: ""
+notes: "Not coded. The lab holds 1-hour bitcoin bars in UTC, but the rule enters and leaves at set clock times. Signal mode leaves only by an ATR stop or target and position mode holds daily bars, so neither engine can run it as written; it would need its own registered study with a time exit and Jeff's go-ahead, like jrfm_19_9_692 and quantpedia_lunch_effect. One round trip a day in bitcoin costs 0.13% at the lab's table, about 47% a year, against the 33% a year the post reports before costs, so on the post's own figure the rule would not cover the lab's costs. The two hours were picked on the same sample they are shown on. The post points out that the big stock exchanges are shut in those hours but names no loser. This is the same rule as three entries already in seen.csv (quantpedia_btc_overnight_seasonality, notp1ssed_btc_hourly_seasonality, and the 2023 follow-up quantpedia_btc_seasonality_2023); the notp1ssed author's own shuffle test of it gave p 0.42. The page states New York stock hours in UTC two different ways (15:00 and 14:30); the rule does not depend on it. A single clock hour is the built-in clock trigger, so no trigger was written."

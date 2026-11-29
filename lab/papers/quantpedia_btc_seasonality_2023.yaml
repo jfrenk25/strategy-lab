@@ -1,0 +1,40 @@
+id: quantpedia_btc_seasonality_2023
+title: "The Seasonality of Bitcoin"
+authors: "Quantpedia (no author named on the page)"
+published: "2023-09-13"      # date of the blog post
+url: "https://quantpedia.com/the-seasonality-of-bitcoin/"
+found: "2026-11-29"
+status: extracted
+market: "Bitcoin against the US dollar (hourly prices from the Gemini exchange)"
+timeframe: "1-hour bars in UTC; at most one trade a day, held two hours"
+data_needed:
+  - "1-hour bars of bitcoin, time-stamped in UTC, with a year of history before the first trade for the volatility median"
+testable_here: true
+why_not: ""
+missing_data: []
+formulas:
+  - name: "30-day volatility"
+    definition: "V(d) = standard deviation of hourly returns over the 30 days before day d"
+    variables: "Measured at 00:00 UTC of day d from hourly returns. Whether it is annualised is not stated and does not matter for the comparison below."
+  - name: "High-volatility day"
+    definition: "high(d) = 1 if V(d) > median of V over the 365 days before d, else 0"
+    variables: "A rolling one-year median of the 30-day volatility. The flag is set at 00:00 UTC and holds for the next 24 hours."
+  - name: "Uptrend day (a second variant)"
+    definition: "up(d) = 1 if price at 00:00 UTC > its N-day moving average, N in 10, 20, 50, 200"
+    variables: "Daily bars taken at 00:00 UTC. The post shows this variant's results only in images, which were not read."
+rules:
+  entry_long: "Base rule: buy bitcoin at 21:00 UTC every day. Best variant by the post's own count: buy at 21:00 UTC only on days flagged high-volatility at 00:00 UTC."
+  entry_short: ""
+  exit: "Sell at 23:00 UTC the same day."
+  holding_period: "Two hours"
+reported_results:
+  sample_period: "9 October 2015 to 30 June 2023"
+  markets: "Bitcoin, Gemini hourly data"
+  headline: "Base rule: 40.64% a year, largest drawdown 22.7%, Calmar ratio 1.79. High-volatility variant: 37.26% a year, largest drawdown 18.87%, Calmar 1.97 in the text and 1.96 in the conclusion. No Sharpe ratio is given."
+  costs_included: "No costs are mentioned"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: pending
+may_stop_working: ""
+notes: "Not coded. The follow-up to quantpedia_btc_intraday_anomalies (same clock rule, a longer sample and three filters). The lab holds the data but neither engine has an exit at a set time, so it would need its own registered study and Jeff's go-ahead; if one is ever written, the base rule and the high-volatility variant are the two versions the post states in full. A daily round trip in bitcoin costs about 47% a year at the lab's table, more than the 40.64% a year the post reports before costs; the high-volatility variant trades on about half the days, which halves the cost and leaves the question open. The filters were chosen on the same sample as the hours. The weekday split and the moving-average variant have their numbers in images that were not read. No loser is named."
