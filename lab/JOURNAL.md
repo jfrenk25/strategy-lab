@@ -3458,3 +3458,17 @@ Attempt counter starts at 96.
   - The three `fair_value_gap` ideas were the worst (profit factors 0.67, 0.74, 0.86): on futures the quiet Asian hours they trade in are quieter than on the CFD.
   - Dry run on shuffled prices before the real run: every idea lost, profit factors 0.78 to 0.99. With no edge, costs alone put an idea at about 0.9 on these years, because hourly ranges were smaller than in 2021 to 2026 and the cost is a larger share of the stop.
   - Read: what the watched ideas showed on 2024 to 2026 was not there in the eleven years before. That is what luck among 21,000 tries looks like. The forward watch goes on, as the rules say, but nothing on it should be expected to pass.
+
+### 2026-11-29 · study 13 · five clock rules with their sources' own exits · 0 of 5 pass
+- Rules: "Study 13" in `LAB_RULES.md`, pushed in commit 97061bd before the run. Each rule is judged only on bars from after its source was published. Lab 1-hour bars, costs from `costs.py`, no stops. Needed: 100 trades, t-stat 2.33, profit factor 1.15, above zero at double cost.
+- `btc_2123` (buy bitcoin 21:00 UTC, sell 23:00; Quantpedia, February 2022) · REJECT: from 2022-02-19, 1,735 trades, average -0.079% a trade after costs, profit factor 0.71, t-stat -4.59. Before costs +0.051% a trade, t-stat +2.94. By year before costs: 2022 -0.003%, 2023 +0.065%, 2024 +0.109%, 2025 +0.084%, 2026 -0.015%.
+- `btc_2123_highvol` (the same on high-volatility days; Quantpedia, September 2023) · REJECT: from 2023-09-14, 603 trades, -0.070% after costs, profit factor 0.76, t -2.31. Before costs +0.060%, t +2.00.
+- `spx_lunch` (short the S&P 500 11:00 to 12:00 New York, long 12:00 to 14:00; Quantpedia, August 2024) · REJECT: from 2024-08-22, 1,138 trades, +0.001% after costs, profit factor 1.01, t +0.06. Before costs +0.011%, t +0.93. On the lab's bars inside the post's own sample (2021 to mid 2024) it lost 0.011% a trade before costs, so the lab's CFD bars do not reproduce the post.
+- `btc_sessions` (12-hour sessions, against the same session a day before; Wu and Pinsky) · REJECT: 2026, 645 sessions, -0.109% after costs, t -1.74; before costs -0.038%. On 2021 to 2025, inside the paper's sample, +0.113% a session before costs.
+- `eth_sessions` (long nights, reversal days; same paper) · REJECT: 2026, 645 sessions, -0.092% after costs, t -1.11; before costs -0.016%. Inside the paper's sample +0.146% a session before costs.
+- Checks on made-up prices before the run (`--check`, `--dryrun`): bar times in winter and summer, the volatility flag against a slow version that sees only earlier bars, session positions and costs against a plain loop, and no change in past positions when later prices are changed. With no edge every rule was a reject.
+- Notes, written after the run:
+  - The bitcoin 21:00 to 23:00 hours are the one thing in this lab so far that held up on unseen bars before costs: +0.051% a trade on 1,735 days after publication, t 2.94, against a bar of 2.33 for five rules. It lost after costs because a daily round trip costs 0.13% at the lab's table. Break-even is about 0.025% per side.
+  - That is not a tradable result here. It would be one only for someone paying well under 0.025% a side, and it was flat or negative in 2022 and 2026. The two bitcoin rules are one effect, not two.
+  - Both session rules from the Wu and Pinsky paper lost before costs in their first year after the sample. They were the best of 300 on the paper's data.
+  - The lunch pattern is not in the lab's S&P 500 bars, in or out of the post's sample.
