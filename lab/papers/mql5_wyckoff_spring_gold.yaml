@@ -1,0 +1,41 @@
+id: mql5_wyckoff_spring_gold
+title: "I Tested the Wyckoff Spring on 17 Years of Gold Data. Here Is What Happened."
+authors: "Muhammad Karman Kadir (MQL5 traders' blog)"
+published: "2026-11-30"      # date of the blog post
+url: "https://www.mql5.com/en/blogs/post/782618"
+found: "2026-11-30"
+status: extracted
+market: "Gold against the US dollar (XAUUSD)"
+timeframe: "1-hour, 4-hour and daily bars; a trade ends at its stop, its target or after about one range length in bars"
+data_needed:
+  - "open, high, low, close and tick volume of gold on 1-hour bars (4-hour and daily bars can be built from them)"
+  - "history from 2010 for the author's own split (chosen on 2010 to 2017, checked on 2018 to 2026)"
+testable_here: true
+why_not: ""
+missing_data: []
+formulas:
+  - name: "Range"
+    definition: "Range high = highest high of the last N bars, range low = lowest low of the last N bars, N = 20, 40 or 80. The range counts only if its width is at most 4, 6 or 10 ATR and it is flat: the close has drifted by no more than half the width."
+    variables: "ATR: average true range; its length is not given. How the drift is measured is not given."
+  - name: "Spring (long) and upthrust (short)"
+    definition: "Spring: the bar's low goes below the range low by at most 0.5 or 1 ATR and the bar closes back inside the range. Upthrust: the mirror image at the range high."
+    variables: ""
+  - name: "Volume filter (three versions)"
+    definition: "None; low volume (the bar's tick volume below the range's average); or climax (above 1.5 times the average)."
+    variables: "The averaging window is not given."
+rules:
+  entry_long: "After a spring, buy at the next bar's open."
+  entry_short: "After an upthrust, sell at the next bar's open."
+  exit: "Stop just beyond the poke, at least 0.3 ATR from the entry. Target at the opposite side of the range, or at twice the risk. Time exit after about the range length in bars."
+  holding_period: "Up to about N bars"
+reported_results:
+  sample_period: "2010 to 2017 for choosing, 2018 to 2026 as the check; 324 combinations"
+  markets: "Gold, 1-hour, 4-hour and daily bars, real spread paid, stop assumed first when stop and target fall in one bar"
+  headline: "No edge. On 1-hour and 4-hour bars the median combination made -0.07R a trade in the check years, and 50 of 161 were above zero. The best 4-hour setting of the first period (+0.23R) made -0.27R afterwards. Daily bars gave about 3 trades a year and a sign that changed with the target."
+  costs_included: "Spread yes; commission not stated"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: pending
+may_stop_working: ""
+notes: "Not coded, and not made a trigger. (1) The event is a poke through the edge of a range that closes back inside: the lab's built-in sweep trigger, already screened on fifteen markets with nothing confirmed, and a class these notes close (studies 6, 7, 8 and the built-in). The flat-range and volume conditions are filters on top of it. (2) The exits are the rule's own (stop beyond the poke, target at the far side of the range, time exit), which the signal engine does not have. (3) The ATR length, the stop buffer, the drift measure and the volume window are not given, so a coded version would rest on the lab's guesses. (4) The author's own honest test already says what the lab would expect: nothing out of sample after the spread. The lab reads gold only from April 2021, so the author's 2010 to 2017 selection period could not be repeated here in any case. Only the helper's account of the post was read, in its own words."

@@ -1,0 +1,41 @@
+id: arxiv_2105_14194
+title: "Constraint-Based Inference of Heuristics for Foreign Exchange Trade Model Optimization"
+authors: "Nikolay Ivanov, Qiben Yan"
+published: "2021-05-29"      # from the arXiv number (May 2021); the day is not on the page read
+url: "https://arxiv.org/abs/2105.14194"
+found: "2026-11-30"
+status: extracted
+market: "EURUSD, USDJPY and EURJPY"
+timeframe: "Six bar sizes from 1 hour to 1 day; a trade lasts until a fixed stop or target in pips is hit"
+data_needed:
+  - "open and close of each bar for the three pairs (Dukascopy), ten years"
+  - "a way to fill stops and targets a few pips from the entry, which needs prices inside the bar"
+testable_here: true
+why_not: ""
+missing_data: []
+formulas:
+  - name: "Reversal rule (h2, the paper's best)"
+    definition: "At the close of a bar: if close C > open O, sell; otherwise buy."
+    variables: "O, C: the open and close of the bar that just ended."
+  - name: "Continuation rule (h1)"
+    definition: "At the close of a bar: if C > O, buy; otherwise sell."
+    variables: ""
+  - name: "Exit"
+    definition: "Take profit TP pips from the entry, stop loss SL pips from the entry, each searched from 3 to 50 pips (2,209 pairs of values). Spread fixed at 2.0 pips."
+    variables: "Best case reported: EURJPY, 1-hour bars, reversal rule, TP = 3 pips, SL = 14 pips."
+rules:
+  entry_long: "Reversal rule: when no trade is open and the bar that just closed fell (close at or below open), buy."
+  entry_short: "Reversal rule: when no trade is open and the bar that just closed rose, sell."
+  exit: "Fixed take profit or stop loss in pips. Whether they fill inside the bar or at a close is not stated."
+  holding_period: "Until the stop or target is hit; one trade at a time"
+reported_results:
+  sample_period: "Ten years of Dukascopy bars; the dates are not given"
+  markets: "EURUSD, USDJPY, EURJPY"
+  headline: "Best setting (EURJPY, 1-hour, reversal, TP 3, SL 14): 432,192 pips in ten years, about 118 pips a day. Averaged over the best cases the reversal rule made about 186,869 pips and the continuation rule lost about 10,574."
+  costs_included: "A fixed 2-pip spread only; no commission or slippage"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: pending
+may_stop_working: ""
+notes: "Not coded. The lab holds 1-hour bars for EURJPY, EURUSD and USDJPY, so the entry could be computed, but the rule cannot be run as written and was not bent to fit. (1) The exit is a fixed target and stop in pips (3 and 14 for the headline); the lab's signal engine exits at 2 or 3 ATR with a target of 1.5 or 2.5 times the stop, which would be a different rule. (2) A 3-pip target is smaller than one 1-hour bar's range, so the result rests on how fills inside the bar are assumed. The paper does not say, and 1-hour bars cannot settle it. A real EURJPY spread plus commission is about the size of the target. (3) The headline is the best of 2,209 settings, 3 pairs, 6 bar sizes and 2 rules, picked and reported on the same ten years with no held-out period. 118 pips a day from a 3-pip target needs about 40 net winners a day with one trade open at a time, so trades must open and close inside one bar at an assumed price. The authors name no loser and give no reason. A test would need its own registered study on 1-minute or tick data with real spreads, and Jeff's go-ahead."

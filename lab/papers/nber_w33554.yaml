@@ -1,0 +1,45 @@
+id: nber_w33554
+title: "The Unintended Consequences of Rebalancing"
+authors: "Campbell R. Harvey, Michele G. Mazzoleni, Alessandro Melone"
+published: "2025-03-01"      # NBER working paper 33554, March 2025; the version read is the revision of January 2026
+url: "https://www.nber.org/system/files/working_papers/w33554/w33554.pdf"
+found: "2026-11-30"
+status: cant_test
+market: "S&P 500 E-mini futures against 10-year US Treasury note futures"
+timeframe: "Daily closes; the position set from one day's data earns the next day's return"
+data_needed:
+  - "daily returns of S&P 500 futures"
+  - "daily returns of 10-year US Treasury note futures"
+  - "history from September 1997 to follow the simulated 60/40 fund the way the paper does"
+testable_here: false
+why_not: "Both signals are the drift of a stock and bond fund away from 60/40, so the rule needs a bond series: the lab has no Treasury futures or any other bond market. The trade itself is stocks against bonds, and the lab cannot hold the bond side."
+missing_data: [treasury_futures, longer_history]
+formulas:
+  - name: "Drifting equity weight"
+    definition: "w(t+1) = w(t) x (1 + R_SP) / [ w(t) x (1 + R_SP) + (1 - w(t)) x (1 + R_10Y) ], starting from w = 60%"
+    variables: "w: share of a simulated fund held in stocks. R_SP: the day's return of S&P 500 futures. R_10Y: the day's return of 10-year Treasury note futures."
+  - name: "Threshold signal"
+    definition: "w - 60%, for a fund that goes back to 60/40 only when the drift reaches a band delta; the paper averages over bands from 0% to 2.5% in steps of 0.1%"
+    variables: "delta: how far the weight may drift before the fund rebalances."
+  - name: "Calendar signal"
+    definition: "w - 60%, for a fund that goes back to 60/40 on the last business day of each month"
+    variables: ""
+  - name: "Strategy return"
+    definition: "(R_SP - R_10Y on day t+1) x weight(t), where weight is the equal average of a modified Threshold signal and a modified Calendar signal"
+    variables: "Modified Threshold: the signal rescaled (a 1.5% figure is involved) and multiplied by -1. Modified Calendar: in the last five trading days of the month, the sign of minus the Calendar signal; on the first business day of the month, the sign of the Calendar signal a few days earlier; zero on other days."
+rules:
+  entry_long: "When the simulated fund holds too little in stocks (weight under 60%), be long S&P 500 futures and short Treasury futures for the next day: funds are expected to buy stocks."
+  entry_short: "When the fund holds too much in stocks, be short S&P 500 futures and long Treasury futures for the next day."
+  exit: "The position is reset every day from that day's signals. The calendar leg is active only in the last five trading days of a month, and the other way round on the first business day of the next month."
+  holding_period: "One day at a time"
+reported_results:
+  sample_period: "10 September 1997 to 17 March 2023 (6,226 days)"
+  markets: "S&P 500 futures and 10-year Treasury note futures (nearest contracts, rolled before expiry)"
+  headline: "10.20% a year above cash at 9.17% volatility, Sharpe 1.11, before costs; alphas of about 9.5% a year against standard factor models. Sharpe 0.90 when September 2008 to March 2009 and March 2020 are left out. In the regressions, stocks overweight by one standard deviation goes with about 17 to 20 basis points lower stock-minus-bond return the next day."
+  costs_included: "No for the headline. The authors say the Sharpe stays near 1 after costs taken from an earlier paper; the cost inputs are not shown."
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "The first half of the paper (signals and regressions) was read word for word; the trading section and its table came back from the reader only as a summary, so the modified signals above are less certain than the rest. Unclear in what was read: the exact form of the 1.5% rescaling, which band delta the strategy itself uses, what the first-business-day rule means exactly, the time of day of the trade (a 3:30 pm price appears only as a side check), and whether the five-day window and the rescaling were chosen on the same sample. The authors do name the loser: pension funds and other large funds that rebalance on a calendar or at a fixed band, at a cost they put at about 16 billion dollars a year. The paper is public and widely read since March 2025, so the effect may already be traded away; the paper shows no result after its publication. To test it the lab would need daily 10-year Treasury note futures; with those, the S&P 500 side is on hand. Following these notes, look for evidence from after March 2023 before asking Jeff for data."

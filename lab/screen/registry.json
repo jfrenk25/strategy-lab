@@ -1279,5 +1279,19 @@
   ],
   "timed": false,
   "universe": "fifteen"
+ },
+ {
+  "name": "three_bar",
+  "hash": "771ca07130c1",
+  "added": "2026-11-30",
+  "source": "T. Bulkowski, \"3-Bar\", https://thepatternsite.com/3Bar.html",
+  "summary": "+1 when bar 1 closed below the close before it, bar 2 made a low under bar 1's and this bar's lows, and this bar closes above both earlier highs; -1 for the mirror image.",
+  "variants": [
+   {
+    "mirror": 1
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
  }
 ]

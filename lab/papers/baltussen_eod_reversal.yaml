@@ -1,0 +1,41 @@
+id: baltussen_eod_reversal
+title: "End-of-Day Reversal"
+authors: "Guido Baltussen, Zhi Da, Amar Soebhag"
+published: "2026-09-01"      # the draft read is dated September 2026; no earlier version date was seen
+url: "https://academicweb.nd.edu/~zda/EOD.pdf"
+found: "2026-11-30"
+status: cant_test
+market: "US common stocks (NYSE, AMEX, NASDAQ), ranked against each other"
+timeframe: "Signal measured at 15:00 New York time, trade from 15:30 to the 16:00 close, every day"
+data_needed:
+  - "intraday trade prices of several thousand single US stocks (the paper uses TAQ), at least at 15:00, 15:30 and 16:00"
+  - "previous-day closes, market capitalisation and share data for filters and weights"
+testable_here: false
+why_not: "The rule ranks thousands of single stocks against each other and trades a half-hour window. The lab has no single stocks and no bars shorter than 1 hour."
+missing_data: [intraday_stock_prices, daily_stock_prices, bars_under_1h]
+formulas:
+  - name: "Return until 15:00 (ROD3)"
+    definition: "ROD3 = P(15:00 on day t) / P(close of day t-1) - 1"
+    variables: "P: the stock's price. The half-hour from 15:00 to 15:30 is skipped on purpose."
+  - name: "Last half-hour return (LH)"
+    definition: "LH = P(close of day t) / P(15:30 on day t) - 1"
+    variables: ""
+  - name: "Regression"
+    definition: "LH = delta x ROD3 + controls + error, with date and firm fixed effects, weighted by the previous day's market value"
+    variables: "delta is negative: a lower return until 15:00 goes with a higher last half-hour return. The effect is much stronger after falls than after rises."
+rules:
+  entry_long: "At 15:30 buy the group of stocks with the lowest ROD3 (quintiles in the main table, deciles elsewhere)."
+  entry_short: "At 15:30 sell short the group with the highest ROD3."
+  exit: "At the 16:00 close the same day."
+  holding_period: "30 minutes"
+reported_results:
+  sample_period: "January 1993 to December 2024"
+  markets: "US common stocks above the 10th NYSE size percentile, price of 5 dollars or more"
+  headline: "Low minus high: 3.55 basis points a day value-weighted (t 11.05) and 5.81 equal-weighted (t 17.75), before costs; about 8.9% and 14.6% a year by the authors' annualising."
+  costs_included: "No. The authors say the strategy may not be exploitable after costs."
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "The first part of the paper was read word for word; the later tables came back from the reader as a summary. The paper states the rule as a sort, not as a formal strategy: the sizing of the two legs is not spelled out. One table is said to define ROD3 as ending at 15:30, which conflicts with the 15:00 definition in the text; not resolved. The authors' explanation: retail buyers buy the day's losers near the close and short sellers step back, so the losers are those who sold the fallen stocks earlier in the afternoon. A long-short return of 3.5 to 5.8 basis points a day is smaller than a round trip in most single stocks. No result after publication exists yet. Related paper already in the lab: arxiv_2611_09286 (last-half-hour reversal across S&P 500 stocks), also cant_test."

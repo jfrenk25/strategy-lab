@@ -3530,3 +3530,9 @@ Attempt counter starts at 96.
 - With an extra 0.01% of price a night for a CFD's financing markup: 1-Step 8%, 19%, 26%, 47%. With 0.02%: 6%, 16%, 22%, 35%. The markup FTMO charges on the Nasdaq contract is not known.
 - Read: under the firm's actual rules the stopped overnight rule is no better than a capped coin flip inside two or three months (about 20% to 29% against about 31%). Its only advantage shows with no deadline at small size: about one pass in two. FTMO's 1-Step has no time limit, so the deadline is Jeff's own, not the firm's.
 - The replay logic was read through but has no check on made-up prices. Treat its figures as rough.
+
+### 2026-11-30 · screen batch · 160 ideas
+- New triggers registered: three_bar.
+- Passed the screen: 0. Confirmed on unseen years: 0. Candidates: 0.
+- Totals under version 4: 21320 of 21320 catalogue ideas screened, 286 survivors (441 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
+- Every screened idea is in `lab/screen/log.csv`.
