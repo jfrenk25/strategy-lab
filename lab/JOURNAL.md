@@ -3472,3 +3472,9 @@ Attempt counter starts at 96.
   - That is not a tradable result here. It would be one only for someone paying well under 0.025% a side, and it was flat or negative in 2022 and 2026. The two bitcoin rules are one effect, not two.
   - Both session rules from the Wu and Pinsky paper lost before costs in their first year after the sample. They were the best of 300 on the paper's data.
   - The lunch pattern is not in the lab's S&P 500 bars, in or out of the post's sample.
+
+### 2026-11-29 · screen batch · 160 ideas
+- New triggers registered: vwma_vortex.
+- Passed the screen: 0. Confirmed on unseen years: 0. Candidates: 0.
+- Totals under version 4: 21160 of 21160 catalogue ideas screened, 286 survivors (441 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
+- Every screened idea is in `lab/screen/log.csv`.

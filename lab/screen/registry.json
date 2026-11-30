@@ -1264,5 +1264,20 @@
   ],
   "timed": false,
   "universe": "fifteen"
+ },
+ {
+  "name": "vwma_vortex",
+  "hash": "2fce7cc2b2d8",
+  "added": "2026-11-29",
+  "source": "@joinfingrad on X, \"Trading with VWMA & Vortex Indicator\" (Fingrad infographic), screenshot from Jeff, 2026-11-29; Vortex indicator: Botes and Siepman, 2010",
+  "summary": "+1 when +VI crosses above -VI on a bar that closes above its volume-weighted moving average; -1 when +VI crosses below -VI on a bar that closes below it.",
+  "variants": [
+   {
+    "vwma": 20,
+    "vortex": 14
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
  }
 ]
