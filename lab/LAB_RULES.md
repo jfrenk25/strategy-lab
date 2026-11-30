@@ -994,3 +994,34 @@ One post, one fixed rule, three reported variants. Code: `lab/intraday/vwap_pull
 - A 20-point stop was about 0.15% of price in 2021 and about 0.08% in 2026, so the same rule is tighter now than at the start of the file.
 - Stops are filled at the stop price. A real stop in a fast minute fills worse.
 - This study runs once.
+
+## Long-history test: the watched ideas on futures from 2010 to 2021 (written November 29, 2026, before any idea was run on these bars)
+A one-time check, like the new-market test. It asks one question: did the rule work in the eleven years before the lab's own data begins? Code: `lab/longhistory.py`. Jeff approved these rules on November 29, 2026.
+
+- Who: the 44 ideas on the forward watch on November 29, 2026. Their parts are frozen.
+- Data: hourly bars of ten CME futures from Databento, front contract chosen on the day before's volume: NQ (NAS100), ES (SPX500), YM (USA30), GC (XAUUSD), CL (USOIL), 6E (EURUSD), 6B (GBPUSD), 6A (AUDUSD), 6J (USDJPY), 6C (USDCAD). Trades entered from June 7, 2010 to April 20, 2021.
+- Rolls: at each change of contract every earlier price is multiplied by the ratio of the new contract's close to the old contract's close in the last hour both traded before the change. A trade held through a roll then earns the real move, not the jump between contracts. Volume is not adjusted.
+- The yen and Canadian dollar futures are quoted the other way round. Their prices are turned over (1 / price, high and low swapped) so they read as USDJPY and USDCAD.
+- Engine: the screen's own code, unchanged. Fills, exits, the six-bar cooldown, the regime and session filters (UTC hours) are as everywhere else in the lab.
+- Costs: the table in `costs.py`, per lab market. One run per idea. No second run, no changed parts, no dropped markets.
+- All must hold:
+  1. At least 150 trades.
+  2. Profit factor of 1.15 or more.
+  3. Profit factor above 1.0 with costs doubled.
+  4. Profitable in at least 5 of the 10 markets.
+  5. Beats 95% of 1,000 random-entry runs with the same trade count, sides and exits.
+  6. t-stat of 3.05 or more (the normal quantile at 1 - 0.05 / 44, for 44 ideas tested).
+- An idea that passes is a CANDIDATE. It stays on the forward watch, which is still the last gate before the account-fit check. An idea that fails stays on the forward watch too, marked as failed here. Nothing is removed.
+- Also reported for every idea, without changing a verdict: the result per market and per year (years start April 21, as in the rest of the lab).
+
+### What has been seen
+- The futures file was imported and checked on November 29, 2026: price ranges, the largest hourly moves, the roll dates, and gold's future against the lab's own gold bars (hourly-return correlation 0.989). No trigger, idea or trade was computed on it.
+- The 44 ideas were found on the lab's bars from April 2021 on. None has seen a bar from before April 21, 2021. The 12 oldest also failed the new-market test.
+
+### What this test cannot say
+- Costs are today's. Spreads were wider in 2010 to 2021, so the table is generous to the ideas.
+- Eight ideas use volume in their trigger (`a158_corr`, `a158_vsumd`, `alpha007`, `alpha052`, `cmf_extreme`, `gtja118_open_reach`). They were found on CFD quote volume and run here on exchange volume, so for them this is a slightly different rule. They are judged as registered and marked in the results.
+- Bitcoin, ether, the DAX and the two yen crosses are not in the test. An idea that earned its screen result there has less to show here.
+- A future is not the CFD the ideas were found on: it sits a little away in price and its quiet hours are quieter. The roll adjustment is exact only at the roll hour.
+- A pass is eleven unseen years on ten markets, which is far more than the two confirm years. It is still not proof: 44 ideas are tried, and the bar of 3.05 allows about one false pass in twenty such tests.
+- A fail means the rule did not work on these markets before 2021. The forward watch goes on either way.
