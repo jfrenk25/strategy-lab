@@ -1,0 +1,118 @@
+{
+ "study": 15,
+ "period": "2010-06-07 to 2021-04-21 (exclusive)",
+ "stats": {
+  "trades": 2659,
+  "avg_pct": 0.008786360490890516,
+  "t": 0.6320275344775321,
+  "pf": 1.0355324092500515,
+  "win_rate": 0.5054531778864235,
+  "avg_pct_before_costs": 0.020786360490890533,
+  "avg_pct_double_cost": -0.0032136395091094836,
+  "total_pct": 23.362932545277886,
+  "worst_pct": -4.449733867261862,
+  "largest_fall_pct": -53.49069093320825
+ },
+ "night_vs_day": {
+  "share_of_resamples_night_better_pct": 91.3,
+  "night_mean_over_variance": 4.044958588838673,
+  "day_mean_over_variance": -1.5816900702659438,
+  "avg_day_part_pct": -0.007511792430995013
+ },
+ "checks": {
+  "at least 100 nights": true,
+  "average above zero with t-stat >= 1.96": false,
+  "profit factor >= 1.15": false,
+  "average above zero at double cost": false,
+  "night pays more per unit of risk than the day part (95% of resamples)": false
+ },
+ "verdict": "REJECT",
+ "years": {
+  "2010": {
+   "trades": 143,
+   "avg_pct": 0.0899447780276741,
+   "avg_pct_before_costs": 0.10194477802767411,
+   "total_pct": 12.862103257957397
+  },
+  "2011": {
+   "trades": 246,
+   "avg_pct": 0.05504255476268854,
+   "avg_pct_before_costs": 0.06704255476268853,
+   "total_pct": 13.54046847162138
+  },
+  "2012": {
+   "trades": 244,
+   "avg_pct": -0.044547436672370384,
+   "avg_pct_before_costs": -0.03254743667237038,
+   "total_pct": -10.869574548058374
+  },
+  "2013": {
+   "trades": 245,
+   "avg_pct": -0.07935943063672996,
+   "avg_pct_before_costs": -0.06735943063672994,
+   "total_pct": -19.44306050599884
+  },
+  "2014": {
+   "trades": 240,
+   "avg_pct": -0.02022925974462076,
+   "avg_pct_before_costs": -0.008229259744620734,
+   "total_pct": -4.855022338708983
+  },
+  "2015": {
+   "trades": 245,
+   "avg_pct": -0.04142417303987194,
+   "avg_pct_before_costs": -0.029424173039871937,
+   "total_pct": -10.148922394768626
+  },
+  "2016": {
+   "trades": 246,
+   "avg_pct": 0.06604094059357148,
+   "avg_pct_before_costs": 0.0780409405935715,
+   "total_pct": 16.246071386018585
+  },
+  "2017": {
+   "trades": 245,
+   "avg_pct": 0.006253281419882951,
+   "avg_pct_before_costs": 0.018253281419882954,
+   "total_pct": 1.532053947871323
+  },
+  "2018": {
+   "trades": 245,
+   "avg_pct": -0.00010441743046962318,
+   "avg_pct_before_costs": 0.011895582569530392,
+   "total_pct": -0.025582270465057677
+  },
+  "2019": {
+   "trades": 245,
+   "avg_pct": 0.027928698227098304,
+   "avg_pct_before_costs": 0.03992869822709832,
+   "total_pct": 6.8425310656390845
+  },
+  "2020": {
+   "trades": 244,
+   "avg_pct": 0.09398747461930534,
+   "avg_pct_before_costs": 0.10598747461930534,
+   "total_pct": 22.932943807110505
+  },
+  "2021": {
+   "trades": 71,
+   "avg_pct": -0.07395883567521824,
+   "avg_pct_before_costs": -0.06195883567521822,
+   "total_pct": -5.251077332940496
+  }
+ },
+ "exit_at_1000_reported_only": {
+  "trades": 2658,
+  "avg_pct": -0.008929052369363082,
+  "t": -0.5859184184218909,
+  "pf": 0.9683934948001118,
+  "win_rate": 0.5003762227238525,
+  "avg_pct_before_costs": 0.0030709476306369286,
+  "avg_pct_double_cost": -0.020929052369363092,
+  "total_pct": -23.73342119776707,
+  "worst_pct": -5.618722689075638,
+  "largest_fall_pct": -70.18085364129227
+ },
+ "gold_change_pct": 22.679173124059183,
+ "run_on": "2026-11-29"
+}

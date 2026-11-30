@@ -3492,3 +3492,17 @@ Attempt counter starts at 96.
   - A CFD pays a financing charge every night; that would take a large part of +0.034%. The pass is on futures.
   - Sized against a challenge on its own 2,657 nights (scratch run, not a registered test; limits as the lab recorded them, the night's worst point counted): inside 21 trading days the FTMO 1-Step pass rate peaks at about 8% (4 to 5 times the account), because one bad night meets the 3% daily limit. With 250 days it reaches about 32% at twice the account, with 68% breaching. Phase 1 of the 2-Step (5% daily limit) in 21 days: about 23% at 6 times. A small real edge held one way overnight does not fit a one-month target.
   - The dip-buy missed narrowly. It is not to be re-run with other settings on these years.
+
+### 2026-11-29 · study 15 · the overnight hold on gold, futures 2010 to 2021 · REJECT
+- Rules: "Study 15" in `LAB_RULES.md`, pushed in commit efcdd3e before the run. Buy the gold future at 16:00 New York, sell at 09:00 next trading day. Same five checks as study 14's overnight rule.
+- 2,659 nights, +0.009% a night after costs (+0.021% before), win rate 51%, profit factor 1.04, t-stat 0.63 against 1.96, -0.003% at double cost. The night paid more per unit of risk than the day part in 91.3% of resamples (95% needed); the day part lost 0.008% a day. Worst night -4.45%. Largest fall in the running total -53.5%. Gold rose 23% over the period.
+- Failed: t-stat; profit factor >= 1.15; above zero at double cost; night against day. Passed: 100 nights.
+- By year: positive 2010, 2011, 2016, 2017, 2019, 2020; negative 2012 to 2015 and early 2021. With the exit at 10:00 it lost (-0.009% a night).
+- Read: gold's nights were a little better than its days, but not by enough to be told from chance and not enough to cover costs. The claim holds for the indices (study 14) and not for gold on these bars.
+
+### 2026-11-29 · ranking of the tested legs by challenge pass rate (calculator, not a test)
+- `tools/rank_legs.py`: each leg's day-by-day results on 2010 to 2021 replayed from every start day against the FTMO 1-Step and 2-Step rules as the lab recorded them, at the size that passed most often on those same years (hindsight sizing, so generous).
+- Inside 63 trading days, pass rate 1-Step / 2-Step: overnight plus dip-buy 17.5% / 18.7%; overnight on the indices 15.6% / 14.9%; all three legs 12.0% / 13.7%; gold overnight 12.9% / 10.4%; dip-buy alone 8.5% / 1.7%. Breaches were 67% to 86% of starts.
+- Inside 42 days: 13.2% / 14.3%; 13.1% / 11.5%; 8.9% / 10.0%; 11.8% / 9.2%; 6.0% / 0.4%. Inside 21 days nothing passed 10% of starts.
+- For comparison, `tools/challenge_odds.py` gives a made-up rule with NO edge but a fixed stop and a 2R or 3R target about 31% (1-Step) and 22% (2-Step) at 42 or 63 days.
+- Read: every real leg ranks below the no-edge trader with a fixed stop. These legs have no stop, so their bad nights meet the daily limit long before their small edge adds up. For passing a challenge, how the risk is capped matters more than an edge of this size. An edge with a capped loss is what is missing.
