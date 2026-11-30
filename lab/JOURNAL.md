@@ -3478,3 +3478,17 @@ Attempt counter starts at 96.
 - Passed the screen: 0. Confirmed on unseen years: 0. Candidates: 0.
 - Totals under version 4: 21160 of 21160 catalogue ideas screened, 286 survivors (441 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
 - Every screened idea is in `lab/screen/log.csv`.
+
+### 2026-11-29 · study 14 · a dip-buy and an overnight hold on index futures, 2010 to 2021 · 1 of 2 pass
+- Rules: "Study 14" in `LAB_RULES.md`, pushed in commit 7a698a3 and amended in d22810d before the run (the overnight rule's fifth check; a rising market could pass the first wording on made-up prices). Hourly futures, ratio-adjusted at rolls, June 7, 2010 to April 20, 2021. Costs from `costs.py`. Needed: 100 trades, t-stat 1.96, profit factor 1.15, above zero at double cost, and a check that it is not just the index rising.
+- `overnight` (buy the Nasdaq, S&P 500 and Dow futures at 16:00 New York, sell at 09:00 the next trading day) · PASS: 2,675 nights, +0.034% a night after costs (+0.044% before), win rate 55%, profit factor 1.17, t-stat 2.63, +0.024% at double cost. Above zero in each of the 12 calendar years. Per unit of risk the night paid more than the day part in 97.5% of resamples (the 09:00 to 16:00 part made +0.021% a day with far more movement). Worst night -5.28%. Largest fall in the running total -27.2%.
+  - Reported only: with the exit at 10:00, +0.037% a night, t 2.58. Each market alone: Nasdaq +0.047% (t 3.46), Dow +0.032% (t 2.50), S&P 500 +0.024% (t 1.84).
+  - Reported only, Nasdaq future from April 21, 2021: 1,375 nights, +0.015% a night, t 0.63, profit factor 1.05; 2022 lost 25%, 2024 made 21%; largest fall -33.9%.
+- `nq_dip_buy` (Cutler RSI over 3 days below 10, buy the Nasdaq at 10:00 next day, sell at 10:00 after the first up close) · REJECT: 185 trades, +0.229% a trade after costs, win rate 64%, profit factor 1.46, t-stat 1.88 against 1.96. It beat 82% of random-timing copies against the 95% needed; the index rose 677% over the period. In the market on 12% of days. Worst trade -7.04%. Positive in 9 of 12 calendar years.
+- Checks on made-up prices before the run (`--check`, `--dryrun`): prices by clock time in winter and summer, the dip-buy against a plain day-by-day loop, no change in earlier trades when later days are cut off, nights across a weekend and across a roll. With no drift both rules were rejects; with drift and no night effect the amended overnight check failed it (46% of resamples), as it should.
+- Notes, written after the run:
+  - The overnight hold is the first rule in this lab to pass its registered checks on years it had not seen. The edge is small: about 0.05 of a night's standard deviation (0.66%).
+  - It is weaker on the Nasdaq since 2021 and lost a quarter in 2022. It is long-only with no stop.
+  - A CFD pays a financing charge every night; that would take a large part of +0.034%. The pass is on futures.
+  - Sized against a challenge on its own 2,657 nights (scratch run, not a registered test; limits as the lab recorded them, the night's worst point counted): inside 21 trading days the FTMO 1-Step pass rate peaks at about 8% (4 to 5 times the account), because one bad night meets the 3% daily limit. With 250 days it reaches about 32% at twice the account, with 68% breaching. Phase 1 of the 2-Step (5% daily limit) in 21 days: about 23% at 6 times. A small real edge held one way overnight does not fit a one-month target.
+  - The dip-buy missed narrowly. It is not to be re-run with other settings on these years.
