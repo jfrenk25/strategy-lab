@@ -1,0 +1,51 @@
+id: jfe_127_2_197_carry
+title: "Carry"
+authors: "Ralph Koijen, Tobias Moskowitz, Lasse Heje Pedersen, Evert Vrugt"
+published: "2012-05-01"      # preliminary version dated May 2012; journal version: Journal of Financial Economics 127(2), 2018
+url: "https://research-api.cbs.dk/ws/files/57294842/lasse_heje_pedersen_et_al_carry_acceptedmanuscript.pdf"
+found: "2026-11-29"
+status: cant_test
+market: "Futures and forwards in several asset classes: 13 country stock indices, 19 or 20 currencies, 23 or 24 commodities, 10 government bond markets (later versions add US Treasuries, credit and index options)"
+timeframe: "Monthly: carry read at each month end, positions held for the next month"
+data_needed:
+  - "month-end prices of the nearest and the next-nearest futures contract for each market (or spot and forward rates for currencies)"
+  - "daily or monthly returns of the traded contract for each market"
+  - "enough markets in each asset class to rank them against each other"
+testable_here: false
+why_not: "The rule ranks many futures against each other by the gap between their near and far contracts. The lab's own bars have one price per market and no second contract. Ten futures with every contract arrived on 2026-11-29 (hourly, 2010 to 2021), but they are three US stock indices, two commodities and five currencies: too few to rank within a class. A wider set of daily futures bars has been asked for."
+missing_data: [futures_curves, futures_universe]
+formulas:
+  - name: "Carry of a future"
+    definition: "C(t) = (S(t) - F(t)) / F(t)"
+    variables: "S: spot price; F: futures price; the position is fully collateralised. Carry is what the future would earn over the period if the spot price did not move."
+  - name: "Carry from two futures (commodities; also used for stock indices)"
+    definition: "C(t) = (F1(t) - F2(t)) / (F2(t) * (T2 - T1))"
+    variables: "F1, F2: prices of the nearest and next-nearest contracts; T1 < T2: their months to expiry. Dividing by T2 - T1 puts the carry on a per-month basis. The paper builds a synthetic one-month contract by straight-line interpolation of the two, which it says gives the same number."
+  - name: "Currency carry"
+    definition: "C(t) = (r_foreign(t) - r_local(t)) / (1 + r_local(t))"
+    variables: "The interest-rate gap, which is what a forward's discount to spot equals. The paper uses one-month forwards."
+  - name: "Smoothed carry (carry1-12)"
+    definition: "C_1-12(t) = average of C over the last 12 month ends, the latest one included"
+    variables: "Used because some carries are seasonal (dividend calendars, harvests, heating seasons)."
+  - name: "Carry trade weights"
+    definition: "w(i, t) = z(t) * (rank(C(i, t)) - (N(t) + 1) / 2)"
+    variables: "rank: 1 for the lowest carry up to N for the highest, among the N markets of one asset class at month end t. z scales the weights so the longs sum to +1 and the shorts to -1."
+  - name: "Across asset classes"
+    definition: "weight of class k = (1 / sigma_k) / sum over classes of (1 / sigma)"
+    variables: "sigma_k: the volatility of class k's carry trade over the sample. The slides state this formula; the paper's own section on it was not read word for word."
+rules:
+  entry_long: "At each month end, within each asset class, hold the markets with above-middle carry, more of the higher-ranked ones."
+  entry_short: "Hold short the markets with below-middle carry, more of the lower-ranked ones."
+  exit: "None as such: weights are reset at every month end from that day's carry."
+  holding_period: "One month, then rebalanced"
+reported_results:
+  sample_period: "Stock indices from February 1988, commodities from 1980, currencies from late 1983, bonds from late 1991; to February 2011 in the 2012 version and to September 2012 in the journal version"
+  markets: "As listed above"
+  headline: "2012 version, current carry, Sharpe ratios: stock indices 0.93, commodities 0.50, bonds 0.82, currencies 0.61, all four combined 1.41. With smoothed carry: 0.62, 0.64, 0.47, 0.52, combined 0.93. The journal version states about 0.8 on average per class and 1.2 combined (1.1 with smoothed carry)."
+  costs_included: "Not in the headline figures. The journal version says the returns stay positive and significant after cost estimates from another study for stocks, bonds, commodities and currencies."
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Read on 2026-11-29 through the page-reading helper from four copies: the accepted manuscript (first quarter and appendices word for word), the May 2012 working paper (through the weight formula, word for word), a December 2013 version (the carry definitions, word for word) and the authors' slides (in full). Word for word: every formula above except the across-class weighting, which is from the slides. From a summary only, so not relied on: the journal version's Table 2 and its cost table. The authors say carry strategies are exposed to recessions, liquidity squeezes and volatility spikes and that none of these fully explains the return; they do not name who is on the other side. This is a different kind of information from anything the lab has tested: the shape of the futures curve, not past prices. Its sample ends in 2012, so a test on 2012 to 2026 would be on years the authors never saw. A test would be a registered study with its own rules: which contracts count as nearest and next-nearest, costs for markets not in costs.py, and how classes are combined without using the whole sample's volatility."
