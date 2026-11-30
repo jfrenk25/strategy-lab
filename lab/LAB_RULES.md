@@ -1106,3 +1106,14 @@ Jeff asked on November 29, 2026 for public versions of ZenomTrader's kinds of ru
 - Both rules are long only and have no stop: a single bad night or a dip that keeps falling is not capped. The worst trade is reported for that reason.
 - A CFD pays financing every night it is held; a future does not, but its price carries it. A pass on futures does not show the rule clears a CFD's swap charge.
 - This study runs once.
+
+## Study 15: the overnight hold on gold, futures from 2010 to 2021 (written November 29, 2026, before this rule was run on any bars)
+The second half of the claim behind study 14's overnight rule. Code: `lab/intraday/gold_overnight.py`, which uses study 14's functions unchanged. Data: `lab/data_fut/XAUUSD_fut_1h_long_adj.csv.gz`. Costs from `costs.py`.
+
+- Source: posts by @ZenomTrader on X, noted in `STATE.md` on November 22, 2026: holding US indices and gold only from the close to the next open is said to have earned most of their gains since 2010, measured on funds. The gold fund trades in New York stock hours, so "closed" means 16:00 to 09:30 New York time.
+- Rule: buy the gold future at 16:00 New York time and sell at 09:00 on the next trading day, every trading day, Friday to Monday included. Long only. No stop. Prices by the clock as in study 14 (the close of the hourly bar stamped an hour earlier). Cost: gold's per-side cost twice a night.
+- Judged on June 7, 2010 to April 20, 2021. All must hold, exactly as for study 14's overnight rule: at least 100 nights; average above zero after costs with a t-stat of 1.96 or more; profit factor of 1.15 or more; average above zero at double cost; and the night pays more per unit of risk than the day part that follows it (09:00 to 16:00) in at least 95% of 1,000 resamples of days.
+- Also reported, without changing the verdict: each year, the figures before costs, the worst night, the largest fall, and the exit at 10:00.
+- What has been seen: the gold futures file was checked for prices and against the lab's own gold bars, and the 44 watched ideas ran on it. No overnight rule has been computed on gold. Study 14's result on the indices is known. Gold fell from 2011 to 2015 and rose after 2018, so over this period it is not a one-way market.
+- Gold trades nearly round the clock and its busiest hours are London and New York mornings, so "the cash market is closed" means less for gold than for a stock index. A pass or a fail says whether the fund-hours pattern is in the future's prices.
+- A pass makes it a candidate leg for an ensemble with study 14's overnight rule. This study runs once.
