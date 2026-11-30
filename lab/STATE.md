@@ -368,6 +368,9 @@ Spot check done later on 2026-11-20, when pages could be opened:
 - Each study runs once. Rules are in `LAB_RULES.md`, results in `lab/intraday/` and the journal.
 
 ## Next
+- VWAP data (asked for by Jeff on 2026-11-29, after a post about a VWAP and 200 EMA pullback rule on Nasdaq futures): the lab's bars are a CFD's and their volume is nearly flat through the day (10:00 New York 1.29 times the average, 14:00 1.01), so no true VWAP can be built from them. `tools/fetch_futures_volume.py` downloads 1-minute CME futures bars with real volume from Databento for ten markets (not the DAX, the two yen crosses or crypto). It runs on Jeff's PC with his own API key, asks the price first and writes `lab/data_fut/`. `tools/vwap.py` builds anchored VWAPs from those files (`selftest` passes on made-up bars; `check` reports on real files once they exist). Neither has touched real futures data yet.
+- Waiting on that download: study 12, the post's rule (price against VWAP, the 1-minute 200 EMA and the 5-minute 200 EMA after 10:00 New York time, pullback entries, 15 to 20 point stop). Not registered. The post is Grok's summary of @1MINUTETIP's method, shown on 18 trades; the pullback and the exit are not defined and must be fixed in `LAB_RULES.md` before anything runs.
+- When futures files arrive: run `python lab/tools/vwap.py check` first. A VWAP rule compares the future's price with the future's VWAP, never a CFD price with a futures VWAP. Hourly triggers that use real volume or VWAP would be a new catalogue version, since the registered triggers ran on CFD volume.
 - The inbox is empty. Fill `ideas/inbox/` from "151 Trading Strategies" (see `AGENT.md`) and from the X scout prompt in `GROK_SCOUT_PROMPT.md`.
 
 ## Last session
