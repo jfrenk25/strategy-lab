@@ -1066,3 +1066,43 @@ A bar is stamped with the time it opens. "The price at hour h" is the open of th
 - A pass makes the rule a candidate for the forward watch, not a strategy. A fail is a fail at the lab's costs on the lab's bars. The before-cost figure says whether there is anything there for a cheaper way of trading it.
 - The judging windows are short for rules 4 and 5 (under a year) and for rule 3 (a little over two years).
 - This study runs once.
+
+## Study 14: two public index rules in ZenomTrader's style, on futures from 2010 to 2021 (written November 29, 2026, before either rule was run on these bars)
+Jeff asked on November 29, 2026 for public versions of ZenomTrader's kinds of rules to be replicated. Two can be run on bars the lab already holds and has never used for them: the hourly index futures from June 2010 to April 2021. Code: `lab/intraday/zenom_style.py`. Data: `lab/data_fut/*_fut_1h_long_adj.csv.gz` (ratio-adjusted at rolls). Costs from `costs.py`. A future's price already carries the cost of financing, so no nightly charge is added.
+
+### Prices used (New York time)
+- "The price at 16:00" is the close of the hourly bar stamped 15:00. "The price at 09:00" is the close of the bar stamped 08:00, and "the price at 10:00" the close of the bar stamped 09:00. A day is used only if it has all the bars a rule needs.
+- Hourly bars cannot give the 09:30 open. Where a source says "the open", the lab uses 10:00 for an entry or exit in the cash session and 09:00 for the end of the night. That is the lab's change and it is the same for every rule here.
+
+### Rule 1, `nq_dip_buy`: buy the Nasdaq after a sharp short-term dip
+- Source: the Cutler RSI dip-buy that is leg 1 of the registered book (`book/REGISTRATION.md`, rule D of its study), the same family as the RSI2 rule ZenomTrader lists in his paid set. On the book's own years (2021 to 2026) it was chosen with hindsight; it has never seen a bar from before April 2021.
+- Daily closes are the 16:00 prices. Cutler RSI over 3 days = 100 x (sum of up moves) / (sum of up moves + sum of down moves) of the last 3 daily changes.
+- When the RSI at a day's close is below 10, buy at 10:00 the next trading day. Sell at 10:00 on the trading day after the first close that is above the close before it. One position at a time. Long only. No stop.
+- Market: the Nasdaq future. Cost: the per-side cost of NAS100 twice a trade.
+
+### Rule 2, `overnight`: hold the index only while the cash market is closed
+- Source: ZenomTrader's post of November 25, 2026 (holding the Nasdaq only while the market was closed made far more since 2010 than holding it only while open; he says the same of the S&P 500). The effect is also in published work the lab has noted but not read (Cooper, Cliff and Gulen 2008; Lou, Polk and Skouras 2019).
+- Buy at 16:00 and sell at 09:00 on the next trading day, every trading day, Friday to Monday included. Long only. No stop.
+- Markets: the Nasdaq, S&P 500 and Dow futures. They move together, so a night counts once: its result is the average of the markets that traded it. Cost: the market's per-side cost twice a night.
+
+### Judged on June 7, 2010 to April 20, 2021 (all must hold, each rule on its own)
+1. At least 100 trades (nights for rule 2).
+2. Average above zero after costs, with a t-stat of 1.96 or more (two rules are tried).
+3. Profit factor of 1.15 or more.
+4. Average above zero with costs doubled.
+5. It is not just the index going up. Rule 1: its total return beats 95% of 1,000 copies that keep the same number of trades and holding lengths but start on random days. Rule 2: the night's return minus the same day's 10:00 to 16:00 return is above zero with a t-stat of 1.96 or more.
+
+### Also reported, without changing a verdict
+- Each year, the figures before costs, the largest fall in the running total, and the worst single trade or night.
+- Rule 2 with the exit at 10:00, and each market alone.
+- Rule 2 on the Nasdaq future from April 21, 2021 on (`NAS100_fut_1h.csv.gz`, not adjusted at rolls, nights across a roll left out).
+
+### What has been seen
+- The futures files were checked for prices and bar counts, and the 44 watched ideas were run on them (long-history test). Neither of these rules, nor any overnight or daily-bar rule, has been computed on them.
+- From general knowledge, not from these bars: US indices rose steeply over 2010 to 2021, dip-buying in that decade is widely reported to have worked, and the overnight effect is widely reported. Check 5 is there so that a rising market alone cannot pass either rule.
+
+### What a result means
+- A pass makes the rule a candidate on years it had not seen. The next step would be sizing it against a challenge's loss limits on its own day-by-day results, not trading it.
+- Both rules are long only and have no stop: a single bad night or a dip that keeps falling is not capped. The worst trade is reported for that reason.
+- A CFD pays financing every night it is held; a future does not, but its price carries it. A pass on futures does not show the rule clears a CFD's swap charge.
+- This study runs once.
