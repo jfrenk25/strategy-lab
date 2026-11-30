@@ -1025,3 +1025,44 @@ A one-time check, like the new-market test. It asks one question: did the rule w
 - A future is not the CFD the ideas were found on: it sits a little away in price and its quiet hours are quieter. The roll adjustment is exact only at the roll hour.
 - A pass is eleven unseen years on ten markets, which is far more than the two confirm years. It is still not proof: 44 ideas are tried, and the bar of 3.05 allows about one false pass in twenty such tests.
 - A fail means the rule did not work on these markets before 2021. The forward watch goes on either way.
+
+## Study 13: clock rules from five write-ups, entered and left at set times (written November 29, 2026, before any of these rules was run on lab data)
+Rules that the lab wrote up but could not run, because its engines have no exit at a set time. Five rules, each run once as its source states it, each judged only on bars from after its source was published. Code: `lab/intraday/clock_rules.py`. Data: the lab's 1-hour bars. Costs from `costs.py`. Jeff asked for this on November 29, 2026.
+
+### The five rules
+A bar is stamped with the time it opens. "The price at hour h" is the open of the bar stamped h. A trade whose entry or exit bar is missing is skipped.
+1. `btc_2123`: buy bitcoin at 21:00 UTC and sell at 23:00 UTC, every day. Source: `quantpedia_btc_intraday_anomalies` (18 February 2022). Judged from 19 February 2022.
+2. `btc_2123_highvol`: the same trade, taken only on days flagged high-volatility at 00:00 UTC: the standard deviation of the 720 hourly returns before 00:00 is above the median of that same figure over the 365 days before. Source: `quantpedia_btc_seasonality_2023` (13 September 2023). Judged from 14 September 2023.
+3. `spx_lunch`: on the S&P 500, sell short at 11:00 New York time and cover at 12:00; buy at 12:00 and sell at 14:00. Two trades a day. Source: `quantpedia_lunch_effect` (21 August 2024). Judged from 22 August 2024.
+4. `btc_sessions`: bitcoin in 12-hour sessions starting 08:00 and 20:00 UTC. For each session the position is long if the same session a day earlier fell and short if it rose (flat if it was unchanged or missing). Source: `jrfm_19_9_692`, the paper's full-sample pick for bitcoin (Reversal/Reversal, start hour 8). Its sample ends December 31, 2025. Judged from January 1, 2026.
+5. `eth_sessions`: ether in 12-hour sessions starting 05:00 and 17:00 UTC. Long every 17:00 to 05:00 session; in the 05:00 to 17:00 session long if yesterday's 05:00 to 17:00 session fell, short if it rose. Same paper (Long/Reversal, start hour 5). Judged from January 1, 2026.
+
+### Left out, and why
+- `mql5_gold_night_hold`: its sample runs to October 2026 and the lab's bars end in November 2026, so there is nothing after it to judge on.
+- `mql5_london_first_hour_gold`: the author's own count shows no edge.
+- `mql5_london_breakout_gold`: the entry buffer and the server's time zone are withheld.
+
+### Results and costs
+- A trade's result is its return on price: side times (exit price / entry price - 1), minus the market's per-side cost twice.
+- Rules 4 and 5 hold a position that may carry from one session to the next. Each session's result is position times the session's return, minus the per-side cost times the change in position at the session's start (the paper's own way of charging costs). A flip from long to short pays two sides.
+- No stop anywhere, so no stop slippage.
+
+### Pass, on the bars after publication (all must hold, each rule on its own)
+1. At least 100 trades (sessions for rules 4 and 5).
+2. Average above zero, with a t-stat of 2.33 or more. Five rules are tried; this is the bar for 5 tests at 5%.
+3. Profit factor of 1.15 or more.
+4. Average above zero with costs doubled.
+
+### Also reported, without changing a verdict
+- The same figures before costs, and each calendar year.
+- The same rule on the lab's bars from before the judging date. Those bars lie inside the source's own sample, so they show whether the lab's data reproduces the source, not whether the rule works.
+
+### What has been seen
+- Bars per market and per hour were counted. No price was read for these rules.
+- The built-in clock trigger has screened "bitcoin at hour h" and "S&P at hour h" with ATR stops and targets, and `lagged_session_sign` screened the session signal the same way. None was confirmed. This study is the first with the sources' own exits.
+- Before the run it is already known that a daily round trip in bitcoin costs 0.13% at the lab's table, more than the 0.09% a day the first source reports before costs.
+
+### What a result means
+- A pass makes the rule a candidate for the forward watch, not a strategy. A fail is a fail at the lab's costs on the lab's bars. The before-cost figure says whether there is anything there for a cheaper way of trading it.
+- The judging windows are short for rules 4 and 5 (under a year) and for rule 3 (a little over two years).
+- This study runs once.
