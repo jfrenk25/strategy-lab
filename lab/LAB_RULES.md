@@ -1090,7 +1090,7 @@ Jeff asked on November 29, 2026 for public versions of ZenomTrader's kinds of ru
 2. Average above zero after costs, with a t-stat of 1.96 or more (two rules are tried).
 3. Profit factor of 1.15 or more.
 4. Average above zero with costs doubled.
-5. It is not just the index going up. Rule 1: its total return beats 95% of 1,000 copies that keep the same number of trades and holding lengths but start on random days. Rule 2: the night's return minus the same day's 10:00 to 16:00 return is above zero with a t-stat of 1.96 or more.
+5. It is not just the index going up. Rule 1: its total return beats 95% of 1,000 copies that keep the same number of trades and holding lengths but start on random days. Rule 2: the night pays more per unit of risk than the day part that follows it (09:00 to 16:00): mean over variance is higher for the nights in at least 95% of 1,000 resamples of days. (Amended the same day, before the run: the first wording compared the night's return with the day session's. On made-up prices that only drift up, a 17-hour night beat a 6-hour day every time, so that check could not tell an overnight effect from a rising market. Mean over variance does not depend on how long each part is.)
 
 ### Also reported, without changing a verdict
 - Each year, the figures before costs, the largest fall in the running total, and the worst single trade or night.
