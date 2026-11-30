@@ -3386,3 +3386,19 @@ Attempt counter starts at 96.
 - Passed the screen: 2. Confirmed on unseen years: 0. Candidates: 0.
 - Totals under version 4: 21000 of 21000 catalogue ideas screened, 286 survivors (441 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
 - Every screened idea is in `lab/screen/log.csv`.
+
+### 2026-11-29 · study 12 · pullback to VWAP and two 200-bar averages on Nasdaq futures · REJECT
+- Source: a post by @1MINUTETIP on X (18 trades in 30 days, 72% win rate, profit factor 2.3) and Grok's summary of the method under it. Screenshots from Jeff. The rule tested is the lab's reading of that summary; the pullback, the exit and one trade a day are the lab's choices. Rules: "Study 12" in `LAB_RULES.md`, pushed in commit f572616 before the run, approved by Jeff.
+- Data: Nasdaq future (NQ) 1-minute bars with exchange volume, from Databento, front contract by the day before's volume. The lab's first real VWAP. Costs from `costs.py` (0.005% per side, once more on a stop).
+- First part, May 3, 2021 to December 31, 2023: 601 trades, win rate 32%, average -0.141R after costs (-0.048R before), profit factor 0.81, t-stat -2.47. At double cost -0.234R. Trades ended: 406 at the stop, 184 at the target, 11 at 15:55. A 1-to-2 trade breaks even at a 33% win rate before costs.
+- Failed: average above zero with t-stat >= 1.65; profit factor >= 1.10; average above zero at double cost. Passed: at least 150 trades.
+- Second part (2024 on): not computed, as the rules say. It is still unread.
+- Longs: 295 trades, -0.070R (+0.022R before costs). Shorts: 306 trades, -0.209R (-0.116R before costs).
+- By year: 2021 -0.041R on 150 trades, 2022 -0.107R on 226, 2023 -0.241R on 225. Costs are about 0.09R a trade and grow as the index rises against a fixed 20-point stop.
+- Reported variants, never judged: A, VWAP from 9:30: 613 trades, -0.105R, profit factor 0.86. B, no target, held to the stop or 15:55: 601 trades, -0.007R (+0.091R before costs), profit factor 0.99, win rate 19%. C, stop 15 and target 30: -0.196R, profit factor 0.75.
+- Days skipped: 22 short sessions, 11 roll days, 55 with no signal.
+- Checks on made-up prices before the run (`--check`, `--dryrun`): the exit rules on eight hand-built cases; the three lines against a slow version that sees only past bars (50 spots, both VWAP anchors); 12 trades re-run with every price after the entry bar changed, no signal or entry moved; the roll day skipped. With no edge in the prices the rule averaged +0.01R to +0.05R before costs and -0.06R to -0.09R after, on 260 to 272 trades.
+- Notes, written after the run:
+  - Before costs the rule is a coin flip (-0.05R, about 0.8 standard errors below zero). After costs it loses. That is the same picture as every other indicator pullback and crossover the lab has run.
+  - Variant B was about flat after costs and a little positive before. It is one of three looks on the same 601 days and its t-stat is -0.06. It is not a result and is not to be tested on this file's later years.
+  - The study says nothing about the post's own 18 trades: a person picked them from alerts.

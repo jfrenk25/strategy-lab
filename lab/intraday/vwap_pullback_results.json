@@ -1,0 +1,172 @@
+{
+ "study": 12,
+ "data_first": "2021-04-21 00:00:00+00:00",
+ "data_last": "2026-11-27 18:14:00+00:00",
+ "cost_per_side": 5e-05,
+ "first_part": {
+  "period": "2021-05-03 to 2024-01-01 (exclusive)",
+  "stats": {
+   "trades": 601,
+   "avg_r": -0.14097616160565726,
+   "t": -2.466002564066962,
+   "pf": 0.8111301507150936,
+   "win_rate": 0.3227953410981697,
+   "avg_r_before_costs": -0.04785773710482529,
+   "avg_r_double_cost": -0.23409458610648917,
+   "total_r": -84.72667312500002,
+   "longs": 295,
+   "ended": {
+    "stop": 406,
+    "target": 184,
+    "time": 11
+   }
+  },
+  "skipped": {
+   "short_day": 22,
+   "roll_day": 11,
+   "no_signal": 55,
+   "no_entry_bar": 0
+  },
+  "checks": {
+   "at least 150 trades": true,
+   "average above zero with t-stat >= 1.65": false,
+   "profit factor >= 1.10": false,
+   "average above zero at double cost": false
+  },
+  "passed": false,
+  "longs": {
+   "trades": 295,
+   "avg_r": -0.07012350635593222,
+   "t": -0.8474263656582762,
+   "pf": 0.9020294363074483,
+   "win_rate": 0.34915254237288135,
+   "avg_r_before_costs": 0.022330508474576266,
+   "avg_r_double_cost": -0.16257752118644067,
+   "total_r": -20.686434375000005,
+   "longs": 295,
+   "ended": {
+    "stop": 191,
+    "target": 96,
+    "time": 8
+   }
+  },
+  "shorts": {
+   "trades": 306,
+   "avg_r": -0.20928182598039216,
+   "t": -2.650847990346557,
+   "pf": 0.7302986396577738,
+   "win_rate": 0.2973856209150327,
+   "avg_r_before_costs": -0.11552287581699347,
+   "avg_r_double_cost": -0.3030407761437909,
+   "total_r": -64.04023875,
+   "longs": 0,
+   "ended": {
+    "stop": 215,
+    "target": 88,
+    "time": 3
+   }
+  },
+  "years": {
+   "2021": {
+    "trades": 150,
+    "avg_r": -0.04129823750000001,
+    "t": -0.356888002065565,
+    "pf": 0.9407431137833383,
+    "win_rate": 0.37333333333333335,
+    "avg_r_before_costs": 0.05724999999999999,
+    "avg_r_double_cost": -0.139846475,
+    "total_r": -6.194735625000001,
+    "longs": 77,
+    "ended": {
+     "stop": 94,
+     "target": 48,
+     "time": 8
+    }
+   },
+   "2022": {
+    "trades": 226,
+    "avg_r": -0.1073996875,
+    "t": -1.1350761739134965,
+    "pf": 0.8544153050791349,
+    "win_rate": 0.3274336283185841,
+    "avg_r_before_costs": -0.02157079646017699,
+    "avg_r_double_cost": -0.193228578539823,
+    "total_r": -24.272329374999998,
+    "longs": 109,
+    "ended": {
+     "stop": 152,
+     "target": 73,
+     "time": 1
+    }
+   },
+   "2023": {
+    "trades": 225,
+    "avg_r": -0.2411538138888889,
+    "t": -2.6417960124729505,
+    "pf": 0.694027225641121,
+    "win_rate": 0.28444444444444444,
+    "avg_r_before_costs": -0.14433333333333334,
+    "avg_r_double_cost": -0.3379742944444445,
+    "total_r": -54.259608125,
+    "longs": 109,
+    "ended": {
+     "stop": 160,
+     "target": 63,
+     "time": 2
+    }
+   }
+  }
+ },
+ "variants_first_part": {
+  "A_vwap_from_0930": {
+   "trades": 613,
+   "avg_r": -0.10498141823001632,
+   "t": -1.8288442470006392,
+   "pf": 0.8575536691858063,
+   "win_rate": 0.33115823817292006,
+   "avg_r_before_costs": -0.012275693311582379,
+   "avg_r_double_cost": -0.19768714314845023,
+   "total_r": -64.353609375,
+   "longs": 304,
+   "ended": {
+    "stop": 409,
+    "target": 198,
+    "time": 6
+   }
+  },
+  "B_no_target": {
+   "trades": 601,
+   "avg_r": -0.0068717824459234664,
+   "t": -0.06047615301712097,
+   "pf": 0.9922883935189061,
+   "win_rate": 0.1913477537437604,
+   "avg_r_before_costs": 0.09066139767054908,
+   "avg_r_double_cost": -0.104404962562396,
+   "total_r": -4.1299412500000034,
+   "longs": 295,
+   "ended": {
+    "stop": 485,
+    "time": 116
+   }
+  },
+  "C_stop15_target30": {
+   "trades": 601,
+   "avg_r": -0.1964342318358292,
+   "t": -3.4257849262111324,
+   "pf": 0.7496908260913648,
+   "win_rate": 0.31114808652246256,
+   "avg_r_before_costs": -0.07168607875762618,
+   "avg_r_double_cost": -0.32118238491403217,
+   "total_r": -118.05697333333335,
+   "longs": 295,
+   "ended": {
+    "stop": 414,
+    "target": 183,
+    "time": 4
+   }
+  }
+ },
+ "second_part": "not computed: the first part did not pass",
+ "verdict": "REJECT",
+ "run_on": "2026-11-29"
+}
