@@ -96,7 +96,32 @@ def continuous(df, root):
     rolls = c.groupby("sess")["symbol"].first()
     rolls = rolls[rolls != rolls.shift()]
     share = c.groupby("sess")["volume"].sum() / df.groupby("sess")["volume"].sum()
-    return out, rolls, share
+    return out, rolls, share, ratio_adjust(out, df)
+
+
+def ratio_adjust(out, df):
+    """The same bars with every price before a roll multiplied by new close / old close in the last hour (or minute)
+    both contracts traded before the roll. Returns (adjusted bars, number of rolls, rolls with no shared bar)."""
+    con = out["contract"].to_numpy()
+    starts = np.flatnonzero(con[1:] != con[:-1]) + 1                 # first bar of each new contract
+    closes = {k: g.set_index("time")["close"] for k, g in df[df["instrument_id"].isin(set(con))].groupby("instrument_id")}
+    mult = np.ones(len(out)); no_shared = 0
+    for i in starts:
+        t0, old, new = out.index[i], con[i - 1], con[i]
+        a, b = closes[old], closes[new]
+        a, b = a[a.index < t0], b[b.index < t0]
+        both = a.index.intersection(b.index)
+        if len(both):
+            f = b.loc[both[-1]] / a.loc[both[-1]]
+        elif len(b):
+            f = b.iloc[-1] / a.iloc[-1]; no_shared += 1                 # no bar in common: each contract's last close before the roll
+        else:
+            f = out["open"].iloc[i] / out["close"].iloc[i - 1]; no_shared += 1
+        mult[:i] *= float(f)
+    adj = out.copy()
+    for col in ("open", "high", "low", "close"):
+        adj[col] = out[col].to_numpy() * mult
+    return adj, len(starts), no_shared
 
 
 def hourly_from_minutes(m1):
@@ -110,7 +135,30 @@ def hourly_from_minutes(m1):
     return h[["open", "high", "low", "close", "volume", "vwap", "contract"]]
 
 
+def selftest():
+    """Made-up prices: two contracts, the far one always 1% above the near one. After adjustment the series must move
+    exactly as the near one does, with no jump at the roll, and the last contract's own prices must be untouched."""
+    rng = np.random.default_rng(4)
+    t = pd.date_range("2015-03-02 00:00", periods=24 * 20, freq="1h", tz="UTC")
+    base = 100 * np.exp(np.cumsum(rng.normal(0, 0.002, len(t))))
+    rows = []
+    for iid, sym, k, vol in ((11, "NQH5", 1.00, np.where(np.arange(len(t)) < 240, 900, 50)), (22, "NQM5", 1.01, np.where(np.arange(len(t)) < 240, 60, 800))):
+        rows.append(pd.DataFrame(dict(ts_event=t.strftime("%Y-%m-%dT%H:%M:%S.000000000Z"), instrument_id=iid, open=base * k, high=base * k * 1.001,
+                                      low=base * k * 0.999, close=base * k, volume=vol, symbol=sym)))
+    rows.append(rows[0].assign(instrument_id=33, symbol="NQH5-NQM5", close=-1.0, open=-1.0, high=-1.0, low=-1.0))      # a spread: must be ignored
+    out, rolls, share, (adj, n, miss) = continuous(pd.concat(rows, ignore_index=True), "NQ")
+    assert n == 1 and miss == 0 and list(rolls) == ["NQH5", "NQM5"], (n, miss, list(rolls))
+    i = int(np.flatnonzero(np.diff(out["contract"].to_numpy()) != 0)[0]) + 1
+    assert abs(out["close"].iloc[i] / out["close"].iloc[i - 1] / (base[i] / base[i - 1]) - 1.01) < 1e-9          # the raw series jumps 1%
+    assert np.allclose(adj["close"].to_numpy(), base * 1.01) and np.allclose(adj["high"].to_numpy(), base * 1.01 * 1.001)
+    assert (adj.iloc[i:][["open", "high", "low", "close"]].to_numpy() == out.iloc[i:][["open", "high", "low", "close"]].to_numpy()).all()
+    assert (adj["volume"] == out["volume"]).all() and (out[["open", "close"]] > 0).all().all()
+    print("OK: spreads ignored, one roll found, adjusted series has no jump and follows the contract's own moves")
+
+
 def main():
+    if sys.argv[1:] == ["--selftest"]:
+        return selftest()
     ap = argparse.ArgumentParser()
     ap.add_argument("zip")
     ap.add_argument("--dry", action="store_true", help="report only, write nothing")
@@ -133,11 +181,14 @@ def main():
             print(f"{root}: not one of the lab's markets, skipped")
             continue
         m = MARKET[root]
-        out, rolls, share = continuous(df, root)
+        out, rolls, share, (adj, n_rolls, no_shared) = continuous(df, root)
         bad = int((out[["open", "high", "low", "close"]] <= 0).sum().sum())
         print(f"{root} -> {m}: {len(out):,} bars, {out.index[0]} to {out.index[-1]}, {out['contract'].nunique()} contracts, "
               f"front contract's median share of the day's volume {share.median():.3f}, lowest {share.min():.3f}, prices at or below zero: {bad}")
         print("  rolls: " + ", ".join(f"{d.date()} {s}" for d, s in rolls.items()))
+        jump = (out["open"] / out["close"].shift(1) - 1)[out["contract"].diff().fillna(0) != 0].abs()
+        jump_adj = (adj["open"] / adj["close"].shift(1) - 1)[out["contract"].diff().fillna(0) != 0].abs()
+        print(f"  roll adjustment: {n_rolls} rolls, {no_shared} without a shared bar; median jump at a roll {jump.median() * 100:.3f}% before, {jump_adj.median() * 100:.3f}% after")
         if a.dry:
             continue
         if schema == "ohlcv-1m":
@@ -148,6 +199,7 @@ def main():
             h["vwap"] = np.nan                    # an hour's VWAP cannot be rebuilt from the hourly bar itself
             h["contract"] = h["contract"].astype("int64")
             h[["open", "high", "low", "close", "volume", "vwap", "contract"]].to_csv(os.path.join(OUT, f"{m}_fut_1h_long.csv.gz"))
+            adj.to_csv(os.path.join(OUT, f"{m}_fut_1h_long_adj.csv.gz"))      # prices ratio-adjusted at rolls, for tests that hold trades
     print("Done." if not a.dry else "Dry run: nothing written.")
 
 

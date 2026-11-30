@@ -1,0 +1,4200 @@
+{
+ "date": "2026-11-29",
+ "markets": [
+  "NAS100",
+  "SPX500",
+  "USA30",
+  "XAUUSD",
+  "USOIL",
+  "EURUSD",
+  "GBPUSD",
+  "AUDUSD",
+  "USDJPY",
+  "USDCAD"
+ ],
+ "first": "2010-06-07",
+ "last_exclusive": "2021-04-21",
+ "need_t": 3.052065201864885,
+ "results": [
+  {
+   "id": "d5f7529a14",
+   "name": "breakout_n168.follow.with_trend.asia.stop3_rr2.5",
+   "verdict": "FAIL",
+   "uses_volume": false,
+   "stats": {
+    "trades": 1932,
+    "pf": 0.9197920693703919,
+    "totalR": -114.38348164387145,
+    "t": -1.6680663809037408,
+    "dbl_pf": 0.8844500758355023,
+    "markets_profitable": [
+     3,
+     10
+    ],
+    "by_market": {
+     "NAS100": 4.0,
+     "SPX500": -23.0,
+     "USA30": -4.2,
+     "XAUUSD": 10.1,
+     "USOIL": 0.2,
+     "EURUSD": -39.5,
+     "GBPUSD": -23.9,
+     "AUDUSD": -22.3,
+     "USDJPY": -3.9,
+     "USDCAD": -11.8
+    },
+    "beats_random": 11.600000000000001
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": false,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 129,
+     "pf": 0.9082869677789083,
+     "totalR": -8.774794032250222
+    },
+    "2011": {
+     "trades": 176,
+     "pf": 0.6175621231296032,
+     "totalR": -53.877378927990044
+    },
+    "2012": {
+     "trades": 126,
+     "pf": 0.9105712436298493,
+     "totalR": -8.14355662028637
+    },
+    "2013": {
+     "trades": 150,
+     "pf": 0.8080947125139658,
+     "totalR": -21.003925858067227
+    },
+    "2014": {
+     "trades": 157,
+     "pf": 0.8982836746328015,
+     "totalR": -11.779046484113419
+    },
+    "2015": {
+     "trades": 145,
+     "pf": 0.9769202385619775,
+     "totalR": -2.421532556702232
+    },
+    "2016": {
+     "trades": 196,
+     "pf": 0.8009935664522417,
+     "totalR": -29.963172828124094
+    },
+    "2017": {
+     "trades": 208,
+     "pf": 1.0051463860499927,
+     "totalR": 0.7846117615441717
+    },
+    "2018": {
+     "trades": 198,
+     "pf": 1.0563063893234603,
+     "totalR": 8.052953399654221
+    },
+    "2019": {
+     "trades": 199,
+     "pf": 1.2478715382785517,
+     "totalR": 33.558949199883855
+    },
+    "2020": {
+     "trades": 248,
+     "pf": 0.8886013507828415,
+     "totalR": -20.81658869742008
+    }
+   }
+  },
+  {
+   "id": "93f1232a81",
+   "name": "turn_of_month_hour13.follow.against_trend.any.stop3_rr2.5",
+   "verdict": "FAIL",
+   "uses_volume": false,
+   "stats": {
+    "trades": 1071,
+    "pf": 1.000447875186028,
+    "totalR": 0.3528188300678252,
+    "t": 0.006677913490233338,
+    "dbl_pf": 0.9593803281844836,
+    "markets_profitable": [
+     5,
+     10
+    ],
+    "by_market": {
+     "NAS100": -9.5,
+     "SPX500": 3.2,
+     "USA30": -8.7,
+     "XAUUSD": 21.8,
+     "USOIL": -15.1,
+     "EURUSD": 12.8,
+     "GBPUSD": 12.6,
+     "AUDUSD": 16.8,
+     "USDJPY": -4.5,
+     "USDCAD": -29.0
+    },
+    "beats_random": 49.2
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": true,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 55,
+     "pf": 2.6817224224472387,
+     "totalR": 45.17404220440547
+    },
+    "2011": {
+     "trades": 79,
+     "pf": 0.5673211261114656,
+     "totalR": -28.357493238647272
+    },
+    "2012": {
+     "trades": 96,
+     "pf": 0.7505025497049505,
+     "totalR": -18.973332074808397
+    },
+    "2013": {
+     "trades": 89,
+     "pf": 1.0287644983397441,
+     "totalR": 1.8682495583059817
+    },
+    "2014": {
+     "trades": 113,
+     "pf": 0.7452646587604661,
+     "totalR": -22.8421071509181
+    },
+    "2015": {
+     "trades": 109,
+     "pf": 0.791161244187435,
+     "totalR": -17.692568250095754
+    },
+    "2016": {
+     "trades": 115,
+     "pf": 1.1246534644978314,
+     "totalR": 10.15545686144267
+    },
+    "2017": {
+     "trades": 81,
+     "pf": 0.8760668713036514,
+     "totalR": -7.700920165077667
+    },
+    "2018": {
+     "trades": 119,
+     "pf": 1.027536339137259,
+     "totalR": 2.4557176385463055
+    },
+    "2019": {
+     "trades": 135,
+     "pf": 0.9956821863155002,
+     "totalR": -0.42959739704787037
+    },
+    "2020": {
+     "trades": 80,
+     "pf": 1.7694046539211459,
+     "totalR": 36.69537084396248
+    }
+   }
+  },
+  {
+   "id": "3b9ab60428",
+   "name": "breakout_n24.follow.with_trend.asia.stop3_rr2.5",
+   "verdict": "FAIL",
+   "uses_volume": false,
+   "stats": {
+    "trades": 3574,
+    "pf": 0.9334934016946145,
+    "totalR": -173.0542746321014,
+    "t": -1.8598380184145105,
+    "dbl_pf": 0.8953559390406493,
+    "markets_profitable": [
+     3,
+     10
+    ],
+    "by_market": {
+     "NAS100": 16.0,
+     "SPX500": -34.0,
+     "USA30": -23.5,
+     "XAUUSD": 43.0,
+     "USOIL": -3.7,
+     "EURUSD": -45.7,
+     "GBPUSD": -29.0,
+     "AUDUSD": -36.0,
+     "USDJPY": 13.8,
+     "USDCAD": -73.9
+    },
+    "beats_random": 14.2
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": false,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 225,
+     "pf": 1.176722066414738,
+     "totalR": 26.225428227364656
+    },
+    "2011": {
+     "trades": 334,
+     "pf": 0.590558079135863,
+     "totalR": -107.32162401427155
+    },
+    "2012": {
+     "trades": 261,
+     "pf": 0.8771645302093526,
+     "totalR": -23.290609416471078
+    },
+    "2013": {
+     "trades": 270,
+     "pf": 0.9852675319144162,
+     "totalR": -2.7832669292725694
+    },
+    "2014": {
+     "trades": 265,
+     "pf": 0.943432974287395,
+     "totalR": -10.637851722048719
+    },
+    "2015": {
+     "trades": 324,
+     "pf": 0.9320502268714951,
+     "totalR": -15.965135416226012
+    },
+    "2016": {
+     "trades": 368,
+     "pf": 0.8038793622248415,
+     "totalR": -55.245362274888805
+    },
+    "2017": {
+     "trades": 356,
+     "pf": 1.0552002760031196,
+     "totalR": 14.092178033694468
+    },
+    "2018": {
+     "trades": 380,
+     "pf": 0.9105461110175125,
+     "totalR": -25.533780579165267
+    },
+    "2019": {
+     "trades": 342,
+     "pf": 1.2801863504544702,
+     "totalR": 64.55110994598692
+    },
+    "2020": {
+     "trades": 449,
+     "pf": 0.8898400669408004,
+     "totalR": -37.1453604868035
+    }
+   }
+  },
+  {
+   "id": "93b946b84c",
+   "name": "a158_cntd_n20.follow.high_vol.asia.stop3_rr1.5",
+   "verdict": "FAIL",
+   "uses_volume": false,
+   "stats": {
+    "trades": 1887,
+    "pf": 0.9353376065040363,
+    "totalR": -73.19766983728468,
+    "t": -1.403144680776263,
+    "dbl_pf": 0.8997217711267576,
+    "markets_profitable": [
+     3,
+     10
+    ],
+    "by_market": {
+     "NAS100": -15.6,
+     "SPX500": -3.3,
+     "USA30": 7.2,
+     "XAUUSD": 0.9,
+     "USOIL": -5.3,
+     "EURUSD": -7.2,
+     "GBPUSD": -27.7,
+     "AUDUSD": -9.7,
+     "USDJPY": 1.0,
+     "USDCAD": -13.5
+    },
+    "beats_random": 55.300000000000004
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": false,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 148,
+     "pf": 1.046375738743831,
+     "totalR": 3.8061215033090594
+    },
+    "2011": {
+     "trades": 173,
+     "pf": 1.026923217170883,
+     "totalR": 2.5976927002065615
+    },
+    "2012": {
+     "trades": 169,
+     "pf": 0.9423389517698357,
+     "totalR": -5.614560090567139
+    },
+    "2013": {
+     "trades": 182,
+     "pf": 0.8334846237660034,
+     "totalR": -17.95065940383396
+    },
+    "2014": {
+     "trades": 180,
+     "pf": 0.8373370244460522,
+     "totalR": -18.78756026061643
+    },
+    "2015": {
+     "trades": 192,
+     "pf": 0.9473097204364238,
+     "totalR": -6.024841148192762
+    },
+    "2016": {
+     "trades": 160,
+     "pf": 0.9611133124294158,
+     "totalR": -3.773259109947083
+    },
+    "2017": {
+     "trades": 182,
+     "pf": 0.8694403419364461,
+     "totalR": -15.09409000887678
+    },
+    "2018": {
+     "trades": 166,
+     "pf": 0.922243041778736,
+     "totalR": -7.960534296505493
+    },
+    "2019": {
+     "trades": 193,
+     "pf": 1.1674274926154973,
+     "totalR": 18.260110053102267
+    },
+    "2020": {
+     "trades": 142,
+     "pf": 0.7598468562114533,
+     "totalR": -22.656089775362922
+    }
+   }
+  },
+  {
+   "id": "d1f624eb0c",
+   "name": "breakout_n72.follow.with_trend.asia.stop3_rr2.5",
+   "verdict": "FAIL",
+   "uses_volume": false,
+   "stats": {
+    "trades": 2492,
+    "pf": 0.9275146650266598,
+    "totalR": -132.33675196594152,
+    "t": -1.7010387838015597,
+    "dbl_pf": 0.891330874355616,
+    "markets_profitable": [
+     3,
+     10
+    ],
+    "by_market": {
+     "NAS100": 0.1,
+     "SPX500": -5.1,
+     "USA30": 10.6,
+     "XAUUSD": 34.2,
+     "USOIL": -20.5,
+     "EURUSD": -52.4,
+     "GBPUSD": -14.7,
+     "AUDUSD": -45.0,
+     "USDJPY": -6.0,
+     "USDCAD": -33.6
+    },
+    "beats_random": 12.7
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": false,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 158,
+     "pf": 0.9845974740733542,
+     "totalR": -1.73589846017682
+    },
+    "2011": {
+     "trades": 226,
+     "pf": 0.5235668150888307,
+     "totalR": -87.00905534087883
+    },
+    "2012": {
+     "trades": 170,
+     "pf": 0.8436118836813513,
+     "totalR": -19.417660785706033
+    },
+    "2013": {
+     "trades": 184,
+     "pf": 0.9297797465671259,
+     "totalR": -9.115417880758502
+    },
+    "2014": {
+     "trades": 205,
+     "pf": 0.8965166782588818,
+     "totalR": -15.433833471260284
+    },
+    "2015": {
+     "trades": 194,
+     "pf": 1.0800891878243184,
+     "totalR": 10.74860813911114
+    },
+    "2016": {
+     "trades": 254,
+     "pf": 0.7932563508641999,
+     "totalR": -40.46849196441349
+    },
+    "2017": {
+     "trades": 272,
+     "pf": 1.004241704923503,
+     "totalR": 0.845599375868991
+    },
+    "2018": {
+     "trades": 261,
+     "pf": 0.9760817382965353,
+     "totalR": -4.613173731812051
+    },
+    "2019": {
+     "trades": 247,
+     "pf": 1.4171019379505916,
+     "totalR": 67.18195087562884
+    },
+    "2020": {
+     "trades": 321,
+     "pf": 0.8634521778241754,
+     "totalR": -33.31937872154446
+    }
+   }
+  },
+  {
+   "id": "c0d577564d",
+   "name": "zmove_n24_z2.follow.with_trend.asia.stop3_rr2.5",
+   "verdict": "FAIL",
+   "uses_volume": false,
+   "stats": {
+    "trades": 1053,
+    "pf": 0.8371845098639481,
+    "totalR": -128.53978707062106,
+    "t": -2.6108299398570605,
+    "dbl_pf": 0.8101232011336016,
+    "markets_profitable": [
+     2,
+     10
+    ],
+    "by_market": {
+     "NAS100": -32.8,
+     "SPX500": -11.8,
+     "USA30": -24.9,
+     "XAUUSD": -6.3,
+     "USOIL": -24.9,
+     "EURUSD": 23.8,
+     "GBPUSD": -24.6,
+     "AUDUSD": -14.8,
+     "USDJPY": -26.3,
+     "USDCAD": 14.1
+    },
+    "beats_random": 4.0
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": false,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 63,
+     "pf": 0.8514199297556526,
+     "totalR": -6.692552159657771
+    },
+    "2011": {
+     "trades": 86,
+     "pf": 0.4878345972685932,
+     "totalR": -36.60804059995883
+    },
+    "2012": {
+     "trades": 80,
+     "pf": 0.931497703882131,
+     "totalR": -3.913243337340896
+    },
+    "2013": {
+     "trades": 87,
+     "pf": 1.046107022581232,
+     "totalR": 2.7618413082828144
+    },
+    "2014": {
+     "trades": 100,
+     "pf": 0.6815651513264268,
+     "totalR": -24.69206469632796
+    },
+    "2015": {
+     "trades": 120,
+     "pf": 0.677526193478668,
+     "totalR": -30.740601566014732
+    },
+    "2016": {
+     "trades": 110,
+     "pf": 0.8493801836314301,
+     "totalR": -12.320674400956577
+    },
+    "2017": {
+     "trades": 109,
+     "pf": 0.7871355417477721,
+     "totalR": -18.0595445406587
+    },
+    "2018": {
+     "trades": 95,
+     "pf": 0.80844491909546,
+     "totalR": -14.079618398385236
+    },
+    "2019": {
+     "trades": 110,
+     "pf": 1.4318260187071385,
+     "totalR": 30.672312098412384
+    },
+    "2020": {
+     "trades": 93,
+     "pf": 0.7932002913220114,
+     "totalR": -14.867600778015555
+    }
+   }
+  },
+  {
+   "id": "00cf641ebe",
+   "name": "zmove_n24_z2.follow.none.any.stop3_rr2.5",
+   "verdict": "FAIL",
+   "uses_volume": false,
+   "stats": {
+    "trades": 4348,
+    "pf": 0.907674967551343,
+    "totalR": -277.80713115284965,
+    "t": -2.822079292836467,
+    "dbl_pf": 0.875495587342663,
+    "markets_profitable": [
+     1,
+     10
+    ],
+    "by_market": {
+     "NAS100": -0.7,
+     "SPX500": -4.1,
+     "USA30": -18.0,
+     "XAUUSD": 66.3,
+     "USOIL": -26.7,
+     "EURUSD": -22.2,
+     "GBPUSD": -89.2,
+     "AUDUSD": -55.9,
+     "USDJPY": -79.0,
+     "USDCAD": -48.4
+    },
+    "beats_random": 12.9
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": false,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 333,
+     "pf": 0.7976504402229434,
+     "totalR": -46.06795575464653
+    },
+    "2011": {
+     "trades": 390,
+     "pf": 0.7077953256575891,
+     "totalR": -81.5648698008114
+    },
+    "2012": {
+     "trades": 395,
+     "pf": 0.8368448530500504,
+     "totalR": -44.19441906935218
+    },
+    "2013": {
+     "trades": 368,
+     "pf": 0.8105844408097055,
+     "totalR": -48.0527370211085
+    },
+    "2014": {
+     "trades": 433,
+     "pf": 0.7406369060167151,
+     "totalR": -81.19695293473232
+    },
+    "2015": {
+     "trades": 421,
+     "pf": 0.7825352318741896,
+     "totalR": -65.78831564150971
+    },
+    "2016": {
+     "trades": 372,
+     "pf": 1.0734154386115309,
+     "totalR": 18.341462047575707
+    },
+    "2017": {
+     "trades": 399,
+     "pf": 1.1261600041374402,
+     "totalR": 33.83259825709671
+    },
+    "2018": {
+     "trades": 409,
+     "pf": 0.975610999345488,
+     "totalR": -6.9799790094311405
+    },
+    "2019": {
+     "trades": 468,
+     "pf": 1.1129012978574302,
+     "totalR": 35.24822074001706
+    },
+    "2020": {
+     "trades": 360,
+     "pf": 1.0350721355691606,
+     "totalR": 8.615817034052705
+    }
+   }
+  },
+  {
+   "id": "5a842a5139",
+   "name": "alpha007_rank0.9.follow.low_vol.asia.stop3_rr2.5",
+   "verdict": "FAIL",
+   "uses_volume": true,
+   "stats": {
+    "trades": 708,
+    "pf": 0.9075078536389402,
+    "totalR": -47.631811416570486,
+    "t": -1.1632257328235969,
+    "dbl_pf": 0.8597953736626576,
+    "markets_profitable": [
+     4,
+     10
+    ],
+    "by_market": {
+     "NAS100": -4.3,
+     "SPX500": 2.2,
+     "USA30": 13.0,
+     "XAUUSD": 46.2,
+     "USOIL": 3.7,
+     "EURUSD": -2.6,
+     "GBPUSD": -12.0,
+     "AUDUSD": -37.4,
+     "USDJPY": -44.6,
+     "USDCAD": -11.9
+    },
+    "beats_random": 31.8
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": false,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 48,
+     "pf": 0.5324952175732763,
+     "totalR": -18.15524343378453
+    },
+    "2011": {
+     "trades": 61,
+     "pf": 0.9790385554687867,
+     "totalR": -0.8809346080009752
+    },
+    "2012": {
+     "trades": 49,
+     "pf": 0.28132894942946873,
+     "totalR": -31.98753071518412
+    },
+    "2013": {
+     "trades": 56,
+     "pf": 1.489455172223033,
+     "totalR": 16.724095424391912
+    },
+    "2014": {
+     "trades": 57,
+     "pf": 1.0664332203547333,
+     "totalR": 2.5149569107179897
+    },
+    "2015": {
+     "trades": 69,
+     "pf": 0.8257621515549038,
+     "totalR": -9.039386577657421
+    },
+    "2016": {
+     "trades": 71,
+     "pf": 0.9057327528287876,
+     "totalR": -4.940081148377741
+    },
+    "2017": {
+     "trades": 61,
+     "pf": 1.6411199436323005,
+     "totalR": 22.63026037628967
+    },
+    "2018": {
+     "trades": 71,
+     "pf": 0.6518480548329478,
+     "totalR": -19.828823620519035
+    },
+    "2019": {
+     "trades": 77,
+     "pf": 0.9626433290063832,
+     "totalR": -2.107697831012899
+    },
+    "2020": {
+     "trades": 88,
+     "pf": 0.9603668416358362,
+     "totalR": -2.5614261934333236
+    }
+   }
+  },
+  {
+   "id": "c5336d4832",
+   "name": "a158_vsumd_n20.follow.low_vol.asia.stop3_rr2.5",
+   "verdict": "FAIL",
+   "uses_volume": true,
+   "stats": {
+    "trades": 361,
+    "pf": 0.9758807319897377,
+    "totalR": -6.316612372937932,
+    "t": -0.21051852168010515,
+    "dbl_pf": 0.9178354165412961,
+    "markets_profitable": [
+     4,
+     10
+    ],
+    "by_market": {
+     "NAS100": -2.1,
+     "SPX500": -3.2,
+     "USA30": -1.1,
+     "XAUUSD": 2.7,
+     "USOIL": -1.1,
+     "EURUSD": 1.7,
+     "GBPUSD": 2.0,
+     "AUDUSD": 21.6,
+     "USDJPY": -23.9,
+     "USDCAD": -3.2
+    },
+    "beats_random": 61.4
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": false,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 7,
+     "pf": 0.0,
+     "totalR": -7.2682688865545195
+    },
+    "2011": {
+     "trades": 9,
+     "pf": 0.0,
+     "totalR": -9.291537452585095
+    },
+    "2012": {
+     "trades": 7,
+     "pf": 1.776271131844841,
+     "totalR": 3.23298852739013
+    },
+    "2013": {
+     "trades": 22,
+     "pf": 1.0651557012896606,
+     "totalR": 0.9851956962872814
+    },
+    "2014": {
+     "trades": 35,
+     "pf": 0.8687088885275066,
+     "totalR": -3.4010667556533427
+    },
+    "2015": {
+     "trades": 35,
+     "pf": 1.4288203979050833,
+     "totalR": 9.66048556190184
+    },
+    "2016": {
+     "trades": 47,
+     "pf": 1.2056807750389877,
+     "totalR": 6.411049353166735
+    },
+    "2017": {
+     "trades": 43,
+     "pf": 1.0151175381323445,
+     "totalR": 0.47802427723648777
+    },
+    "2018": {
+     "trades": 71,
+     "pf": 0.43693735470098144,
+     "totalR": -34.27157136654587
+    },
+    "2019": {
+     "trades": 48,
+     "pf": 1.6584054104655772,
+     "totalR": 19.50143596861998
+    },
+    "2020": {
+     "trades": 37,
+     "pf": 1.314202198797378,
+     "totalR": 7.646652703798443
+    }
+   }
+  },
+  {
+   "id": "ba163a63e9",
+   "name": "zmove_n24_z2.follow.high_vol.any.stop3_rr2.5",
+   "verdict": "FAIL",
+   "uses_volume": false,
+   "stats": {
+    "trades": 3651,
+    "pf": 0.9080625637354949,
+    "totalR": -230.89911181680603,
+    "t": -2.5682025475073305,
+    "dbl_pf": 0.8775951724220818,
+    "markets_profitable": [
+     1,
+     10
+    ],
+    "by_market": {
+     "NAS100": -15.3,
+     "SPX500": -11.9,
+     "USA30": -26.2,
+     "XAUUSD": 52.7,
+     "USOIL": -17.8,
+     "EURUSD": -19.4,
+     "GBPUSD": -59.0,
+     "AUDUSD": -47.7,
+     "USDJPY": -46.7,
+     "USDCAD": -39.6
+    },
+    "beats_random": 20.0
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": false,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 266,
+     "pf": 0.8496227589773221,
+     "totalR": -26.833294822390886
+    },
+    "2011": {
+     "trades": 319,
+     "pf": 0.6758702283122572,
+     "totalR": -73.65920700338286
+    },
+    "2012": {
+     "trades": 345,
+     "pf": 0.8054898558610011,
+     "totalR": -46.0177333760846
+    },
+    "2013": {
+     "trades": 306,
+     "pf": 0.8284816447173,
+     "totalR": -35.355598038568075
+    },
+    "2014": {
+     "trades": 371,
+     "pf": 0.8095555197676512,
+     "totalR": -49.64587020734609
+    },
+    "2015": {
+     "trades": 353,
+     "pf": 0.7603686357941639,
+     "totalR": -61.08594801724092
+    },
+    "2016": {
+     "trades": 312,
+     "pf": 1.059577150623083,
+     "totalR": 12.547051581456827
+    },
+    "2017": {
+     "trades": 338,
+     "pf": 1.1342971716518904,
+     "totalR": 30.162935888525684
+    },
+    "2018": {
+     "trades": 339,
+     "pf": 0.9143831224107354,
+     "totalR": -20.57155240900972
+    },
+    "2019": {
+     "trades": 420,
+     "pf": 1.1100753244683939,
+     "totalR": 30.9170543285775
+    },
+    "2020": {
+     "trades": 282,
+     "pf": 1.045221731129465,
+     "totalR": 8.64305025865708
+    }
+   }
+  },
+  {
+   "id": "ba5d06265e",
+   "name": "open_distance_frac1.follow.low_vol.any.stop3_rr2.5",
+   "verdict": "FAIL",
+   "uses_volume": false,
+   "stats": {
+    "trades": 1178,
+    "pf": 0.9190316939903375,
+    "totalR": -70.09769583485539,
+    "t": -1.312096333766477,
+    "dbl_pf": 0.881707971503202,
+    "markets_profitable": [
+     4,
+     10
+    ],
+    "by_market": {
+     "NAS100": 8.1,
+     "SPX500": -3.2,
+     "USA30": 16.8,
+     "XAUUSD": 38.1,
+     "USOIL": -3.6,
+     "EURUSD": -35.4,
+     "GBPUSD": -35.8,
+     "AUDUSD": 12.7,
+     "USDJPY": -43.9,
+     "USDCAD": -24.0
+    },
+    "beats_random": 16.2
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": false,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 68,
+     "pf": 1.0811277799845143,
+     "totalR": 3.913257906363221
+    },
+    "2011": {
+     "trades": 107,
+     "pf": 0.9678142296385028,
+     "totalR": -2.4794748731443153
+    },
+    "2012": {
+     "trades": 116,
+     "pf": 0.42337157757445665,
+     "totalR": -58.11183445930498
+    },
+    "2013": {
+     "trades": 120,
+     "pf": 0.7820452819698198,
+     "totalR": -19.18721892496408
+    },
+    "2014": {
+     "trades": 108,
+     "pf": 0.5511735948234586,
+     "totalR": -40.46513090176077
+    },
+    "2015": {
+     "trades": 107,
+     "pf": 0.7406504672322107,
+     "totalR": -21.733000551976208
+    },
+    "2016": {
+     "trades": 124,
+     "pf": 1.1538544830089525,
+     "totalR": 13.215887675393683
+    },
+    "2017": {
+     "trades": 110,
+     "pf": 1.6720437097127174,
+     "totalR": 44.70138366832429
+    },
+    "2018": {
+     "trades": 116,
+     "pf": 1.0098449213879817,
+     "totalR": 0.8198786384055166
+    },
+    "2019": {
+     "trades": 88,
+     "pf": 1.1877041865291684,
+     "totalR": 11.310470580913817
+    },
+    "2020": {
+     "trades": 114,
+     "pf": 0.9745339021231918,
+     "totalR": -2.0819145931055427
+    }
+   }
+  },
+  {
+   "id": "0fc5487cf2",
+   "name": "zmove_n24_z2.follow.with_trend.any.stop3_rr2.5",
+   "verdict": "FAIL",
+   "uses_volume": false,
+   "stats": {
+    "trades": 3325,
+    "pf": 0.8822706476815554,
+    "totalR": -286.37984562006017,
+    "t": -3.240347246461708,
+    "dbl_pf": 0.8513543084048262,
+    "markets_profitable": [
+     2,
+     10
+    ],
+    "by_market": {
+     "NAS100": 15.3,
+     "SPX500": -26.2,
+     "USA30": -60.5,
+     "XAUUSD": 48.1,
+     "USOIL": -8.7,
+     "EURUSD": -6.5,
+     "GBPUSD": -76.6,
+     "AUDUSD": -44.6,
+     "USDJPY": -87.2,
+     "USDCAD": -39.5
+    },
+    "beats_random": 3.2
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": false,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 250,
+     "pf": 0.8195175468907705,
+     "totalR": -32.67680703383962
+    },
+    "2011": {
+     "trades": 311,
+     "pf": 0.5977639633151668,
+     "totalR": -97.61778187169723
+    },
+    "2012": {
+     "trades": 296,
+     "pf": 0.8704829928053608,
+     "totalR": -27.495632844792784
+    },
+    "2013": {
+     "trades": 267,
+     "pf": 0.8258873629807525,
+     "totalR": -33.03111176022869
+    },
+    "2014": {
+     "trades": 329,
+     "pf": 0.7219654660802282,
+     "totalR": -69.98455112207228
+    },
+    "2015": {
+     "trades": 336,
+     "pf": 0.7076963414081586,
+     "totalR": -75.41940218224778
+    },
+    "2016": {
+     "trades": 298,
+     "pf": 0.9476404900913701,
+     "totalR": -11.163664128275348
+    },
+    "2017": {
+     "trades": 298,
+     "pf": 1.1211063140828554,
+     "totalR": 25.396712923420207
+    },
+    "2018": {
+     "trades": 331,
+     "pf": 1.0189568119285832,
+     "totalR": 4.514410351288387
+    },
+    "2019": {
+     "trades": 336,
+     "pf": 1.1794681607661215,
+     "totalR": 42.36991647043395
+    },
+    "2020": {
+     "trades": 273,
+     "pf": 0.9436142349440048,
+     "totalR": -11.271934422049004
+    }
+   }
+  },
+  {
+   "id": "4e93361ea0",
+   "name": "big_bar_k2.follow.with_trend.asia.stop3_rr1.5",
+   "verdict": "FAIL",
+   "uses_volume": false,
+   "stats": {
+    "trades": 1195,
+    "pf": 0.9756812002943392,
+    "totalR": -17.72677353317333,
+    "t": -0.41751634411249977,
+    "dbl_pf": 0.9301336675580382,
+    "markets_profitable": [
+     3,
+     10
+    ],
+    "by_market": {
+     "NAS100": -0.3,
+     "SPX500": -18.5,
+     "USA30": -4.6,
+     "XAUUSD": 32.7,
+     "USOIL": -5.1,
+     "EURUSD": 3.6,
+     "GBPUSD": -19.6,
+     "AUDUSD": 14.3,
+     "USDJPY": -2.7,
+     "USDCAD": -17.5
+    },
+    "beats_random": 75.7
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": false,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 78,
+     "pf": 1.0216064807884082,
+     "totalR": 1.0037880593283617
+    },
+    "2011": {
+     "trades": 102,
+     "pf": 0.6065830249661003,
+     "totalR": -28.86300472702636
+    },
+    "2012": {
+     "trades": 100,
+     "pf": 1.352376856419418,
+     "totalR": 18.49162342506252
+    },
+    "2013": {
+     "trades": 102,
+     "pf": 1.2240354968586953,
+     "totalR": 12.477392885845815
+    },
+    "2014": {
+     "trades": 102,
+     "pf": 0.6873853909080111,
+     "totalR": -22.098737646720128
+    },
+    "2015": {
+     "trades": 115,
+     "pf": 1.2337292486112779,
+     "totalR": 14.879875654338221
+    },
+    "2016": {
+     "trades": 135,
+     "pf": 1.0574636276896878,
+     "totalR": 4.528257823971801
+    },
+    "2017": {
+     "trades": 118,
+     "pf": 1.0852579678712573,
+     "totalR": 5.900367848880052
+    },
+    "2018": {
+     "trades": 123,
+     "pf": 1.076659943953788,
+     "totalR": 5.553360135772071
+    },
+    "2019": {
+     "trades": 120,
+     "pf": 1.1601896428930385,
+     "totalR": 10.997940636731466
+    },
+    "2020": {
+     "trades": 100,
+     "pf": 0.4760326981340517,
+     "totalR": -40.59763762935714
+    }
+   }
+  },
+  {
+   "id": "5a57fa9cad",
+   "name": "zmove_n72_z2.follow.high_vol.any.stop3_rr2.5",
+   "verdict": "FAIL",
+   "uses_volume": false,
+   "stats": {
+    "trades": 2132,
+    "pf": 0.9271666543965857,
+    "totalR": -112.31632924993426,
+    "t": -1.5710517582725259,
+    "dbl_pf": 0.8976120099745061,
+    "markets_profitable": [
+     1,
+     10
+    ],
+    "by_market": {
+     "NAS100": -23.2,
+     "SPX500": -11.7,
+     "USA30": -9.7,
+     "XAUUSD": -3.3,
+     "USOIL": 28.4,
+     "EURUSD": -7.8,
+     "GBPUSD": -7.0,
+     "AUDUSD": -15.7,
+     "USDJPY": -36.5,
+     "USDCAD": -25.9
+    },
+    "beats_random": 47.3
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": false,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 152,
+     "pf": 0.7225651363507243,
+     "totalR": -31.650248014560468
+    },
+    "2011": {
+     "trades": 174,
+     "pf": 0.9181360779712339,
+     "totalR": -9.845893211215703
+    },
+    "2012": {
+     "trades": 213,
+     "pf": 0.9019586055054275,
+     "totalR": -14.904176727457724
+    },
+    "2013": {
+     "trades": 176,
+     "pf": 0.943996826849418,
+     "totalR": -6.858685161076147
+    },
+    "2014": {
+     "trades": 204,
+     "pf": 1.128819113143786,
+     "totalR": 17.75933774022895
+    },
+    "2015": {
+     "trades": 211,
+     "pf": 0.8144834121678024,
+     "totalR": -29.439647704331023
+    },
+    "2016": {
+     "trades": 165,
+     "pf": 0.9452792659335473,
+     "totalR": -6.593701804783756
+    },
+    "2017": {
+     "trades": 200,
+     "pf": 1.0210764335911766,
+     "totalR": 3.0219773508323993
+    },
+    "2018": {
+     "trades": 183,
+     "pf": 0.8086057835109497,
+     "totalR": -26.975473881433228
+    },
+    "2019": {
+     "trades": 256,
+     "pf": 1.058015158286667,
+     "totalR": 10.663008242215945
+    },
+    "2020": {
+     "trades": 198,
+     "pf": 0.8818751883407631,
+     "totalR": -17.49282607835349
+    }
+   }
+  },
+  {
+   "id": "50a7905a6e",
+   "name": "zmove_n24_z2.5.follow.with_trend.any.stop2_rr2.5",
+   "verdict": "FAIL",
+   "uses_volume": false,
+   "stats": {
+    "trades": 2092,
+    "pf": 0.9214695073252674,
+    "totalR": -122.37402052728041,
+    "t": -1.7028745194311663,
+    "dbl_pf": 0.8793950442081138,
+    "markets_profitable": [
+     2,
+     10
+    ],
+    "by_market": {
+     "NAS100": 6.6,
+     "SPX500": -16.3,
+     "USA30": -34.4,
+     "XAUUSD": 63.4,
+     "USOIL": -15.3,
+     "EURUSD": -0.7,
+     "GBPUSD": -21.1,
+     "AUDUSD": -10.8,
+     "USDJPY": -27.0,
+     "USDCAD": -66.7
+    },
+    "beats_random": 69.3
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": false,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 154,
+     "pf": 0.6977014085364379,
+     "totalR": -36.536733141253755
+    },
+    "2011": {
+     "trades": 176,
+     "pf": 0.7725760542182136,
+     "totalR": -30.99517318076
+    },
+    "2012": {
+     "trades": 205,
+     "pf": 0.9227742067297451,
+     "totalR": -11.815210690445209
+    },
+    "2013": {
+     "trades": 180,
+     "pf": 0.6635853351394676,
+     "totalR": -48.48117081014705
+    },
+    "2014": {
+     "trades": 223,
+     "pf": 0.6375368627362042,
+     "totalR": -65.51106392984096
+    },
+    "2015": {
+     "trades": 197,
+     "pf": 0.5960142572733259,
+     "totalR": -65.47383191703895
+    },
+    "2016": {
+     "trades": 170,
+     "pf": 1.2516864886850516,
+     "totalR": 28.85747781689587
+    },
+    "2017": {
+     "trades": 179,
+     "pf": 1.2783955176733308,
+     "totalR": 33.843200710093505
+    },
+    "2018": {
+     "trades": 182,
+     "pf": 0.9431656406221195,
+     "totalR": -7.725574243884811
+    },
+    "2019": {
+     "trades": 250,
+     "pf": 1.5092842621640954,
+     "totalR": 81.68828961852044
+    },
+    "2020": {
+     "trades": 176,
+     "pf": 0.9982574789168251,
+     "totalR": -0.2242307594194468
+    }
+   }
+  },
+  {
+   "id": "be528f983b",
+   "name": "big_bar_k3.follow.none.asia.stop3_rr2.5",
+   "verdict": "FAIL",
+   "uses_volume": false,
+   "stats": {
+    "trades": 592,
+    "pf": 0.9345296450621393,
+    "totalR": -28.145399830140246,
+    "t": -0.7449965800944592,
+    "dbl_pf": 0.8986966591761938,
+    "markets_profitable": [
+     4,
+     10
+    ],
+    "by_market": {
+     "NAS100": 4.2,
+     "SPX500": 1.9,
+     "USA30": -3.6,
+     "XAUUSD": 13.6,
+     "USOIL": 7.6,
+     "EURUSD": -14.2,
+     "GBPUSD": -5.4,
+     "AUDUSD": -1.1,
+     "USDJPY": -28.2,
+     "USDCAD": -2.9
+    },
+    "beats_random": 50.7
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": false,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 46,
+     "pf": 0.46156273468273723,
+     "totalR": -20.124825387375715
+    },
+    "2011": {
+     "trades": 53,
+     "pf": 0.6379413591430485,
+     "totalR": -15.511620638596174
+    },
+    "2012": {
+     "trades": 49,
+     "pf": 0.896400609287831,
+     "totalR": -3.7311203744569603
+    },
+    "2013": {
+     "trades": 55,
+     "pf": 1.0087289245768636,
+     "totalR": 0.3402049871641051
+    },
+    "2014": {
+     "trades": 60,
+     "pf": 0.5526596721543778,
+     "totalR": -22.089680746711693
+    },
+    "2015": {
+     "trades": 61,
+     "pf": 1.0507831668488747,
+     "totalR": 2.1349726919869005
+    },
+    "2016": {
+     "trades": 66,
+     "pf": 0.884594421078659,
+     "totalR": -5.568656344634859
+    },
+    "2017": {
+     "trades": 44,
+     "pf": 1.2492449285619687,
+     "totalR": 7.410369317789041
+    },
+    "2018": {
+     "trades": 69,
+     "pf": 1.8175456966333572,
+     "totalR": 32.48810415133109
+    },
+    "2019": {
+     "trades": 57,
+     "pf": 1.42110261754245,
+     "totalR": 15.447743516170977
+    },
+    "2020": {
+     "trades": 32,
+     "pf": 0.3436747235463915,
+     "totalR": -18.940891002806957
+    }
+   }
+  },
+  {
+   "id": "44419fd0ec",
+   "name": "zmove_n24_z2.5.follow.with_trend.ny.stop2_rr2.5",
+   "verdict": "FAIL",
+   "uses_volume": false,
+   "stats": {
+    "trades": 1275,
+    "pf": 0.9349424566358765,
+    "totalR": -61.69779197500267,
+    "t": -1.093273642578237,
+    "dbl_pf": 0.8944344537170886,
+    "markets_profitable": [
+     3,
+     10
+    ],
+    "by_market": {
+     "NAS100": 15.3,
+     "SPX500": -21.0,
+     "USA30": -11.8,
+     "XAUUSD": 58.3,
+     "USOIL": -8.0,
+     "EURUSD": -18.7,
+     "GBPUSD": -25.0,
+     "AUDUSD": 7.3,
+     "USDJPY": -20.0,
+     "USDCAD": -38.0
+    },
+    "beats_random": 74.1
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": false,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 87,
+     "pf": 0.7320042024576743,
+     "totalR": -18.16850027804884
+    },
+    "2011": {
+     "trades": 103,
+     "pf": 0.8175137089357334,
+     "totalR": -14.434731837151203
+    },
+    "2012": {
+     "trades": 135,
+     "pf": 1.1153426653577267,
+     "totalR": 11.019546421263696
+    },
+    "2013": {
+     "trades": 113,
+     "pf": 0.5496934782981808,
+     "totalR": -42.64947241312699
+    },
+    "2014": {
+     "trades": 133,
+     "pf": 0.9351185900340256,
+     "totalR": -6.376721774925802
+    },
+    "2015": {
+     "trades": 114,
+     "pf": 0.7120954255395756,
+     "totalR": -26.056371764076033
+    },
+    "2016": {
+     "trades": 89,
+     "pf": 1.1754040428784958,
+     "totalR": 10.721441901750438
+    },
+    "2017": {
+     "trades": 122,
+     "pf": 1.241218398382332,
+     "totalR": 20.160006375046898
+    },
+    "2018": {
+     "trades": 117,
+     "pf": 0.8186623483814479,
+     "totalR": -16.428396139559105
+    },
+    "2019": {
+     "trades": 155,
+     "pf": 1.3139757758604507,
+     "totalR": 33.06992690930567
+    },
+    "2020": {
+     "trades": 107,
+     "pf": 0.8465313989828837,
+     "totalR": -12.5545193754814
+    }
+   }
+  },
+  {
+   "id": "6cf82d42e7",
+   "name": "fair_value_gap_k1.follow.low_vol.asia.stop2_rr2.5",
+   "verdict": "FAIL",
+   "uses_volume": false,
+   "stats": {
+    "trades": 743,
+    "pf": 0.6698909903216781,
+    "totalR": -199.42189471156763,
+    "t": -5.023367910493624,
+    "dbl_pf": 0.6256257076257973,
+    "markets_profitable": [
+     2,
+     10
+    ],
+    "by_market": {
+     "NAS100": -32.9,
+     "SPX500": -45.3,
+     "USA30": -36.3,
+     "XAUUSD": 11.1,
+     "USOIL": 15.9,
+     "EURUSD": -5.5,
+     "GBPUSD": -29.1,
+     "AUDUSD": -17.7,
+     "USDJPY": -44.1,
+     "USDCAD": -15.4
+    },
+    "beats_random": 0.0
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": false,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 43,
+     "pf": 0.5440529618702024,
+     "totalR": -16.589565938997353
+    },
+    "2011": {
+     "trades": 62,
+     "pf": 0.6440973625156831,
+     "totalR": -17.72030078281645
+    },
+    "2012": {
+     "trades": 63,
+     "pf": 0.29214201156018593,
+     "totalR": -41.7768661213707
+    },
+    "2013": {
+     "trades": 61,
+     "pf": 0.4564344306973555,
+     "totalR": -29.258205501700985
+    },
+    "2014": {
+     "trades": 52,
+     "pf": 0.27114590543315076,
+     "totalR": -35.658680058065784
+    },
+    "2015": {
+     "trades": 59,
+     "pf": 0.5872789823887038,
+     "totalR": -19.860742488317193
+    },
+    "2016": {
+     "trades": 74,
+     "pf": 0.9138076800295983,
+     "totalR": -4.874907104180432
+    },
+    "2017": {
+     "trades": 80,
+     "pf": 1.3491269462048412,
+     "totalR": 18.47725548679638
+    },
+    "2018": {
+     "trades": 77,
+     "pf": 0.872323442925384,
+     "totalR": -7.530810179047624
+    },
+    "2019": {
+     "trades": 84,
+     "pf": 0.809701755604781,
+     "totalR": -12.675090848723165
+    },
+    "2020": {
+     "trades": 88,
+     "pf": 0.5621006841410646,
+     "totalR": -31.95398117514435
+    }
+   }
+  },
+  {
+   "id": "6c30996866",
+   "name": "fair_value_gap_k1.follow.low_vol.asia.stop3_rr1.5",
+   "verdict": "FAIL",
+   "uses_volume": false,
+   "stats": {
+    "trades": 737,
+    "pf": 0.741137431857564,
+    "totalR": -128.57861090953242,
+    "t": -3.9996084435085546,
+    "dbl_pf": 0.7026664103504847,
+    "markets_profitable": [
+     2,
+     10
+    ],
+    "by_market": {
+     "NAS100": -30.1,
+     "SPX500": -41.2,
+     "USA30": -13.0,
+     "XAUUSD": 16.2,
+     "USOIL": 5.6,
+     "EURUSD": -2.4,
+     "GBPUSD": -16.1,
+     "AUDUSD": -12.0,
+     "USDJPY": -27.3,
+     "USDCAD": -8.3
+    },
+    "beats_random": 0.2
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": false,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 43,
+     "pf": 0.6260044426924165,
+     "totalR": -11.513438149157112
+    },
+    "2011": {
+     "trades": 61,
+     "pf": 0.696870692173308,
+     "totalR": -12.393856369802286
+    },
+    "2012": {
+     "trades": 63,
+     "pf": 0.44512971735235063,
+     "totalR": -27.5862301755369
+    },
+    "2013": {
+     "trades": 59,
+     "pf": 1.0447376428793003,
+     "totalR": 1.5779295864992122
+    },
+    "2014": {
+     "trades": 52,
+     "pf": 0.40300482924198544,
+     "totalR": -24.937686079300438
+    },
+    "2015": {
+     "trades": 58,
+     "pf": 0.8368554243679098,
+     "totalR": -6.0575278543767315
+    },
+    "2016": {
+     "trades": 74,
+     "pf": 0.8241159950213524,
+     "totalR": -8.4931181210871
+    },
+    "2017": {
+     "trades": 79,
+     "pf": 1.1309829647285112,
+     "totalR": 5.801590672101803
+    },
+    "2018": {
+     "trades": 77,
+     "pf": 0.7227729677556698,
+     "totalR": -14.640236164779019
+    },
+    "2019": {
+     "trades": 84,
+     "pf": 0.9986697967296758,
+     "totalR": -0.06833606069146159
+    },
+    "2020": {
+     "trades": 87,
+     "pf": 0.5298773457000072,
+     "totalR": -30.267702193402386
+    }
+   }
+  },
+  {
+   "id": "f87eecf809",
+   "name": "fair_value_gap_k1.follow.against_trend.asia.stop3_rr2.5",
+   "verdict": "FAIL",
+   "uses_volume": false,
+   "stats": {
+    "trades": 529,
+    "pf": 0.8629571332718263,
+    "totalR": -54.959160763871175,
+    "t": -1.545581478495879,
+    "dbl_pf": 0.8303840603409824,
+    "markets_profitable": [
+     4,
+     10
+    ],
+    "by_market": {
+     "NAS100": -13.0,
+     "SPX500": -17.4,
+     "USA30": -3.7,
+     "XAUUSD": 16.9,
+     "USOIL": -13.5,
+     "EURUSD": 1.0,
+     "GBPUSD": 7.8,
+     "AUDUSD": -11.7,
+     "USDJPY": -21.9,
+     "USDCAD": 0.5
+    },
+    "beats_random": 27.700000000000003
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": false,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 32,
+     "pf": 0.9492934081375556,
+     "totalR": -1.1962951128772392
+    },
+    "2011": {
+     "trades": 45,
+     "pf": 0.9877309445685004,
+     "totalR": -0.4018585044969203
+    },
+    "2012": {
+     "trades": 35,
+     "pf": 0.4303840981583973,
+     "totalR": -17.26222221736855
+    },
+    "2013": {
+     "trades": 35,
+     "pf": 1.8048709351451686,
+     "totalR": 16.575222828632693
+    },
+    "2014": {
+     "trades": 42,
+     "pf": 0.7146616578554952,
+     "totalR": -9.457373595206949
+    },
+    "2015": {
+     "trades": 35,
+     "pf": 0.4999247096480119,
+     "totalR": -14.902035200683637
+    },
+    "2016": {
+     "trades": 70,
+     "pf": 1.1778671263700167,
+     "totalR": 8.624977363259374
+    },
+    "2017": {
+     "trades": 61,
+     "pf": 0.822579173706579,
+     "totalR": -8.350176068297134
+    },
+    "2018": {
+     "trades": 56,
+     "pf": 1.3286501906883814,
+     "totalR": 12.249479702900967
+    },
+    "2019": {
+     "trades": 62,
+     "pf": 0.6828418434047273,
+     "totalR": -16.08940356288324
+    },
+    "2020": {
+     "trades": 56,
+     "pf": 0.47664378498420035,
+     "totalR": -24.749476396850532
+    }
+   }
+  },
+  {
+   "id": "c9e430d9cc",
+   "name": "gtja118_open_reach_n20.follow.low_vol.london.stop3_rr2.5",
+   "verdict": "FAIL",
+   "uses_volume": true,
+   "stats": {
+    "trades": 2091,
+    "pf": 0.8987444688430068,
+    "totalR": -158.367056163963,
+    "t": -2.2219198871832124,
+    "dbl_pf": 0.8460942121161016,
+    "markets_profitable": [
+     2,
+     10
+    ],
+    "by_market": {
+     "NAS100": 11.9,
+     "SPX500": -9.7,
+     "USA30": -33.1,
+     "XAUUSD": 13.2,
+     "USOIL": -18.6,
+     "EURUSD": -17.7,
+     "GBPUSD": -28.2,
+     "AUDUSD": -11.5,
+     "USDJPY": -41.7,
+     "USDCAD": -23.0
+    },
+    "beats_random": 6.6000000000000005
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": false,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 135,
+     "pf": 0.6962221478170861,
+     "totalR": -32.378008307463524
+    },
+    "2011": {
+     "trades": 164,
+     "pf": 0.9259761700539743,
+     "totalR": -8.989709525399464
+    },
+    "2012": {
+     "trades": 165,
+     "pf": 0.6072083562968789,
+     "totalR": -54.16336397801524
+    },
+    "2013": {
+     "trades": 138,
+     "pf": 1.1190521650994951,
+     "totalR": 11.550887465335425
+    },
+    "2014": {
+     "trades": 173,
+     "pf": 0.8247473731631946,
+     "totalR": -23.454101161388348
+    },
+    "2015": {
+     "trades": 197,
+     "pf": 0.846825309352968,
+     "totalR": -22.85074722101062
+    },
+    "2016": {
+     "trades": 219,
+     "pf": 0.8329987936958753,
+     "totalR": -28.229731083565248
+    },
+    "2017": {
+     "trades": 186,
+     "pf": 1.3521978987846204,
+     "totalR": 42.958516850214785
+    },
+    "2018": {
+     "trades": 239,
+     "pf": 0.9155921418619526,
+     "totalR": -15.01536755717396
+    },
+    "2019": {
+     "trades": 202,
+     "pf": 0.8732897723275068,
+     "totalR": -19.373321424961713
+    },
+    "2020": {
+     "trades": 273,
+     "pf": 0.9570914103177401,
+     "totalR": -8.422110220535115
+    }
+   }
+  },
+  {
+   "id": "aabfee74d4",
+   "name": "lunar_phase_synodic29.5306.fade.high_vol.any.stop2_rr1.5",
+   "verdict": "FAIL",
+   "uses_volume": false,
+   "stats": {
+    "trades": 1269,
+    "pf": 0.9390908243743595,
+    "totalR": -48.43317881828524,
+    "t": -1.0988323885515026,
+    "dbl_pf": 0.8886164928680178,
+    "markets_profitable": [
+     4,
+     10
+    ],
+    "by_market": {
+     "NAS100": -10.8,
+     "SPX500": -10.9,
+     "USA30": -11.0,
+     "XAUUSD": 6.7,
+     "USOIL": 15.8,
+     "EURUSD": -11.5,
+     "GBPUSD": -4.6,
+     "AUDUSD": 4.3,
+     "USDJPY": 8.3,
+     "USDCAD": -34.7
+    },
+    "beats_random": 76.3
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": false,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 90,
+     "pf": 0.8874386337539986,
+     "totalR": -6.384246442238785
+    },
+    "2011": {
+     "trades": 116,
+     "pf": 0.8206373071034755,
+     "totalR": -13.612817532644463
+    },
+    "2012": {
+     "trades": 130,
+     "pf": 1.6410848296832241,
+     "totalR": 40.058940736602246
+    },
+    "2013": {
+     "trades": 106,
+     "pf": 1.133422563083386,
+     "totalR": 8.044339925394361
+    },
+    "2014": {
+     "trades": 137,
+     "pf": 0.8232549825828555,
+     "totalR": -15.801954232221135
+    },
+    "2015": {
+     "trades": 93,
+     "pf": 0.9763001637139875,
+     "totalR": -1.4317134017938904
+    },
+    "2016": {
+     "trades": 128,
+     "pf": 0.7862509325501701,
+     "totalR": -18.449601916338253
+    },
+    "2017": {
+     "trades": 132,
+     "pf": 0.6709479162496179,
+     "totalR": -30.828793476900064
+    },
+    "2018": {
+     "trades": 112,
+     "pf": 1.050349635624836,
+     "totalR": 3.380249262219425
+    },
+    "2019": {
+     "trades": 131,
+     "pf": 0.7133375044823291,
+     "totalR": -26.007582717677256
+    },
+    "2020": {
+     "trades": 94,
+     "pf": 1.241851502211654,
+     "totalR": 12.600000977312574
+    }
+   }
+  },
+  {
+   "id": "b120889724",
+   "name": "streak_k5.follow.low_vol.asia.stop3_rr2.5",
+   "verdict": "FAIL",
+   "uses_volume": false,
+   "stats": {
+    "trades": 2011,
+    "pf": 0.9017740300822388,
+    "totalR": -142.86443358019798,
+    "t": -2.0912065568530345,
+    "dbl_pf": 0.8583933751046889,
+    "markets_profitable": [
+     1,
+     10
+    ],
+    "by_market": {
+     "NAS100": 14.5,
+     "SPX500": -5.7,
+     "USA30": -13.0,
+     "XAUUSD": -16.3,
+     "USOIL": -5.7,
+     "EURUSD": -18.8,
+     "GBPUSD": -43.1,
+     "AUDUSD": -32.1,
+     "USDJPY": -18.9,
+     "USDCAD": -3.7
+    },
+    "beats_random": 9.9
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": false,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 148,
+     "pf": 0.967708002596532,
+     "totalR": -3.337405423145489
+    },
+    "2011": {
+     "trades": 220,
+     "pf": 0.751011704128917,
+     "totalR": -41.906693901961376
+    },
+    "2012": {
+     "trades": 146,
+     "pf": 0.6957270549913999,
+     "totalR": -34.17262514675345
+    },
+    "2013": {
+     "trades": 124,
+     "pf": 0.8803295660674726,
+     "totalR": -11.248183623155013
+    },
+    "2014": {
+     "trades": 158,
+     "pf": 0.8051810000058116,
+     "totalR": -23.598492170170164
+    },
+    "2015": {
+     "trades": 191,
+     "pf": 0.7189135893857485,
+     "totalR": -40.68734996148974
+    },
+    "2016": {
+     "trades": 209,
+     "pf": 1.064678244492887,
+     "totalR": 9.309571810324606
+    },
+    "2017": {
+     "trades": 170,
+     "pf": 1.2184036652326715,
+     "totalR": 24.881994152667378
+    },
+    "2018": {
+     "trades": 228,
+     "pf": 0.8348383307469586,
+     "totalR": -27.460307351812865
+    },
+    "2019": {
+     "trades": 177,
+     "pf": 0.8387475228712448,
+     "totalR": -20.631831925529823
+    },
+    "2020": {
+     "trades": 240,
+     "pf": 1.1639228341886791,
+     "totalR": 25.986889960827945
+    }
+   }
+  },
+  {
+   "id": "35a2c2e4a1",
+   "name": "a158_rsqr_n20.follow.none.asia.stop3_rr1.5",
+   "verdict": "FAIL",
+   "uses_volume": false,
+   "stats": {
+    "trades": 2672,
+    "pf": 0.9688550739932801,
+    "totalR": -49.43766671748653,
+    "t": -0.7931021355104649,
+    "dbl_pf": 0.9245312496484971,
+    "markets_profitable": [
+     4,
+     10
+    ],
+    "by_market": {
+     "NAS100": -13.9,
+     "SPX500": -24.4,
+     "USA30": 12.9,
+     "XAUUSD": 30.1,
+     "USOIL": -18.8,
+     "EURUSD": -7.1,
+     "GBPUSD": -20.6,
+     "AUDUSD": 3.5,
+     "USDJPY": 19.8,
+     "USDCAD": -30.9
+    },
+    "beats_random": 69.69999999999999
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": false,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 193,
+     "pf": 0.9635009502852206,
+     "totalR": -4.115414775601415
+    },
+    "2011": {
+     "trades": 214,
+     "pf": 0.8231148289418948,
+     "totalR": -23.51016063638734
+    },
+    "2012": {
+     "trades": 252,
+     "pf": 0.7372047866819653,
+     "totalR": -41.93067078963223
+    },
+    "2013": {
+     "trades": 214,
+     "pf": 1.1096507208118498,
+     "totalR": 12.891901783892683
+    },
+    "2014": {
+     "trades": 201,
+     "pf": 0.9605339563883577,
+     "totalR": -4.76877785090841
+    },
+    "2015": {
+     "trades": 247,
+     "pf": 0.8922359962969485,
+     "totalR": -16.24180623589745
+    },
+    "2016": {
+     "trades": 265,
+     "pf": 1.1102887863514295,
+     "totalR": 16.61984488728902
+    },
+    "2017": {
+     "trades": 261,
+     "pf": 1.2456740793122059,
+     "totalR": 34.63188067577649
+    },
+    "2018": {
+     "trades": 273,
+     "pf": 0.9979779116955177,
+     "totalR": -0.3317190800656853
+    },
+    "2019": {
+     "trades": 276,
+     "pf": 0.9510244919173464,
+     "totalR": -8.273663226185356
+    },
+    "2020": {
+     "trades": 276,
+     "pf": 0.9144128588032558,
+     "totalR": -14.409081469766885
+    }
+   }
+  },
+  {
+   "id": "e80f5a143d",
+   "name": "a158_rsqr_n20.follow.low_vol.any.stop3_rr2.5",
+   "verdict": "FAIL",
+   "uses_volume": false,
+   "stats": {
+    "trades": 4668,
+    "pf": 0.9885170095288116,
+    "totalR": -36.06562828912371,
+    "t": -0.34935833189473153,
+    "dbl_pf": 0.9395378872405667,
+    "markets_profitable": [
+     5,
+     10
+    ],
+    "by_market": {
+     "NAS100": 103.1,
+     "SPX500": 48.0,
+     "USA30": 56.5,
+     "XAUUSD": 23.5,
+     "USOIL": 20.0,
+     "EURUSD": -63.6,
+     "GBPUSD": -74.6,
+     "AUDUSD": -41.6,
+     "USDJPY": -14.0,
+     "USDCAD": -93.4
+    },
+    "beats_random": 74.0
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": true,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 331,
+     "pf": 0.881838265194619,
+     "totalR": -26.710648886067116
+    },
+    "2011": {
+     "trades": 401,
+     "pf": 0.885897705723601,
+     "totalR": -31.61932190915651
+    },
+    "2012": {
+     "trades": 416,
+     "pf": 0.8439468065509399,
+     "totalR": -44.952327923600855
+    },
+    "2013": {
+     "trades": 419,
+     "pf": 0.9918149073274531,
+     "totalR": -2.3079381186045467
+    },
+    "2014": {
+     "trades": 388,
+     "pf": 0.9677871406381563,
+     "totalR": -8.546371209977139
+    },
+    "2015": {
+     "trades": 472,
+     "pf": 0.9273570993820291,
+     "totalR": -23.191330517259992
+    },
+    "2016": {
+     "trades": 456,
+     "pf": 1.0470380293847672,
+     "totalR": 14.317959353900612
+    },
+    "2017": {
+     "trades": 417,
+     "pf": 1.0973822701988616,
+     "totalR": 27.215614417927597
+    },
+    "2018": {
+     "trades": 453,
+     "pf": 0.9545691945490364,
+     "totalR": -13.995100528941865
+    },
+    "2019": {
+     "trades": 420,
+     "pf": 1.0466697834003746,
+     "totalR": 13.254791182962123
+    },
+    "2020": {
+     "trades": 495,
+     "pf": 1.1968992448542715,
+     "totalR": 60.46904584969399
+    }
+   }
+  },
+  {
+   "id": "ed73f39ccf",
+   "name": "a158_rsqr_n20.follow.low_vol.london.stop3_rr2.5",
+   "verdict": "FAIL",
+   "uses_volume": false,
+   "stats": {
+    "trades": 1385,
+    "pf": 0.8801218495013453,
+    "totalR": -124.86315682059107,
+    "t": -2.1605188743815713,
+    "dbl_pf": 0.8282276355992509,
+    "markets_profitable": [
+     5,
+     10
+    ],
+    "by_market": {
+     "NAS100": 25.5,
+     "SPX500": 5.7,
+     "USA30": 9.6,
+     "XAUUSD": 13.3,
+     "USOIL": 0.6,
+     "EURUSD": -32.2,
+     "GBPUSD": -54.3,
+     "AUDUSD": -8.5,
+     "USDJPY": -38.5,
+     "USDCAD": -46.1
+    },
+    "beats_random": 6.2
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": true,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 106,
+     "pf": 0.6162172195461523,
+     "totalR": -32.853975456973856
+    },
+    "2011": {
+     "trades": 127,
+     "pf": 0.756308478292472,
+     "totalR": -23.94378009482687
+    },
+    "2012": {
+     "trades": 110,
+     "pf": 0.6193619255491517,
+     "totalR": -33.538614296214114
+    },
+    "2013": {
+     "trades": 105,
+     "pf": 0.7327623876029686,
+     "totalR": -22.503882782419364
+    },
+    "2014": {
+     "trades": 106,
+     "pf": 0.9219177024120085,
+     "totalR": -6.247236597015197
+    },
+    "2015": {
+     "trades": 143,
+     "pf": 0.902020979428158,
+     "totalR": -10.482173486528731
+    },
+    "2016": {
+     "trades": 134,
+     "pf": 0.9711188299789647,
+     "totalR": -2.8161758265813237
+    },
+    "2017": {
+     "trades": 118,
+     "pf": 0.990547412911189,
+     "totalR": -0.8243780461896524
+    },
+    "2018": {
+     "trades": 156,
+     "pf": 0.8942563964713448,
+     "totalR": -12.366603010910131
+    },
+    "2019": {
+     "trades": 116,
+     "pf": 1.022776287551784,
+     "totalR": 1.921024367762087
+    },
+    "2020": {
+     "trades": 164,
+     "pf": 1.1671977033180139,
+     "totalR": 18.792638409306075
+    }
+   }
+  },
+  {
+   "id": "52cb777da0",
+   "name": "alpha052_q0.95.fade.low_vol.asia.stop3_rr2.5",
+   "verdict": "FAIL",
+   "uses_volume": true,
+   "stats": {
+    "trades": 3095,
+    "pf": 0.9436810567251195,
+    "totalR": -118.43239252358117,
+    "t": -1.4285553373064088,
+    "dbl_pf": 0.8996797129668208,
+    "markets_profitable": [
+     3,
+     10
+    ],
+    "by_market": {
+     "NAS100": -8.8,
+     "SPX500": 38.6,
+     "USA30": -6.2,
+     "XAUUSD": 15.0,
+     "USOIL": 15.7,
+     "EURUSD": -46.3,
+     "GBPUSD": -44.9,
+     "AUDUSD": -27.3,
+     "USDJPY": -34.7,
+     "USDCAD": -19.5
+    },
+    "beats_random": 20.599999999999998
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": false,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 200,
+     "pf": 1.2563217901296073,
+     "totalR": 31.234111165994747
+    },
+    "2011": {
+     "trades": 275,
+     "pf": 0.673051297627441,
+     "totalR": -63.99579669166256
+    },
+    "2012": {
+     "trades": 273,
+     "pf": 0.9542775118063983,
+     "totalR": -8.519367455614987
+    },
+    "2013": {
+     "trades": 259,
+     "pf": 1.0978271911135578,
+     "totalR": 16.42248949985839
+    },
+    "2014": {
+     "trades": 247,
+     "pf": 0.9998069551103879,
+     "totalR": -0.03226563505094404
+    },
+    "2015": {
+     "trades": 293,
+     "pf": 0.8543887363823498,
+     "totalR": -29.822470578059594
+    },
+    "2016": {
+     "trades": 302,
+     "pf": 0.7675577209142898,
+     "totalR": -50.5635095838617
+    },
+    "2017": {
+     "trades": 282,
+     "pf": 1.013755131047037,
+     "totalR": 2.665233583285371
+    },
+    "2018": {
+     "trades": 308,
+     "pf": 1.0745371751624846,
+     "totalR": 14.986236871453105
+    },
+    "2019": {
+     "trades": 313,
+     "pf": 1.057682781875149,
+     "totalR": 11.75518240891705
+    },
+    "2020": {
+     "trades": 343,
+     "pf": 0.8248500043089282,
+     "totalR": -42.562236108840054
+    }
+   }
+  },
+  {
+   "id": "318b6c91ef",
+   "name": "a158_rsqr_n20.follow.none.asia.stop3_rr2.5",
+   "verdict": "FAIL",
+   "uses_volume": false,
+   "stats": {
+    "trades": 2527,
+    "pf": 1.0055265418238908,
+    "totalR": 9.539925494532405,
+    "t": 0.1233058399458559,
+    "dbl_pf": 0.9647364107159369,
+    "markets_profitable": [
+     5,
+     10
+    ],
+    "by_market": {
+     "NAS100": -16.6,
+     "SPX500": -12.7,
+     "USA30": 31.3,
+     "XAUUSD": 25.1,
+     "USOIL": 14.3,
+     "EURUSD": -22.7,
+     "GBPUSD": 7.6,
+     "AUDUSD": -0.4,
+     "USDJPY": 9.2,
+     "USDCAD": -25.5
+    },
+    "beats_random": 84.7
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": true,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 185,
+     "pf": 1.012103982461671,
+     "totalR": 1.4945124414447957
+    },
+    "2011": {
+     "trades": 208,
+     "pf": 0.8047659492470957,
+     "totalR": -28.96943838440241
+    },
+    "2012": {
+     "trades": 242,
+     "pf": 0.8177011392443553,
+     "totalR": -30.43954792801681
+    },
+    "2013": {
+     "trades": 204,
+     "pf": 1.1616940200768842,
+     "totalR": 21.293394990516962
+    },
+    "2014": {
+     "trades": 191,
+     "pf": 1.124265441177771,
+     "totalR": 15.832406027793517
+    },
+    "2015": {
+     "trades": 231,
+     "pf": 0.920617543034096,
+     "totalR": -12.684188597259997
+    },
+    "2016": {
+     "trades": 246,
+     "pf": 1.1800496578862028,
+     "totalR": 28.888425860903546
+    },
+    "2017": {
+     "trades": 241,
+     "pf": 1.4648986047784278,
+     "totalR": 68.51796028864811
+    },
+    "2018": {
+     "trades": 253,
+     "pf": 0.8925138922835852,
+     "totalR": -19.949602577790333
+    },
+    "2019": {
+     "trades": 264,
+     "pf": 0.8954464896932329,
+     "totalR": -20.06128394604035
+    },
+    "2020": {
+     "trades": 262,
+     "pf": 0.9214829291992814,
+     "totalR": -14.382712681264639
+    }
+   }
+  },
+  {
+   "id": "35fd4d48bc",
+   "name": "a158_resi_n60.follow.low_vol.ny.stop3_rr2.5",
+   "verdict": "FAIL",
+   "uses_volume": false,
+   "stats": {
+    "trades": 1225,
+    "pf": 0.88724554692527,
+    "totalR": -101.3891735137972,
+    "t": -1.88984730818575,
+    "dbl_pf": 0.849668357033339,
+    "markets_profitable": [
+     4,
+     10
+    ],
+    "by_market": {
+     "NAS100": 20.7,
+     "SPX500": -5.6,
+     "USA30": 10.4,
+     "XAUUSD": 8.6,
+     "USOIL": 0.9,
+     "EURUSD": -31.2,
+     "GBPUSD": -27.3,
+     "AUDUSD": -20.8,
+     "USDJPY": -27.8,
+     "USDCAD": -29.1
+    },
+    "beats_random": 21.7
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": false,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 96,
+     "pf": 0.41615499191524546,
+     "totalR": -48.753713063056956
+    },
+    "2011": {
+     "trades": 133,
+     "pf": 0.9317497961887172,
+     "totalR": -6.476487233225786
+    },
+    "2012": {
+     "trades": 113,
+     "pf": 0.8261482225646656,
+     "totalR": -14.60812909605305
+    },
+    "2013": {
+     "trades": 127,
+     "pf": 0.8058937179835638,
+     "totalR": -18.5296981277778
+    },
+    "2014": {
+     "trades": 108,
+     "pf": 0.6742907819921522,
+     "totalR": -27.91200756280085
+    },
+    "2015": {
+     "trades": 120,
+     "pf": 0.8577416648301459,
+     "totalR": -12.632487009739998
+    },
+    "2016": {
+     "trades": 120,
+     "pf": 1.4280747009711852,
+     "totalR": 32.376080658858925
+    },
+    "2017": {
+     "trades": 117,
+     "pf": 1.1243694670116866,
+     "totalR": 10.11728965018664
+    },
+    "2018": {
+     "trades": 106,
+     "pf": 1.037481621828393,
+     "totalR": 2.724185222064286
+    },
+    "2019": {
+     "trades": 77,
+     "pf": 1.4291606493395246,
+     "totalR": 21.525547203429657
+    },
+    "2020": {
+     "trades": 108,
+     "pf": 0.549215673870248,
+     "totalR": -39.21975415568226
+    }
+   }
+  },
+  {
+   "id": "d5557c273a",
+   "name": "alpha052_q0.95.fade.low_vol.asia.stop3_rr1.5",
+   "verdict": "FAIL",
+   "uses_volume": true,
+   "stats": {
+    "trades": 3420,
+    "pf": 0.9486922530185086,
+    "totalR": -103.45617782959405,
+    "t": -1.4863985355157812,
+    "dbl_pf": 0.8996149819008824,
+    "markets_profitable": [
+     4,
+     10
+    ],
+    "by_market": {
+     "NAS100": 9.2,
+     "SPX500": 25.1,
+     "USA30": 2.1,
+     "XAUUSD": 6.1,
+     "USOIL": -4.4,
+     "EURUSD": -43.8,
+     "GBPUSD": -38.8,
+     "AUDUSD": -10.8,
+     "USDJPY": -31.7,
+     "USDCAD": -16.4
+    },
+    "beats_random": 32.800000000000004
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": false,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 218,
+     "pf": 1.2389585790502489,
+     "totalR": 27.057470702585892
+    },
+    "2011": {
+     "trades": 317,
+     "pf": 0.7460551114497398,
+     "totalR": -50.01196277467982
+    },
+    "2012": {
+     "trades": 304,
+     "pf": 0.9253113327229086,
+     "totalR": -13.535106003834398
+    },
+    "2013": {
+     "trades": 285,
+     "pf": 1.1552536693390985,
+     "totalR": 24.011637234843782
+    },
+    "2014": {
+     "trades": 272,
+     "pf": 1.0300385437986816,
+     "totalR": 4.677797173270528
+    },
+    "2015": {
+     "trades": 313,
+     "pf": 0.8512244030923336,
+     "totalR": -28.596372152455206
+    },
+    "2016": {
+     "trades": 322,
+     "pf": 0.8083354470387023,
+     "totalR": -39.036775627078555
+    },
+    "2017": {
+     "trades": 315,
+     "pf": 0.976499663394549,
+     "totalR": -4.427950278711165
+    },
+    "2018": {
+     "trades": 351,
+     "pf": 1.05147740112581,
+     "totalR": 10.15168639547725
+    },
+    "2019": {
+     "trades": 339,
+     "pf": 0.9375689033133685,
+     "totalR": -12.450559098970146
+    },
+    "2020": {
+     "trades": 384,
+     "pf": 0.9088614075613817,
+     "totalR": -21.296043400042215
+    }
+   }
+  },
+  {
+   "id": "244f489882",
+   "name": "a158_rsqr_n20.follow.high_vol.asia.stop3_rr1.5",
+   "verdict": "FAIL",
+   "uses_volume": false,
+   "stats": {
+    "trades": 1240,
+    "pf": 0.9875183176667596,
+    "totalR": -9.177000300630006,
+    "t": -0.21491975683196207,
+    "dbl_pf": 0.9512356951868616,
+    "markets_profitable": [
+     5,
+     10
+    ],
+    "by_market": {
+     "NAS100": -12.6,
+     "SPX500": 4.9,
+     "USA30": -10.0,
+     "XAUUSD": -2.3,
+     "USOIL": -5.3,
+     "EURUSD": 3.5,
+     "GBPUSD": 0.2,
+     "AUDUSD": 9.7,
+     "USDJPY": 8.3,
+     "USDCAD": -5.6
+    },
+    "beats_random": 81.2
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": true,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 86,
+     "pf": 0.7949149795998975,
+     "totalR": -11.1320809339463
+    },
+    "2011": {
+     "trades": 103,
+     "pf": 1.0777980205216053,
+     "totalR": 4.530497227212364
+    },
+    "2012": {
+     "trades": 114,
+     "pf": 0.6874383453774227,
+     "totalR": -23.442091732684716
+    },
+    "2013": {
+     "trades": 102,
+     "pf": 1.2357831021963246,
+     "totalR": 12.752101310593384
+    },
+    "2014": {
+     "trades": 110,
+     "pf": 1.0765981918811094,
+     "totalR": 4.87882766534516
+    },
+    "2015": {
+     "trades": 105,
+     "pf": 0.9589215183804134,
+     "totalR": -2.5719415555919687
+    },
+    "2016": {
+     "trades": 129,
+     "pf": 1.032784470789918,
+     "totalR": 2.449507818114088
+    },
+    "2017": {
+     "trades": 140,
+     "pf": 1.1825420853962625,
+     "totalR": 14.180106786438005
+    },
+    "2018": {
+     "trades": 123,
+     "pf": 1.0346137806532354,
+     "totalR": 2.5224181155469667
+    },
+    "2019": {
+     "trades": 120,
+     "pf": 0.8767890297840586,
+     "totalR": -9.537135421234163
+    },
+    "2020": {
+     "trades": 108,
+     "pf": 0.9411195126041056,
+     "totalR": -3.807209580422836
+    }
+   }
+  },
+  {
+   "id": "c9309c6915",
+   "name": "cmf_extreme_n20.follow.with_trend.ny.stop3_rr2.5",
+   "verdict": "FAIL",
+   "uses_volume": true,
+   "stats": {
+    "trades": 3556,
+    "pf": 0.9756375698253025,
+    "totalR": -62.366297918691316,
+    "t": -0.6642629623218554,
+    "dbl_pf": 0.9384685645000309,
+    "markets_profitable": [
+     6,
+     10
+    ],
+    "by_market": {
+     "NAS100": 47.1,
+     "SPX500": 29.3,
+     "USA30": 31.3,
+     "XAUUSD": 49.4,
+     "USOIL": 8.4,
+     "EURUSD": -14.7,
+     "GBPUSD": -98.8,
+     "AUDUSD": 13.8,
+     "USDJPY": -29.2,
+     "USDCAD": -98.9
+    },
+    "beats_random": 54.400000000000006
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": true,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 251,
+     "pf": 0.8188510565869369,
+     "totalR": -33.036683483832654
+    },
+    "2011": {
+     "trades": 285,
+     "pf": 1.102932947846332,
+     "totalR": 19.908984387848086
+    },
+    "2012": {
+     "trades": 328,
+     "pf": 0.7630097603285574,
+     "totalR": -58.466262849436006
+    },
+    "2013": {
+     "trades": 323,
+     "pf": 1.0571016845929306,
+     "totalR": 12.960083943952085
+    },
+    "2014": {
+     "trades": 323,
+     "pf": 0.8427000216350351,
+     "totalR": -37.962884153680136
+    },
+    "2015": {
+     "trades": 358,
+     "pf": 0.7485467612467457,
+     "totalR": -69.33783718135413
+    },
+    "2016": {
+     "trades": 317,
+     "pf": 0.963739503032541,
+     "totalR": -8.352039108452574
+    },
+    "2017": {
+     "trades": 350,
+     "pf": 1.17844284686883,
+     "totalR": 43.442743299020535
+    },
+    "2018": {
+     "trades": 339,
+     "pf": 0.8263249347738387,
+     "totalR": -45.28149658104947
+    },
+    "2019": {
+     "trades": 321,
+     "pf": 1.5222854059834852,
+     "totalR": 105.33551712558324
+    },
+    "2020": {
+     "trades": 361,
+     "pf": 1.0327518768186217,
+     "totalR": 8.423576682709726
+    }
+   }
+  },
+  {
+   "id": "d35f35d691",
+   "name": "a158_corr_n60.follow.low_vol.ny.stop3_rr2.5",
+   "verdict": "FAIL",
+   "uses_volume": true,
+   "stats": {
+    "trades": 1726,
+    "pf": 0.9327893753830092,
+    "totalR": -83.13910967649298,
+    "t": -1.3017361886246523,
+    "dbl_pf": 0.8923271718718518,
+    "markets_profitable": [
+     2,
+     10
+    ],
+    "by_market": {
+     "NAS100": 33.0,
+     "SPX500": 24.6,
+     "USA30": -6.2,
+     "XAUUSD": -19.6,
+     "USOIL": -16.4,
+     "EURUSD": -14.7,
+     "GBPUSD": -26.7,
+     "AUDUSD": -16.5,
+     "USDJPY": -14.7,
+     "USDCAD": -25.8
+    },
+    "beats_random": 26.1
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": false,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 125,
+     "pf": 0.8841553004654099,
+     "totalR": -10.317690687691544
+    },
+    "2011": {
+     "trades": 179,
+     "pf": 1.0450132795058873,
+     "totalR": 5.4528446340805035
+    },
+    "2012": {
+     "trades": 168,
+     "pf": 0.8033054701305578,
+     "totalR": -24.750429068340168
+    },
+    "2013": {
+     "trades": 171,
+     "pf": 0.9648156088762487,
+     "totalR": -4.246778988318154
+    },
+    "2014": {
+     "trades": 139,
+     "pf": 0.7340207737357383,
+     "totalR": -27.727348873901384
+    },
+    "2015": {
+     "trades": 165,
+     "pf": 1.011539349047442,
+     "totalR": 1.35710741988232
+    },
+    "2016": {
+     "trades": 173,
+     "pf": 0.9597097998046346,
+     "totalR": -5.02017096799816
+    },
+    "2017": {
+     "trades": 136,
+     "pf": 1.15461451750838,
+     "totalR": 14.349325958809583
+    },
+    "2018": {
+     "trades": 169,
+     "pf": 0.7806273607399653,
+     "totalR": -27.87628331132258
+    },
+    "2019": {
+     "trades": 144,
+     "pf": 1.079839952132355,
+     "totalR": 7.953329106472474
+    },
+    "2020": {
+     "trades": 157,
+     "pf": 0.8922824893335132,
+     "totalR": -12.313014898165903
+    }
+   }
+  },
+  {
+   "id": "b79a674091",
+   "name": "alpha052_q0.95.fade.low_vol.asia.stop2_rr2.5",
+   "verdict": "FAIL",
+   "uses_volume": true,
+   "stats": {
+    "trades": 3584,
+    "pf": 0.8849653654811476,
+    "totalR": -303.4091970068779,
+    "t": -3.3081703737072554,
+    "dbl_pf": 0.8271647082583841,
+    "markets_profitable": [
+     2,
+     10
+    ],
+    "by_market": {
+     "NAS100": -1.9,
+     "SPX500": 39.1,
+     "USA30": -21.7,
+     "XAUUSD": 20.8,
+     "USOIL": -21.1,
+     "EURUSD": -94.0,
+     "GBPUSD": -65.4,
+     "AUDUSD": -64.6,
+     "USDJPY": -72.6,
+     "USDCAD": -22.2
+    },
+    "beats_random": 11.4
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": false,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 232,
+     "pf": 1.0986916641876567,
+     "totalR": 15.514537326322632
+    },
+    "2011": {
+     "trades": 328,
+     "pf": 0.6569862231599791,
+     "totalR": -85.77057105977647
+    },
+    "2012": {
+     "trades": 324,
+     "pf": 0.6409254839029179,
+     "totalR": -93.29815852924452
+    },
+    "2013": {
+     "trades": 302,
+     "pf": 1.0356896082467535,
+     "totalR": 7.591068325373136
+    },
+    "2014": {
+     "trades": 293,
+     "pf": 0.9835705110528605,
+     "totalR": -3.4771061231677987
+    },
+    "2015": {
+     "trades": 328,
+     "pf": 0.768379413785417,
+     "totalR": -57.82195553169142
+    },
+    "2016": {
+     "trades": 331,
+     "pf": 0.7229052524627341,
+     "totalR": -71.25477948409113
+    },
+    "2017": {
+     "trades": 338,
+     "pf": 1.0622683148988328,
+     "totalR": 15.268608501020283
+    },
+    "2018": {
+     "trades": 360,
+     "pf": 0.982220089730028,
+     "totalR": -4.576027725924833
+    },
+    "2019": {
+     "trades": 353,
+     "pf": 0.944884083112868,
+     "totalR": -13.865690585617203
+    },
+    "2020": {
+     "trades": 395,
+     "pf": 0.9589075167242911,
+     "totalR": -11.719122120080609
+    }
+   }
+  },
+  {
+   "id": "a46f22cf04",
+   "name": "a158_resi_n60.follow.low_vol.any.stop3_rr2.5",
+   "verdict": "FAIL",
+   "uses_volume": false,
+   "stats": {
+    "trades": 1853,
+    "pf": 0.8158849150998116,
+    "totalR": -251.27353706219634,
+    "t": -3.9360421532822123,
+    "dbl_pf": 0.7789192369342818,
+    "markets_profitable": [
+     4,
+     10
+    ],
+    "by_market": {
+     "NAS100": 14.3,
+     "SPX500": -7.9,
+     "USA30": 15.1,
+     "XAUUSD": 14.5,
+     "USOIL": 8.1,
+     "EURUSD": -54.4,
+     "GBPUSD": -36.8,
+     "AUDUSD": -69.0,
+     "USDJPY": -83.3,
+     "USDCAD": -51.8
+    },
+    "beats_random": 0.8
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": false,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 161,
+     "pf": 0.5567003704417776,
+     "totalR": -57.22962636284619
+    },
+    "2011": {
+     "trades": 206,
+     "pf": 0.8818189816018727,
+     "totalR": -16.906668108369534
+    },
+    "2012": {
+     "trades": 180,
+     "pf": 0.68923749926679,
+     "totalR": -42.88793482418915
+    },
+    "2013": {
+     "trades": 192,
+     "pf": 0.7237180778979359,
+     "totalR": -40.50157492141433
+    },
+    "2014": {
+     "trades": 184,
+     "pf": 0.4770823748818552,
+     "totalR": -80.58434518115205
+    },
+    "2015": {
+     "trades": 173,
+     "pf": 0.7944036834798167,
+     "totalR": -27.02444094040089
+    },
+    "2016": {
+     "trades": 160,
+     "pf": 1.2811502929162557,
+     "totalR": 28.86293891743354
+    },
+    "2017": {
+     "trades": 161,
+     "pf": 1.3057964831606101,
+     "totalR": 31.516934182768434
+    },
+    "2018": {
+     "trades": 162,
+     "pf": 0.770739338317679,
+     "totalR": -27.828083665783073
+    },
+    "2019": {
+     "trades": 113,
+     "pf": 1.2201153277357388,
+     "totalR": 16.79016521704874
+    },
+    "2020": {
+     "trades": 161,
+     "pf": 0.70201037494191,
+     "totalR": -35.48090137529183
+    }
+   }
+  },
+  {
+   "id": "8365f6b609",
+   "name": "a158_rsqr_n20.follow.high_vol.asia.stop2_rr2.5",
+   "verdict": "FAIL",
+   "uses_volume": false,
+   "stats": {
+    "trades": 1264,
+    "pf": 0.8849400725445149,
+    "totalR": -108.19275179023022,
+    "t": -1.9709038213409076,
+    "dbl_pf": 0.8433956377601064,
+    "markets_profitable": [
+     2,
+     10
+    ],
+    "by_market": {
+     "NAS100": -29.4,
+     "SPX500": -0.5,
+     "USA30": -21.4,
+     "XAUUSD": -6.5,
+     "USOIL": -2.0,
+     "EURUSD": 3.3,
+     "GBPUSD": -6.7,
+     "AUDUSD": 3.8,
+     "USDJPY": -16.2,
+     "USDCAD": -32.7
+    },
+    "beats_random": 35.0
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": false,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 88,
+     "pf": 0.6708061677853729,
+     "totalR": -23.132888745955775
+    },
+    "2011": {
+     "trades": 103,
+     "pf": 0.9012059676309689,
+     "totalR": -7.385526035741412
+    },
+    "2012": {
+     "trades": 115,
+     "pf": 0.5781416642848571,
+     "totalR": -39.11034328727175
+    },
+    "2013": {
+     "trades": 109,
+     "pf": 1.1938088279127705,
+     "totalR": 14.187511918220757
+    },
+    "2014": {
+     "trades": 115,
+     "pf": 0.8726648544077832,
+     "totalR": -11.048049146511252
+    },
+    "2015": {
+     "trades": 106,
+     "pf": 0.8651489144368163,
+     "totalR": -10.58604420389992
+    },
+    "2016": {
+     "trades": 132,
+     "pf": 0.9160216279959835,
+     "totalR": -8.177868031669284
+    },
+    "2017": {
+     "trades": 140,
+     "pf": 0.9331867174925733,
+     "totalR": -6.909972567501965
+    },
+    "2018": {
+     "trades": 124,
+     "pf": 1.0892323838162905,
+     "totalR": 7.880282128198995
+    },
+    "2019": {
+     "trades": 123,
+     "pf": 0.73794821295493,
+     "totalR": -25.48921094892715
+    },
+    "2020": {
+     "trades": 109,
+     "pf": 1.0203192129326883,
+     "totalR": 1.5793571308285166
+    }
+   }
+  },
+  {
+   "id": "1ca3ca41d9",
+   "name": "a158_rsqr_n20.follow.with_trend.asia.stop3_rr2.5",
+   "verdict": "FAIL",
+   "uses_volume": false,
+   "stats": {
+    "trades": 1658,
+    "pf": 1.0159287733477267,
+    "totalR": 18.95043064481743,
+    "t": 0.29189316478317906,
+    "dbl_pf": 0.9771609498550445,
+    "markets_profitable": [
+     8,
+     10
+    ],
+    "by_market": {
+     "NAS100": -16.8,
+     "SPX500": 3.1,
+     "USA30": 8.9,
+     "XAUUSD": 2.3,
+     "USOIL": 23.0,
+     "EURUSD": -19.4,
+     "GBPUSD": 0.1,
+     "AUDUSD": 3.0,
+     "USDJPY": 14.4,
+     "USDCAD": 0.3
+    },
+    "beats_random": 76.8
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": true,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 116,
+     "pf": 0.9395276543157602,
+     "totalR": -5.116128542111586
+    },
+    "2011": {
+     "trades": 155,
+     "pf": 0.8549052241309547,
+     "totalR": -16.50096069897257
+    },
+    "2012": {
+     "trades": 145,
+     "pf": 0.9381260146567049,
+     "totalR": -6.534344100439917
+    },
+    "2013": {
+     "trades": 120,
+     "pf": 1.1966362467422047,
+     "totalR": 15.93651318804866
+    },
+    "2014": {
+     "trades": 131,
+     "pf": 1.0797787417965141,
+     "totalR": 7.328737149357835
+    },
+    "2015": {
+     "trades": 142,
+     "pf": 0.5614045902626512,
+     "totalR": -51.30987624781132
+    },
+    "2016": {
+     "trades": 161,
+     "pf": 1.1381053159465226,
+     "totalR": 15.634133651396379
+    },
+    "2017": {
+     "trades": 154,
+     "pf": 1.5629004635399806,
+     "totalR": 54.276383831104496
+    },
+    "2018": {
+     "trades": 168,
+     "pf": 1.0456980839262622,
+     "totalR": 5.518082250056649
+    },
+    "2019": {
+     "trades": 185,
+     "pf": 0.964939740717278,
+     "totalR": -4.758898820373531
+    },
+    "2020": {
+     "trades": 181,
+     "pf": 1.0345021215352206,
+     "totalR": 4.476788984562329
+    }
+   }
+  },
+  {
+   "id": "02d6d38afd",
+   "name": "turn_of_month_hour0.fade.against_trend.any.stop2_rr2.5",
+   "verdict": "FAIL",
+   "uses_volume": false,
+   "stats": {
+    "trades": 1472,
+    "pf": 0.9003848473017511,
+    "totalR": -111.20398452441384,
+    "t": -1.8400331841667599,
+    "dbl_pf": 0.8532716766879621,
+    "markets_profitable": [
+     4,
+     10
+    ],
+    "by_market": {
+     "NAS100": -30.0,
+     "SPX500": -33.6,
+     "USA30": -29.2,
+     "XAUUSD": 6.6,
+     "USOIL": -35.6,
+     "EURUSD": -18.7,
+     "GBPUSD": 48.9,
+     "AUDUSD": 3.7,
+     "USDJPY": -28.0,
+     "USDCAD": 4.8
+    },
+    "beats_random": 74.3
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": false,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 122,
+     "pf": 0.3880805426385119,
+     "totalR": -66.42055893958073
+    },
+    "2011": {
+     "trades": 140,
+     "pf": 1.8049493779063228,
+     "totalR": 66.32117592832228
+    },
+    "2012": {
+     "trades": 135,
+     "pf": 0.7955983568860825,
+     "totalR": -21.538740708776036
+    },
+    "2013": {
+     "trades": 138,
+     "pf": 0.8331849997157054,
+     "totalR": -17.77741664998498
+    },
+    "2014": {
+     "trades": 98,
+     "pf": 0.8927456225816311,
+     "totalR": -8.002785798887446
+    },
+    "2015": {
+     "trades": 115,
+     "pf": 1.001799461319094,
+     "totalR": 0.15122457681528156
+    },
+    "2016": {
+     "trades": 146,
+     "pf": 0.8290702751408762,
+     "totalR": -19.33817753361341
+    },
+    "2017": {
+     "trades": 170,
+     "pf": 0.787955489276283,
+     "totalR": -28.53004082337618
+    },
+    "2018": {
+     "trades": 121,
+     "pf": 0.7036948865890015,
+     "totalR": -29.07402320097414
+    },
+    "2019": {
+     "trades": 126,
+     "pf": 1.5030641049932232,
+     "totalR": 41.232193916953655
+    },
+    "2020": {
+     "trades": 161,
+     "pf": 0.7778026009686995,
+     "totalR": -28.226835291312156
+    }
+   }
+  },
+  {
+   "id": "74072a5926",
+   "name": "a158_rsqr_n20.follow.with_trend.asia.stop3_rr1.5",
+   "verdict": "FAIL",
+   "uses_volume": false,
+   "stats": {
+    "trades": 1791,
+    "pf": 0.9932679073199693,
+    "totalR": -7.307028371722399,
+    "t": -0.14030367225873913,
+    "dbl_pf": 0.9495572832967636,
+    "markets_profitable": [
+     4,
+     10
+    ],
+    "by_market": {
+     "NAS100": -17.1,
+     "SPX500": -6.6,
+     "USA30": 1.3,
+     "XAUUSD": 16.0,
+     "USOIL": 0.7,
+     "EURUSD": -2.1,
+     "GBPUSD": -13.8,
+     "AUDUSD": -2.1,
+     "USDJPY": 23.2,
+     "USDCAD": -6.7
+    },
+    "beats_random": 74.8
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": false,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 123,
+     "pf": 0.9449553590655276,
+     "totalR": -4.152508115627099
+    },
+    "2011": {
+     "trades": 161,
+     "pf": 0.9954935987217345,
+     "totalR": -0.4319096572618193
+    },
+    "2012": {
+     "trades": 156,
+     "pf": 0.7706760792855234,
+     "totalR": -23.73620583738099
+    },
+    "2013": {
+     "trades": 132,
+     "pf": 1.1212191580530237,
+     "totalR": 9.126564121206622
+    },
+    "2014": {
+     "trades": 140,
+     "pf": 0.9332626065871955,
+     "totalR": -5.814039051584096
+    },
+    "2015": {
+     "trades": 156,
+     "pf": 0.5893359102616879,
+     "totalR": -46.55349114827407
+    },
+    "2016": {
+     "trades": 175,
+     "pf": 1.0678344952072203,
+     "totalR": 7.038180805428602
+    },
+    "2017": {
+     "trades": 169,
+     "pf": 1.4695347927924463,
+     "totalR": 40.44130708314654
+    },
+    "2018": {
+     "trades": 185,
+     "pf": 1.108672756315777,
+     "totalR": 11.720921559089426
+    },
+    "2019": {
+     "trades": 199,
+     "pf": 1.0587528111064863,
+     "totalR": 6.948538579115764
+    },
+    "2020": {
+     "trades": 195,
+     "pf": 0.9840589266862021,
+     "totalR": -1.8943867095812745
+    }
+   }
+  },
+  {
+   "id": "8785da4231",
+   "name": "a158_rsqr_n20.follow.low_vol.asia.stop3_rr1.5",
+   "verdict": "FAIL",
+   "uses_volume": false,
+   "stats": {
+    "trades": 1489,
+    "pf": 0.9471587361252122,
+    "totalR": -48.414529826183525,
+    "t": -1.0256782647337888,
+    "dbl_pf": 0.8974565219348072,
+    "markets_profitable": [
+     3,
+     10
+    ],
+    "by_market": {
+     "NAS100": -4.2,
+     "SPX500": -24.9,
+     "USA30": 29.8,
+     "XAUUSD": 27.4,
+     "USOIL": -13.9,
+     "EURUSD": -17.3,
+     "GBPUSD": -21.3,
+     "AUDUSD": -5.2,
+     "USDJPY": 7.8,
+     "USDCAD": -26.5
+    },
+    "beats_random": 41.8
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": false,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 111,
+     "pf": 1.0993757066296124,
+     "totalR": 6.337863721377184
+    },
+    "2011": {
+     "trades": 118,
+     "pf": 0.5485179319602047,
+     "totalR": -38.93163283852221
+    },
+    "2012": {
+     "trades": 147,
+     "pf": 0.8669823267538295,
+     "totalR": -12.216551017333103
+    },
+    "2013": {
+     "trades": 125,
+     "pf": 1.088152377773637,
+     "totalR": 6.344898511898775
+    },
+    "2014": {
+     "trades": 97,
+     "pf": 0.8697292768177664,
+     "totalR": -8.156459062329276
+    },
+    "2015": {
+     "trades": 145,
+     "pf": 0.7924672946837601,
+     "totalR": -19.777206812087645
+    },
+    "2016": {
+     "trades": 138,
+     "pf": 1.1544254732395685,
+     "totalR": 12.238884705502723
+    },
+    "2017": {
+     "trades": 124,
+     "pf": 1.300525734620475,
+     "totalR": 20.033647294369448
+    },
+    "2018": {
+     "trades": 152,
+     "pf": 0.9511218860844427,
+     "totalR": -4.615223613626748
+    },
+    "2019": {
+     "trades": 162,
+     "pf": 1.0339912455535443,
+     "totalR": 3.2843377342767504
+    },
+    "2020": {
+     "trades": 170,
+     "pf": 0.8795018205458144,
+     "totalR": -12.957088449709406
+    }
+   }
+  },
+  {
+   "id": "f996390d48",
+   "name": "cl_three_soldiers_trend6.follow.none.asia.stop3_rr2.5",
+   "verdict": "FAIL",
+   "uses_volume": false,
+   "stats": {
+    "trades": 491,
+    "pf": 0.9812537328053268,
+    "totalR": -6.611144551163435,
+    "t": -0.1894063027496628,
+    "dbl_pf": 0.9450758388686239,
+    "markets_profitable": [
+     4,
+     10
+    ],
+    "by_market": {
+     "NAS100": -8.2,
+     "SPX500": -13.7,
+     "USA30": 2.8,
+     "XAUUSD": 20.6,
+     "USOIL": -4.4,
+     "EURUSD": -7.1,
+     "GBPUSD": -13.7,
+     "AUDUSD": 9.9,
+     "USDJPY": 11.5,
+     "USDCAD": -4.2
+    },
+    "beats_random": 65.2
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": false,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 41,
+     "pf": 0.9750692953715874,
+     "totalR": -0.7314606525642067
+    },
+    "2011": {
+     "trades": 69,
+     "pf": 0.8876552660736783,
+     "totalR": -5.569742078722881
+    },
+    "2012": {
+     "trades": 40,
+     "pf": 1.3668662874165645,
+     "totalR": 9.336706104581493
+    },
+    "2013": {
+     "trades": 27,
+     "pf": 1.0126702352881407,
+     "totalR": 0.24847917371929662
+    },
+    "2014": {
+     "trades": 40,
+     "pf": 0.6995185828686696,
+     "totalR": -9.597304820144803
+    },
+    "2015": {
+     "trades": 63,
+     "pf": 1.4885550659401168,
+     "totalR": 19.556923988995926
+    },
+    "2016": {
+     "trades": 41,
+     "pf": 0.7726177612337826,
+     "totalR": -7.297014251589713
+    },
+    "2017": {
+     "trades": 30,
+     "pf": 0.5891043110270884,
+     "totalR": -10.341093321526946
+    },
+    "2018": {
+     "trades": 41,
+     "pf": 1.1471878415612837,
+     "totalR": 4.127922739245694
+    },
+    "2019": {
+     "trades": 42,
+     "pf": 1.1135483512644102,
+     "totalR": 3.32024339165938
+    },
+    "2020": {
+     "trades": 57,
+     "pf": 0.7708235961800768,
+     "totalR": -9.664804824816688
+    }
+   }
+  },
+  {
+   "id": "68f31264b8",
+   "name": "a158_rsqr_n20.follow.with_trend.asia.stop2_rr2.5",
+   "verdict": "FAIL",
+   "uses_volume": false,
+   "stats": {
+    "trades": 1825,
+    "pf": 0.9274445474205711,
+    "totalR": -99.24777539066042,
+    "t": -1.4699662516410463,
+    "dbl_pf": 0.8755417223481161,
+    "markets_profitable": [
+     3,
+     10
+    ],
+    "by_market": {
+     "NAS100": -28.7,
+     "SPX500": -24.4,
+     "USA30": -4.5,
+     "XAUUSD": 9.3,
+     "USOIL": 10.8,
+     "EURUSD": -2.4,
+     "GBPUSD": -24.0,
+     "AUDUSD": -23.6,
+     "USDJPY": 11.3,
+     "USDCAD": -23.0
+    },
+    "beats_random": 44.9
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": false,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 125,
+     "pf": 0.8289078665832863,
+     "totalR": -16.358388387619204
+    },
+    "2011": {
+     "trades": 162,
+     "pf": 0.8583099588463449,
+     "totalR": -17.255077229609384
+    },
+    "2012": {
+     "trades": 159,
+     "pf": 0.6472583464490305,
+     "totalR": -45.72756941531802
+    },
+    "2013": {
+     "trades": 142,
+     "pf": 1.2538166419765002,
+     "totalR": 24.513736565954627
+    },
+    "2014": {
+     "trades": 144,
+     "pf": 0.9044312703259028,
+     "totalR": -10.424468690329823
+    },
+    "2015": {
+     "trades": 157,
+     "pf": 0.6599509307070688,
+     "totalR": -43.40709752189613
+    },
+    "2016": {
+     "trades": 177,
+     "pf": 1.030670255693073,
+     "totalR": 3.9602122849815364
+    },
+    "2017": {
+     "trades": 169,
+     "pf": 1.1208344900840603,
+     "totalR": 14.570933435721933
+    },
+    "2018": {
+     "trades": 188,
+     "pf": 0.9886833307527584,
+     "totalR": -1.578056271033354
+    },
+    "2019": {
+     "trades": 203,
+     "pf": 0.9103910117233206,
+     "totalR": -13.791045848634853
+    },
+    "2020": {
+     "trades": 199,
+     "pf": 1.043246685362341,
+     "totalR": 6.249045687122241
+    }
+   }
+  },
+  {
+   "id": "532a8e022a",
+   "name": "alpha046_q0.95.fade.low_vol.ny.stop3_rr2.5",
+   "verdict": "FAIL",
+   "uses_volume": false,
+   "stats": {
+    "trades": 1833,
+    "pf": 0.9084757049601317,
+    "totalR": -117.41538829276871,
+    "t": -1.8303516919100704,
+    "dbl_pf": 0.8703630255412297,
+    "markets_profitable": [
+     4,
+     10
+    ],
+    "by_market": {
+     "NAS100": 28.3,
+     "SPX500": -27.3,
+     "USA30": 25.0,
+     "XAUUSD": 13.7,
+     "USOIL": -26.8,
+     "EURUSD": -32.3,
+     "GBPUSD": -35.8,
+     "AUDUSD": -45.4,
+     "USDJPY": 14.6,
+     "USDCAD": -31.5
+    },
+    "beats_random": 27.6
+   },
+   "checks": {
+    "trades >= 150": true,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": false,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 152,
+     "pf": 0.5704920296030492,
+     "totalR": -48.7162769096308
+    },
+    "2011": {
+     "trades": 201,
+     "pf": 0.8906647821562593,
+     "totalR": -14.853271955489125
+    },
+    "2012": {
+     "trades": 172,
+     "pf": 0.8110779315580592,
+     "totalR": -22.910630116072955
+    },
+    "2013": {
+     "trades": 176,
+     "pf": 0.6812258413033475,
+     "totalR": -42.94919636839768
+    },
+    "2014": {
+     "trades": 156,
+     "pf": 1.0724866512673539,
+     "totalR": 7.159307362284051
+    },
+    "2015": {
+     "trades": 177,
+     "pf": 1.2050488876845664,
+     "totalR": 23.588897396355506
+    },
+    "2016": {
+     "trades": 169,
+     "pf": 0.9156763644694451,
+     "totalR": -10.232719536565629
+    },
+    "2017": {
+     "trades": 148,
+     "pf": 0.8334077284037593,
+     "totalR": -18.53511331323046
+    },
+    "2018": {
+     "trades": 191,
+     "pf": 0.9671870613734667,
+     "totalR": -4.43232949138926
+    },
+    "2019": {
+     "trades": 125,
+     "pf": 1.4086123962885746,
+     "totalR": 32.43881202357867
+    },
+    "2020": {
+     "trades": 166,
+     "pf": 0.8460249792408586,
+     "totalR": -17.972867384211035
+    }
+   }
+  },
+  {
+   "id": "9b44ccc13d",
+   "name": "open_distance_frac1.follow.with_trend.asia.stop2_rr1.5",
+   "verdict": "FAIL",
+   "uses_volume": false,
+   "stats": {
+    "trades": 146,
+    "pf": 0.9187480377252296,
+    "totalR": -7.450823602673398,
+    "t": -0.5021379610566847,
+    "dbl_pf": 0.8792204990009033,
+    "markets_profitable": [
+     5,
+     10
+    ],
+    "by_market": {
+     "NAS100": 0.9,
+     "SPX500": 1.4,
+     "USA30": 1.4,
+     "XAUUSD": 5.5,
+     "USOIL": -2.4,
+     "EURUSD": 1.3,
+     "GBPUSD": -2.1,
+     "AUDUSD": -6.8,
+     "USDJPY": -1.9,
+     "USDCAD": -4.7
+    },
+    "beats_random": 62.7
+   },
+   "checks": {
+    "trades >= 150": false,
+    "profit factor >= 1.15": false,
+    "profit factor > 1 at double costs": false,
+    "profitable in at least 5 of the 10 markets": true,
+    "beats 95% of random entries": false,
+    "t-stat >= 3.05": false
+   },
+   "by_year": {
+    "2010": {
+     "trades": 6,
+     "pf": 0.29094134754755624,
+     "totalR": -3.620911434746702
+    },
+    "2011": {
+     "trades": 8,
+     "pf": 0.20899326029051726,
+     "totalR": -5.633748903479982
+    },
+    "2012": {
+     "trades": 12,
+     "pf": 1.0299034645457306,
+     "totalR": 0.21568776226618835
+    },
+    "2013": {
+     "trades": 15,
+     "pf": 0.2174793028512325,
+     "totalR": -10.47849472169084
+    },
+    "2014": {
+     "trades": 13,
+     "pf": 0.2569921132525721,
+     "totalR": -8.506766834282278
+    },
+    "2015": {
+     "trades": 11,
+     "pf": 1.7361119280135011,
+     "totalR": 3.7912743795100363
+    },
+    "2016": {
+     "trades": 25,
+     "pf": 2.162697202753404,
+     "totalR": 11.972867922460651
+    },
+    "2017": {
+     "trades": 12,
+     "pf": 1.427726232733351,
+     "totalR": 2.6428320687813986
+    },
+    "2018": {
+     "trades": 10,
+     "pf": 3.292996718430247,
+     "totalR": 7.144989949365385
+    },
+    "2019": {
+     "trades": 25,
+     "pf": 0.9505043585097552,
+     "totalR": -0.7672126040789373
+    },
+    "2020": {
+     "trades": 9,
+     "pf": 0.41308918022346675,
+     "totalR": -4.211341186778316
+    }
+   }
+  }
+ ]
+}

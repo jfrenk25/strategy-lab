@@ -22,7 +22,8 @@
    "need_t": 2.81
   },
   "verdict": null,
-  "new_markets": "FAIL"
+  "new_markets": "FAIL",
+  "long_history": "FAIL"
  },
  {
   "id": "93f1232a81",
@@ -47,7 +48,8 @@
    "t": 2.47,
    "need_t": 3.38
   },
-  "verdict": null
+  "verdict": null,
+  "long_history": "FAIL"
  },
  {
   "id": "3b9ab60428",
@@ -72,7 +74,8 @@
    "need_t": 3.15
   },
   "verdict": null,
-  "new_markets": "FAIL"
+  "new_markets": "FAIL",
+  "long_history": "FAIL"
  },
  {
   "id": "93b946b84c",
@@ -97,7 +100,8 @@
    "t": 2.36,
    "need_t": 3.32
   },
-  "verdict": null
+  "verdict": null,
+  "long_history": "FAIL"
  },
  {
   "id": "d1f624eb0c",
@@ -122,7 +126,8 @@
    "need_t": 2.9
   },
   "verdict": null,
-  "new_markets": "FAIL"
+  "new_markets": "FAIL",
+  "long_history": "FAIL"
  },
  {
   "id": "c0d577564d",
@@ -148,7 +153,8 @@
    "need_t": 2.81
   },
   "verdict": null,
-  "new_markets": "FAIL"
+  "new_markets": "FAIL",
+  "long_history": "FAIL"
  },
  {
   "id": "00cf641ebe",
@@ -174,7 +180,8 @@
    "need_t": 2.81
   },
   "verdict": null,
-  "new_markets": "FAIL"
+  "new_markets": "FAIL",
+  "long_history": "FAIL"
  },
  {
   "id": "5a842a5139",
@@ -199,7 +206,8 @@
    "t": 1.89,
    "need_t": 3.36
   },
-  "verdict": null
+  "verdict": null,
+  "long_history": "FAIL"
  },
  {
   "id": "c5336d4832",
@@ -224,7 +232,8 @@
    "t": 1.89,
    "need_t": 3.34
   },
-  "verdict": null
+  "verdict": null,
+  "long_history": "FAIL"
  },
  {
   "id": "ba163a63e9",
@@ -250,7 +259,8 @@
    "need_t": 3.22
   },
   "verdict": null,
-  "new_markets": "FAIL"
+  "new_markets": "FAIL",
+  "long_history": "FAIL"
  },
  {
   "id": "ba5d06265e",
@@ -275,7 +285,8 @@
    "need_t": 3.28
   },
   "verdict": null,
-  "new_markets": "FAIL"
+  "new_markets": "FAIL",
+  "long_history": "FAIL"
  },
  {
   "id": "0fc5487cf2",
@@ -301,7 +312,8 @@
    "need_t": 3.19
   },
   "verdict": null,
-  "new_markets": "FAIL"
+  "new_markets": "FAIL",
+  "long_history": "FAIL"
  },
  {
   "id": "4e93361ea0",
@@ -326,7 +338,8 @@
    "need_t": 2.81
   },
   "verdict": null,
-  "new_markets": "FAIL"
+  "new_markets": "FAIL",
+  "long_history": "FAIL"
  },
  {
   "id": "5a57fa9cad",
@@ -352,7 +365,8 @@
    "need_t": 3.06
   },
   "verdict": null,
-  "new_markets": "FAIL"
+  "new_markets": "FAIL",
+  "long_history": "FAIL"
  },
  {
   "id": "50a7905a6e",
@@ -378,7 +392,8 @@
    "need_t": 3.24
   },
   "verdict": null,
-  "new_markets": "FAIL"
+  "new_markets": "FAIL",
+  "long_history": "FAIL"
  },
  {
   "id": "be528f983b",
@@ -403,7 +418,8 @@
    "need_t": 3.02
   },
   "verdict": null,
-  "new_markets": "FAIL"
+  "new_markets": "FAIL",
+  "long_history": "FAIL"
  },
  {
   "id": "44419fd0ec",
@@ -429,7 +445,8 @@
    "need_t": 3.08
   },
   "verdict": null,
-  "new_markets": "FAIL"
+  "new_markets": "FAIL",
+  "long_history": "FAIL"
  },
  {
   "id": "6cf82d42e7",
@@ -454,7 +471,8 @@
    "t": 2.0,
    "need_t": 3.39
   },
-  "verdict": null
+  "verdict": null,
+  "long_history": "FAIL"
  },
  {
   "id": "6c30996866",
@@ -479,7 +497,8 @@
    "t": 1.32,
    "need_t": 3.4
   },
-  "verdict": null
+  "verdict": null,
+  "long_history": "FAIL"
  },
  {
   "id": "f87eecf809",
@@ -504,7 +523,8 @@
    "t": 1.02,
    "need_t": 3.4
   },
-  "verdict": null
+  "verdict": null,
+  "long_history": "FAIL"
  },
  {
   "id": "c9e430d9cc",
@@ -529,7 +549,8 @@
    "t": 3.5,
    "need_t": 3.68
   },
-  "verdict": null
+  "verdict": null,
+  "long_history": "FAIL"
  },
  {
   "id": "aabfee74d4",
@@ -554,7 +575,8 @@
    "t": 3.36,
    "need_t": 3.68
   },
-  "verdict": null
+  "verdict": null,
+  "long_history": "FAIL"
  },
  {
   "id": "b120889724",
@@ -578,7 +600,8 @@
    "t": 2.85,
    "need_t": 3.51
   },
-  "verdict": null
+  "verdict": null,
+  "long_history": "FAIL"
  },
  {
   "id": "35a2c2e4a1",
@@ -603,7 +626,8 @@
    "t": 2.83,
    "need_t": 3.58
   },
-  "verdict": null
+  "verdict": null,
+  "long_history": "FAIL"
  },
  {
   "id": "e80f5a143d",
@@ -628,7 +652,8 @@
    "t": 2.78,
    "need_t": 3.59
   },
-  "verdict": null
+  "verdict": null,
+  "long_history": "FAIL"
  },
  {
   "id": "ed73f39ccf",
@@ -653,7 +678,8 @@
    "t": 2.64,
    "need_t": 3.58
   },
-  "verdict": null
+  "verdict": null,
+  "long_history": "FAIL"
  },
  {
   "id": "52cb777da0",
@@ -678,7 +704,8 @@
    "t": 2.49,
    "need_t": 3.65
   },
-  "verdict": null
+  "verdict": null,
+  "long_history": "FAIL"
  },
  {
   "id": "318b6c91ef",
@@ -703,7 +730,8 @@
    "t": 2.48,
    "need_t": 3.58
   },
-  "verdict": null
+  "verdict": null,
+  "long_history": "FAIL"
  },
  {
   "id": "35fd4d48bc",
@@ -728,7 +756,8 @@
    "t": 2.42,
    "need_t": 3.57
   },
-  "verdict": null
+  "verdict": null,
+  "long_history": "FAIL"
  },
  {
   "id": "d5557c273a",
@@ -753,7 +782,8 @@
    "t": 2.31,
    "need_t": 3.65
   },
-  "verdict": null
+  "verdict": null,
+  "long_history": "FAIL"
  },
  {
   "id": "244f489882",
@@ -778,7 +808,8 @@
    "t": 2.26,
    "need_t": 3.58
   },
-  "verdict": null
+  "verdict": null,
+  "long_history": "FAIL"
  },
  {
   "id": "c9309c6915",
@@ -803,7 +834,8 @@
    "t": 2.26,
    "need_t": 3.62
   },
-  "verdict": null
+  "verdict": null,
+  "long_history": "FAIL"
  },
  {
   "id": "d35f35d691",
@@ -828,7 +860,8 @@
    "t": 2.19,
    "need_t": 3.56
   },
-  "verdict": null
+  "verdict": null,
+  "long_history": "FAIL"
  },
  {
   "id": "b79a674091",
@@ -853,7 +886,8 @@
    "t": 2.13,
    "need_t": 3.65
   },
-  "verdict": null
+  "verdict": null,
+  "long_history": "FAIL"
  },
  {
   "id": "a46f22cf04",
@@ -878,7 +912,8 @@
    "t": 2.01,
    "need_t": 3.57
   },
-  "verdict": null
+  "verdict": null,
+  "long_history": "FAIL"
  },
  {
   "id": "8365f6b609",
@@ -903,7 +938,8 @@
    "t": 1.96,
    "need_t": 3.59
   },
-  "verdict": null
+  "verdict": null,
+  "long_history": "FAIL"
  },
  {
   "id": "1ca3ca41d9",
@@ -928,7 +964,8 @@
    "t": 1.79,
    "need_t": 3.58
   },
-  "verdict": null
+  "verdict": null,
+  "long_history": "FAIL"
  },
  {
   "id": "02d6d38afd",
@@ -953,7 +990,8 @@
    "t": 1.74,
    "need_t": 3.63
   },
-  "verdict": null
+  "verdict": null,
+  "long_history": "FAIL"
  },
  {
   "id": "74072a5926",
@@ -978,7 +1016,8 @@
    "t": 1.71,
    "need_t": 3.59
   },
-  "verdict": null
+  "verdict": null,
+  "long_history": "FAIL"
  },
  {
   "id": "8785da4231",
@@ -1003,7 +1042,8 @@
    "t": 1.68,
    "need_t": 3.58
   },
-  "verdict": null
+  "verdict": null,
+  "long_history": "FAIL"
  },
  {
   "id": "f996390d48",
@@ -1028,7 +1068,8 @@
    "t": 1.67,
    "need_t": 3.64
   },
-  "verdict": null
+  "verdict": null,
+  "long_history": "FAIL"
  },
  {
   "id": "68f31264b8",
@@ -1053,7 +1094,8 @@
    "t": 1.54,
    "need_t": 3.58
   },
-  "verdict": null
+  "verdict": null,
+  "long_history": "FAIL"
  },
  {
   "id": "532a8e022a",
@@ -1078,7 +1120,8 @@
    "t": 1.53,
    "need_t": 3.62
   },
-  "verdict": null
+  "verdict": null,
+  "long_history": "FAIL"
  },
  {
   "id": "9b44ccc13d",
@@ -1102,6 +1145,7 @@
    "t": 1.13,
    "need_t": 3.53
   },
-  "verdict": null
+  "verdict": null,
+  "long_history": "FAIL"
  }
 ]
