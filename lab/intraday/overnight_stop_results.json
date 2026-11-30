@@ -1,0 +1,307 @@
+{
+ "study": 16,
+ "judged_from": "2021-04-21",
+ "last_night": "2026-11-26",
+ "stats": {
+  "trades": 1350,
+  "avg_r": 0.01955348690105622,
+  "t": 1.0846232721419924,
+  "pf": 1.0789651780751464,
+  "win_rate": 0.5362962962962963,
+  "avg_r_before_costs": 0.03007125195324738,
+  "avg_r_double_cost": 0.00903572184886509,
+  "total_r": 26.3972073164259,
+  "stopped_share": 0.14148148148148149,
+  "worst_r": -1.4118937210864089,
+  "largest_fall_r": -34.4941114437991,
+  "avg_pct": 0.009727193800982468,
+  "avg_stop_distance_pct": 1.1573205404721352
+ },
+ "checks": {
+  "at least 100 nights": true,
+  "average above zero with t-stat >= 1.645": false,
+  "profit factor >= 1.15": false,
+  "average above zero at double cost": true
+ },
+ "verdict": "REJECT",
+ "years": {
+  "2021": {
+   "trades": 153,
+   "avg_r": 0.05454079981384841,
+   "total_r": 8.344742371518807,
+   "stopped_share": 0.13725490196078433
+  },
+  "2022": {
+   "trades": 245,
+   "avg_r": -0.11148634435727892,
+   "total_r": -27.314154367533334,
+   "stopped_share": 0.19591836734693877
+  },
+  "2023": {
+   "trades": 242,
+   "avg_r": 0.023131330745818517,
+   "total_r": 5.597782040488081,
+   "stopped_share": 0.11570247933884298
+  },
+  "2024": {
+   "trades": 244,
+   "avg_r": 0.08586399050498729,
+   "total_r": 20.9508136832169,
+   "stopped_share": 0.11885245901639344
+  },
+  "2025": {
+   "trades": 242,
+   "avg_r": 0.0685226182498196,
+   "total_r": 16.582473616456344,
+   "stopped_share": 0.11983471074380166
+  },
+  "2026": {
+   "trades": 224,
+   "avg_r": 0.009980133804817465,
+   "total_r": 2.235549972279112,
+   "stopped_share": 0.16071428571428573
+  }
+ },
+ "reported_only": {
+  "stop x0.5": {
+   "trades": 1350,
+   "avg_r": 0.02636587499712634,
+   "t": 0.8327626812166224,
+   "pf": 1.0573651545886167,
+   "win_rate": 0.4688888888888889,
+   "avg_r_before_costs": 0.049830147509876,
+   "avg_r_double_cost": 0.0029016024843766795,
+   "total_r": 35.59393124612056,
+   "stopped_share": 0.39185185185185184,
+   "worst_r": -2.8237874421728177,
+   "largest_fall_r": -47.82806110420644,
+   "avg_pct": 0.00657095191783268,
+   "avg_stop_distance_pct": 0.5786602702360676
+  },
+  "stop x2.0": {
+   "trades": 1350,
+   "avg_r": 0.014502312211322274,
+   "t": 1.5085395726906383,
+   "pf": 1.1172431350307381,
+   "win_rate": 0.5496296296296296,
+   "avg_r_before_costs": 0.019458926072623114,
+   "avg_r_double_cost": 0.009545698350021432,
+   "total_r": 19.57812148528507,
+   "stopped_share": 0.018518518518518517,
+   "worst_r": -1.0135454417341665,
+   "largest_fall_r": -10.868864496989607,
+   "avg_pct": 0.020243999680173232,
+   "avg_stop_distance_pct": 2.3146410809442703
+  },
+  "no stop": {
+   "trades": 1350,
+   "avg_r": 0.02885542313854686,
+   "t": 1.4796537946272732,
+   "pf": 1.1165697265427792,
+   "win_rate": 0.5496296296296296,
+   "avg_r_before_costs": 0.038665713038835814,
+   "avg_r_double_cost": 0.019045133238257884,
+   "total_r": 38.95482123703826,
+   "stopped_share": 0.0,
+   "worst_r": -4.678722217092993,
+   "largest_fall_r": -21.475852454714126,
+   "avg_pct": 0.02036580394451152,
+   "avg_stop_distance_pct": 1.1573205404721352
+  }
+ },
+ "in_sample_2010_2021_hourly_reported_only": {
+  "NAS100": {
+   "trades": 2625,
+   "avg_r": 0.03650389654072286,
+   "t": 2.9366479656718893,
+   "pf": 1.1585473939620126,
+   "win_rate": 0.5554285714285714,
+   "avg_r_before_costs": 0.05026700183906498,
+   "avg_r_double_cost": 0.022740791242380747,
+   "total_r": 95.82272841939752,
+   "stopped_share": 0.1295238095238095,
+   "worst_r": -2.2944017446144658,
+   "largest_fall_r": -13.71086640725219,
+   "avg_pct": 0.03362618320450727,
+   "avg_stop_distance_pct": 0.9511010545280539
+  },
+  "NAS100 no stop": {
+   "trades": 2625,
+   "avg_r": 0.04583019237341317,
+   "t": 3.402057487706889,
+   "pf": 1.2015228497936286,
+   "win_rate": 0.568,
+   "avg_r_before_costs": 0.05871884160378791,
+   "avg_r_double_cost": 0.03294154314303842,
+   "total_r": 120.30425498020956,
+   "stopped_share": 0.0,
+   "worst_r": -6.058174100700073,
+   "largest_fall_r": -12.6072560917994,
+   "avg_pct": 0.04661038947970529,
+   "avg_stop_distance_pct": 0.9511010545280539
+  },
+  "SPX500": {
+   "trades": 2626,
+   "avg_r": 0.010601023851861352,
+   "t": 0.8749063366569108,
+   "pf": 1.044381761153235,
+   "win_rate": 0.5384615384615384,
+   "avg_r_before_costs": 0.026376272787501064,
+   "avg_r_double_cost": -0.005174225083778356,
+   "total_r": 27.838288634987908,
+   "stopped_share": 0.12909367859862908,
+   "worst_r": -2.854582097940224,
+   "largest_fall_r": -22.56149717820466,
+   "avg_pct": 0.014001928968322986,
+   "avg_stop_distance_pct": 0.8553931021349017
+  },
+  "SPX500 no stop": {
+   "trades": 2626,
+   "avg_r": 0.018926685750624592,
+   "t": 1.437959252274932,
+   "pf": 1.0798794793407853,
+   "win_rate": 0.5495049504950495,
+   "avg_r_before_costs": 0.03368633255657013,
+   "avg_r_double_cost": 0.0041670389446790395,
+   "total_r": 49.70147678114018,
+   "stopped_share": 0.0,
+   "worst_r": -5.611114083161057,
+   "largest_fall_r": -21.968943200049928,
+   "avg_pct": 0.022753431534988194,
+   "avg_stop_distance_pct": 0.8553931021349017
+  },
+  "USA30": {
+   "trades": 2630,
+   "avg_r": 0.029141237204312657,
+   "t": 2.344414690202507,
+   "pf": 1.1250386804102745,
+   "win_rate": 0.5311787072243346,
+   "avg_r_before_costs": 0.045607522194887506,
+   "avg_r_double_cost": 0.012674952213737802,
+   "total_r": 76.64145384734229,
+   "stopped_share": 0.12167300380228137,
+   "worst_r": -1.7164854359101942,
+   "largest_fall_r": -13.437369047618787,
+   "avg_pct": 0.025017511557406395,
+   "avg_stop_distance_pct": 0.8163692612273269
+  },
+  "USA30 no stop": {
+   "trades": 2630,
+   "avg_r": 0.03358508885898733,
+   "t": 2.481310837650027,
+   "pf": 1.1432175633317445,
+   "win_rate": 0.5437262357414449,
+   "avg_r_before_costs": 0.049079594553732814,
+   "avg_r_double_cost": 0.018090583164241825,
+   "total_r": 88.32878369913668,
+   "stopped_share": 0.0,
+   "worst_r": -5.2816788476561936,
+   "largest_fall_r": -19.47758412446908,
+   "avg_pct": 0.03206439518926368,
+   "avg_stop_distance_pct": 0.8163692612273269
+  }
+ },
+ "challenge_replay_reported_only": {
+  "nasdaq_2021_on": {
+   "1step 21d": {
+    "risk_per_night_pct": 2.5,
+    "pass_breach_open": [
+     10.3,
+     19.4,
+     70.3
+    ]
+   },
+   "2step 21d": {
+    "risk_per_night_pct": 2.5,
+    "pass_breach_open": [
+     1.5,
+     11.6,
+     86.9
+    ]
+   },
+   "1step 42d": {
+    "risk_per_night_pct": 2.5,
+    "pass_breach_open": [
+     34.9,
+     38.3,
+     26.8
+    ]
+   },
+   "2step 42d": {
+    "risk_per_night_pct": 2.5,
+    "pass_breach_open": [
+     10.9,
+     27.6,
+     61.5
+    ]
+   },
+   "1step 63d": {
+    "risk_per_night_pct": 2.5,
+    "pass_breach_open": [
+     45.2,
+     44.1,
+     10.6
+    ]
+   },
+   "2step 63d": {
+    "risk_per_night_pct": 2.5,
+    "pass_breach_open": [
+     29.9,
+     39.6,
+     30.5
+    ]
+   }
+  },
+  "three_indices_2010_2021_in_sample": {
+   "1step 21d": {
+    "risk_per_night_pct": 2.5,
+    "pass_breach_open": [
+     9.0,
+     15.3,
+     75.8
+    ]
+   },
+   "2step 21d": {
+    "risk_per_night_pct": 2.5,
+    "pass_breach_open": [
+     1.1,
+     9.1,
+     89.8
+    ]
+   },
+   "1step 42d": {
+    "risk_per_night_pct": 2.5,
+    "pass_breach_open": [
+     29.3,
+     32.5,
+     38.2
+    ]
+   },
+   "2step 42d": {
+    "risk_per_night_pct": 2.5,
+    "pass_breach_open": [
+     7.9,
+     20.8,
+     71.3
+    ]
+   },
+   "1step 63d": {
+    "risk_per_night_pct": 2.5,
+    "pass_breach_open": [
+     41.6,
+     42.2,
+     16.2
+    ]
+   },
+   "2step 63d": {
+    "risk_per_night_pct": 2.5,
+    "pass_breach_open": [
+     19.3,
+     29.8,
+     50.9
+    ]
+   }
+  }
+ },
+ "run_on": "2026-11-29"
+}

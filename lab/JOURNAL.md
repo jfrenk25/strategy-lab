@@ -3506,3 +3506,19 @@ Attempt counter starts at 96.
 - Inside 42 days: 13.2% / 14.3%; 13.1% / 11.5%; 8.9% / 10.0%; 11.8% / 9.2%; 6.0% / 0.4%. Inside 21 days nothing passed 10% of starts.
 - For comparison, `tools/challenge_odds.py` gives a made-up rule with NO edge but a fixed stop and a 2R or 3R target about 31% (1-Step) and 22% (2-Step) at 42 or 63 days.
 - Read: every real leg ranks below the no-edge trader with a fixed stop. These legs have no stop, so their bad nights meet the daily limit long before their small edge adds up. For passing a challenge, how the risk is capped matters more than an edge of this size. An edge with a capped loss is what is missing.
+
+### 2026-11-29 · study 16 · the overnight hold with a hard stop, Nasdaq future from 2021 · REJECT
+- Rules: "Study 16" in `LAB_RULES.md`, pushed in commit d72b534 before the run. Buy at 16:00 New York, sell at 09:00 next trading day, stop one average night range (of the 20 nights before) under the entry. 1-minute bars, April 21, 2021 to November 26, 2026. Needed: 100 nights, t-stat 1.645, profit factor 1.15, above zero at double cost.
+- 1,350 nights, +0.020R a night after costs (+0.030R before), win rate 54%, profit factor 1.08, t-stat 1.09, +0.009R at double cost. Stopped on 14% of nights. The stop sat 1.16% under the entry on average. Worst night -1.41R (a bar that opened under the stop). Largest fall in the running total -34.5R.
+- Failed: t-stat >= 1.645; profit factor >= 1.15. Passed: 100 nights; above zero at double cost.
+- By year: 2021 +8.3R, 2022 -27.3R, 2023 +5.6R, 2024 +21.0R, 2025 +16.6R, 2026 +2.2R.
+- Reported only, same nights: no stop +0.029R (t 1.48, worst night -4.68R); stop at half the distance +0.026R (t 0.83, stopped 39%); stop at twice the distance +0.015R (t 1.51, stopped 2%). So the stop cost about a third of the average and cut the worst night from -4.7R to -1.4R.
+- Reported only, in-sample (three index futures, 2010 to 2021, hourly bars): Nasdaq +0.037R (t 2.94), Dow +0.029R (t 2.34), S&P 500 +0.011R (t 0.88); without the stop +0.046R, +0.034R, +0.019R.
+- Reported only, replay against the challenge rules as the lab recorded them, at the risk per night that passed most often (2.5%, the top of the range tried; hindsight sizing, overlapping starts, results at each night's end):
+  - Nasdaq from 2021: FTMO 1-Step passed 10% of starts inside 21 nights, 35% inside 42, 45% inside 63 (44% breached, 11% out of time). 2-Step: 2%, 11%, 30%.
+  - Three indices 2010 to 2021 (in-sample): 1-Step 9%, 29%, 42%; 2-Step 1%, 8%, 19%.
+- Checks on made-up prices before the run: stop fills on hand-built nights (not reached, reached, opened beyond), night times, the stop distance against a slow version, no change in earlier nights when later bars are cut off. With no edge the rule averaged between -0.05R and +0.03R.
+- Notes, written after the run:
+  - As an edge this is a reject: on years the rule was not chosen on, the capped version is positive but cannot be told from chance (t 1.09). 2022 carries most of the doubt.
+  - As a way through a challenge it is the best thing ranked so far, because the loss is capped: about 45% inside 63 nights on the 1-Step against about 31% for a no-edge rule with a fixed stop, and 8% to 18% for the unstopped legs. That figure is hindsight-sized and half the remaining starts breached. It is odds, not a plan that is likely to work.
+  - It is long the Nasdaq every night at a size where the stop is about 2.5% of the account. A CFD charges financing for every night held; at roughly 0.02% of price a night that is about 0.02R, the whole measured edge. Many futures prop firms do not allow positions through the close. Either would have to be checked before this means anything in practice.
