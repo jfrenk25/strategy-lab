@@ -1117,3 +1117,34 @@ The second half of the claim behind study 14's overnight rule. Code: `lab/intrad
 - What has been seen: the gold futures file was checked for prices and against the lab's own gold bars, and the 44 watched ideas ran on it. No overnight rule has been computed on gold. Study 14's result on the indices is known. Gold fell from 2011 to 2015 and rose after 2018, so over this period it is not a one-way market.
 - Gold trades nearly round the clock and its busiest hours are London and New York mornings, so "the cash market is closed" means less for gold than for a stock index. A pass or a fail says whether the fund-hours pattern is in the future's prices.
 - A pass makes it a candidate leg for an ensemble with study 14's overnight rule. This study runs once.
+
+## Study 16: the overnight hold with a hard stop, Nasdaq future from 2021 (written November 29, 2026, before any stopped version was run on any bars)
+Study 14's overnight hold passed on 2010 to 2021 but has no stop, and replayed against a challenge its bad nights met the daily loss limit long before its edge added up. This study asks whether the edge survives a stop that caps each night's loss. Code: `lab/intraday/overnight_stop.py`. Jeff approved it on November 29, 2026.
+
+### The rule
+- Market: the Nasdaq future, 1-minute bars (`lab/data_fut/NAS100_fut_1m.csv.gz`), New York time.
+- Buy at the open of the 16:00 minute bar. Sell at the open of the 09:00 minute bar on the next trading day. Every trading day, Friday to Monday included. A night across a change of contract is left out.
+- Night range: the highest high minus the lowest low between those two times, as a share of the entry price. The stop distance is the average night range of the 20 nights before this one (nights that could be measured), times 1.0.
+- The stop sits that far under the entry price. A minute bar that opens at or below it is sold at its open. A bar whose low reaches it is sold at the stop price. The entry bar counts in full.
+- One unit of risk (R) is the stop distance. A night's result in R is (exit / entry - 1) divided by the stop distance, minus costs: NAS100's per-side cost twice, and once more on a stopped exit, each divided by the stop distance.
+
+### Judged on April 21, 2021 to the end of the file (all must hold)
+1. At least 100 nights.
+2. Average above zero after costs, with a t-stat of 1.645 or more (one rule, one side).
+3. Profit factor of 1.15 or more.
+4. Average above zero with costs doubled.
+
+### Also reported, without changing the verdict
+- Stop multiples of 0.5 and 2.0, and no stop, on the same nights. How many nights were stopped. Each calendar year.
+- The same rule on the three index futures for June 2010 to April 2021, from hourly bars (a bar whose low reaches the stop is stopped at the stop, or at its open if it opens beyond it). Those years chose the overnight rule, so this part is in-sample.
+- A replay against the challenge rules at fixed risk per night, as in `tools/rank_legs.py`.
+
+### What has been seen
+- The unstopped rule on the Nasdaq future from 2021 on was reported in study 14: 1,375 nights, +0.015% a night after costs, t-stat 0.63, 2022 down 25%. So it is already known that these years were weak for the rule without a stop. No stopped version has been computed on any years.
+- The stop multiple of 1.0 and the 20 nights were chosen before any run, as the plainest choice. They were not picked by looking at results.
+
+### What a result means
+- A pass says the capped version kept an edge on years the rule was not chosen on. It would then be replayed against the challenge rules and, if Jeff wants, registered for the forward watch.
+- A fail says that on these years the cap did not leave an edge. Since the uncapped rule was itself weak here, a fail does not show the stop is what hurt; the reported no-stop line on the same nights is there to tell the two apart.
+- Stops are filled at the stop price unless the bar opens beyond it. A real stop in a fast market fills worse.
+- This study runs once.
