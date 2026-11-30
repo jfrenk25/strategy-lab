@@ -928,3 +928,69 @@ A fourth kind of watch. One paper account runs three rules at fixed sizes on new
 - Verdict, once per firm: PAPER PASS, PAPER FAIL or TOO SLOW, as the registration defines them. Before that the state is WATCHING.
 - A PAPER PASS is one start date on one stretch of prices. It is a reason to consider a demo account. It is not a guarantee.
 - This watch reads 1-minute bars (NAS100, gold) as well as 1-hour bars. It does not use the screen's engine, and it puts nothing on the screen's forward watch.
+
+## Study 12: pullback to VWAP and two 200-bar averages on Nasdaq futures (written November 29, 2026, before this rule was run on any lab data)
+One post, one fixed rule, three reported variants. Code: `lab/intraday/vwap_pullback.py`. Data: `lab/data_fut/NAS100_fut_1m.csv.gz` (1-minute bars of the Nasdaq future with exchange volume). Costs from `costs.py`.
+
+### Where the rule comes from
+- A post by @1MINUTETIP on X, November 28 or 29, 2026: "ZTFO bot last 30 days. 18 trades. 13W 5L. 72% win rate. 2.3 profit factor", with an equity curve of +8,715 USD and a largest drawdown of 7,255 USD. Jeff sent screenshots on November 29, 2026.
+- The rule itself is not in that post. It is Grok's answer to "what strategy is he using?" under it: VWAP, the 200 EMA on 1-minute bars and the 200 EMA on 5-minute bars on Nasdaq futures; after about 10:00 New York time the bias is set by price against all three lines; longs only on pullbacks to the lines when above them, shorts when below; stops of 15 to 20 points; let winners run; the bot only alerts the setups.
+- So this tests the lab's reading of a chatbot's summary of someone else's method. The author's own rules were not read. A person chooses which alerts to take, and that choice cannot be tested.
+- The post does not say what a pullback is, where a trade ends, how many trades a day, or where the VWAP starts. Each of those is fixed below and is the lab's choice. Jeff approved these rules on November 29, 2026, before anything was computed.
+- 18 trades cannot tell skill from luck: a coin-flip rule at 1 to 1 wins 13 or more of 18 about 5% of the time.
+
+### What has been seen
+- The futures file arrived on November 29, 2026. It was compared with the lab's CFD bars (price gap, return correlation) and its volume was summed by hour. Bars per day were counted. No signal, line or trade of this rule was computed.
+- Moving-average pullbacks are an indicator class the lab has found nothing in. This is run because it is the first rule here with a true VWAP, and because Jeff asked for it.
+- The code ran on made-up prices only before the real run; the checks are listed in the journal entry.
+
+### The three lines (all from the future's own 1-minute bars)
+- VWAP: sum of typical price times volume over sum of volume, typical price being (high + low + close) / 3, from the first bar at or after 18:00 New York time, when the CME day starts (`tools/vwap.py`, anchor "session").
+- EMA 1: the 200-bar exponential average of 1-minute closes, alpha 2 / 201, run over every bar in the file. A minute with no trade has no bar.
+- EMA 5: the 200-bar exponential average of 5-minute closes. 5-minute bars start on the clock (:00, :05, ...) and close with their last minute bar. At any minute the value used is the one from the last 5-minute bar that had fully closed.
+- At the close of minute t, U(t) is the highest of the three lines and D(t) the lowest.
+
+### The rule (New York time)
+- A signal bar is a 1-minute bar that opens from 10:00 to 15:29.
+- Long: the bar before closed above U of that bar (price above all three lines); the signal bar's low is at or below that same U (it comes back to the nearest line); and the signal bar closes above it. Buy at the open of the next minute.
+- Short: the mirror with D: the bar before closed below D, the signal bar's high is at or above D, and it closes below D. Sell at the next open.
+- The level used for a signal bar is always the one known when the bar before it closed.
+- Only the first signal of the day is traded, whichever side it is. One trade a day at most.
+- Stop 20 points from the entry price. Target 40 points. Points are the future's own.
+- Minute by minute from the entry bar on: a bar that opens beyond the stop or the target is closed at its open; a bar that reaches the stop is stopped at the stop price, even if it also reaches the target; a bar that reaches only the target is closed at the target. Anything still open is closed at the open of the 15:55 bar, or at the last close before it if that bar is missing.
+- Cost: the per-side cost of NAS100 in `costs.py` on the entry price and on the exit price, and once more on a stopped exit. Results are in R: points won or lost after costs, divided by 20.
+
+### Days
+- First day: May 3, 2021, so that both averages have more than a week of bars behind them. Last day: the last full day in the file.
+- A day is skipped if it has fewer than 370 of the 385 minute bars from 9:30 to 15:54 (short sessions and holidays).
+- A day is skipped if it is the first trading day of a new front contract. Prices jump at a roll and the 5-minute average needs a day to catch up.
+
+### Data split
+- First part: May 3, 2021 to December 31, 2023.
+- Second part: January 1, 2024 to the end of the file. It is computed only if the first part passes.
+
+### Pass on the first part (all must hold)
+1. At least 150 trades.
+2. Average above zero, with a t-stat of 1.65 or more.
+3. Profit factor of 1.10 or more.
+4. Average above zero with costs doubled.
+
+### Pass on the second part (all must hold)
+1. At least 100 trades.
+2. Profit factor of 1.15 or more.
+3. t-stat of 2.33 or more (one rule is judged, so the 1% one-sided level).
+4. Average above zero with costs doubled.
+5. Average above zero in at least two of the three calendar years 2024, 2025 and 2026.
+
+### Also reported on the first part, without changing the verdict
+- Variant A: the VWAP starts at 9:30 instead of 18:00.
+- Variant B: no target; the trade runs to the stop or to 15:55 ("let winners run").
+- Variant C: the stop is 15 points and the target 30.
+- Longs and shorts apart, each calendar year, the average before costs, and how the trades ended.
+- The variants are never judged and never go to the second part. If the main rule fails and a variant looks good, that is a look, not a result: it would need new data and its own rules.
+
+### What a result means
+- A pass makes the rule a candidate for watching on new prices, not a strategy to trade. A fail says this reading of the post showed nothing on 1-minute futures bars at the lab's costs. It does not test the author's own method or his discretion.
+- A 20-point stop was about 0.15% of price in 2021 and about 0.08% in 2026, so the same rule is tighter now than at the start of the file.
+- Stops are filled at the stop price. A real stop in a fast minute fills worse.
+- This study runs once.
