@@ -44,6 +44,10 @@ def main():
     rep["reports_by_station"] = {st: {"rows": int(len(g)), "t_group_share": float(g["has_t"].mean()),
                                       "first": str(g["valid_ts"].min())[:16], "last": str(g["valid_ts"].max())[:16]}
                                  for st, g in a.groupby("station")}
+    tt = a[a["has_t"]].copy()
+    tt["tf"] = [s3.c10_to_f(v) for v in tt["tc10"].astype(float).astype(int)]
+    dup = tt.groupby(["station", "valid"])["tf"].agg(["size", "nunique"])
+    rep["same_time_reports"] = {"times_with_2plus": int((dup["size"] > 1).sum()), "with_different_temps": int((dup["nunique"] > 1).sum())}
     t = a[a["has_t"] & a["tmpf_n"].notna()].copy()
     t["tf"] = [s3.c10_to_f(v) for v in t["tc10"].astype(float).astype(int)]
     diff = (t["tf"] - t["tmpf_n"]).abs()
