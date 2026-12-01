@@ -1,0 +1,89 @@
+name: predict-weather-study3-data
+
+# Downloads the public data for prediction-lab Study 3 (afternoon airport readings vs price)
+# and commits it to predict/weather/data/. Read-only sources, no keys:
+# Kalshi's public trade API (the hourly candle ending 15:00 local) and Iowa State's METAR archive.
+# Runs when the downloader changes, or by hand from the Actions tab.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - predict/weather/fetch_study3.py
+      - .github/workflows/predict-weather-study3-data.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: predict-weather-study3-data
+  cancel-in-progress: false
+
+env:
+  KALSHI_RPS: "5"
+
+jobs:
+  candles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python predict/weather/fetch_study3.py candles15 --shard ${{ matrix.shard }} --nshards 8 --workers 5
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c15-${{ matrix.shard }}
+          path: predict/weather/data/raw/c15_*.jsonl
+
+  asos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python predict/weather/fetch_study3.py asos
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asos
+          path: predict/weather/data/asos_temps.csv.gz
+
+  combine:
+    needs: [candles, asos]
+    if: always() && needs.asos.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - uses: actions/download-artifact@v4
+        with:
+          name: asos
+          path: predict/weather/data
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: c15-*
+          merge-multiple: true
+          path: predict/weather/data/raw
+      - run: python predict/weather/fetch_study3.py combine
+      - name: Commit the data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add predict/weather/data/candles15.csv.gz predict/weather/data/asos_temps.csv.gz predict/weather/data/fetch_errors_15.json
+          git commit -m "Prediction lab: Study 3 data (Kalshi 15:00 candles, METAR temperatures)" || exit 0
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 10; done
