@@ -1,0 +1,118 @@
+name: predict-crypto-data
+
+# Downloads the public data for prediction-lab Study 4 (options-implied price vs Kalshi's daily
+# crypto markets) and commits it to predict/crypto/data/. Read-only sources, no keys:
+# Kalshi's public trade API, Deribit's DVOL index and Coinbase candles.
+# Runs when the downloader changes, or by hand from the Actions tab.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - predict/crypto/fetch_crypto.py
+      - .github/workflows/predict-crypto-data.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: predict-crypto-data
+  cancel-in-progress: false
+
+env:
+  KALSHI_RPS: "5"
+
+jobs:
+  markets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python predict/crypto/fetch_crypto.py markets
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crypto-markets
+          path: |
+            predict/crypto/data/markets.csv
+            predict/crypto/data/missing_events.json
+
+  candles:
+    needs: markets
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - uses: actions/download-artifact@v4
+        with:
+          name: crypto-markets
+          path: predict/crypto/data
+      - run: python predict/crypto/fetch_crypto.py candles --shard ${{ matrix.shard }} --nshards 8 --workers 5
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cc-${{ matrix.shard }}
+          path: predict/crypto/data/raw/cc_*.jsonl
+
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python predict/crypto/fetch_crypto.py sources
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crypto-sources
+          path: |
+            predict/crypto/data/dvol.csv.gz
+            predict/crypto/data/spot.csv.gz
+
+  combine:
+    needs: [markets, candles, sources]
+    if: always() && needs.markets.result == 'success' && needs.sources.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - uses: actions/download-artifact@v4
+        with:
+          name: crypto-markets
+          path: predict/crypto/data
+      - uses: actions/download-artifact@v4
+        with:
+          name: crypto-sources
+          path: predict/crypto/data
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cc-*
+          merge-multiple: true
+          path: predict/crypto/data/raw
+      - run: python predict/crypto/fetch_crypto.py combine
+      - name: Commit the data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add predict/crypto/data/markets.csv predict/crypto/data/missing_events.json predict/crypto/data/candles12.csv.gz \
+                  predict/crypto/data/dvol.csv.gz predict/crypto/data/spot.csv.gz predict/crypto/data/fetch_errors.json
+          git commit -m "Prediction lab: Study 4 data (Kalshi 5 p.m. crypto markets, 12:00 candles, DVOL, Coinbase)" || exit 0
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 10; done
