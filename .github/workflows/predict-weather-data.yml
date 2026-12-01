@@ -1,0 +1,124 @@
+name: predict-weather-data
+
+# Downloads the public data for prediction-lab Study 2 (weather forecast vs price)
+# and commits it to predict/weather/data/. Read-only sources, no keys:
+# Kalshi's public trade API and Iowa State's weather archive.
+# Runs when the downloader changes, or by hand from the Actions tab.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - predict/weather/fetch_weather.py
+      - .github/workflows/predict-weather-data.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: predict-weather-data
+  cancel-in-progress: false
+
+env:
+  KALSHI_RPS: "5"
+
+jobs:
+  markets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python predict/weather/fetch_weather.py markets
+      - uses: actions/upload-artifact@v4
+        with:
+          name: markets
+          path: |
+            predict/weather/data/markets.csv
+            predict/weather/data/raw/series.json
+
+  quotes:
+    needs: markets
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - uses: actions/download-artifact@v4
+        with:
+          name: markets
+          path: predict/weather/data
+      - run: python predict/weather/fetch_weather.py quotes --shard ${{ matrix.shard }} --nshards 8 --workers 5
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quotes-${{ matrix.shard }}
+          path: predict/weather/data/raw/quotes_*.jsonl
+
+  iem:
+    needs: markets
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - uses: actions/download-artifact@v4
+        with:
+          name: markets
+          path: predict/weather/data
+      - run: python predict/weather/fetch_weather.py iem
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iem
+          path: |
+            predict/weather/data/nbm_txn.csv.gz
+            predict/weather/data/cli_high.csv.gz
+
+  combine:
+    needs: [markets, quotes, iem]
+    if: always() && needs.markets.result == 'success' && needs.iem.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - uses: actions/download-artifact@v4
+        with:
+          name: markets
+          path: predict/weather/data
+      - uses: actions/download-artifact@v4
+        with:
+          name: iem
+          path: predict/weather/data
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: quotes-*
+          merge-multiple: true
+          path: predict/weather/data/raw
+      - run: python predict/weather/fetch_weather.py combine
+      - name: Commit the data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add predict/weather/data/markets.csv predict/weather/data/candles.csv.gz \
+                  predict/weather/data/trades.csv.gz predict/weather/data/nbm_txn.csv.gz \
+                  predict/weather/data/cli_high.csv.gz predict/weather/data/fetch_errors.json
+          git commit -m "Prediction lab: weather data for Study 2 (Kalshi daily highs, NBM runs, climate highs)" || exit 0
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 10; done

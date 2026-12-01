@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 .venv/
+
+# prediction lab raw download shards (combined files are committed)
+predict/weather/data/raw/
