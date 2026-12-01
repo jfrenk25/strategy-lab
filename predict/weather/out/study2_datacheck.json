@@ -1,0 +1,700 @@
+{
+ "markets": {
+  "rows": 55528,
+  "series": 25,
+  "stations": 24,
+  "first_event": "2025-01-01",
+  "last_event": "2026-11-29",
+  "market_type": {
+   "binary": 55528
+  },
+  "strike_type": {
+   "between": 36891,
+   "less": 9248,
+   "greater": 9201
+  },
+  "settle_source": {
+   "nws": 40240,
+   "weather.com": 15288
+  },
+  "result": {
+   "no": 46274,
+   "yes": 9254
+  }
+ },
+ "strikes": {
+  "blank_in_archive": 188,
+  "blank_results": {
+   "yes": 188
+  },
+  "blank_event_dates": [
+   "2025-01-16",
+   "2025-02-09"
+  ],
+  "with_fields": 55340,
+  "ticker_matches_fields": 55340
+ },
+ "nbm_run_hours": {
+  "after": {
+   "0": 15120,
+   "1": 72,
+   "6": 15120,
+   "7": 72,
+   "8": 72,
+   "9": 72,
+   "10": 72,
+   "11": 72,
+   "12": 15048,
+   "18": 10032
+  },
+  "before_2026-05-05": {
+   "0": 288,
+   "1": 61560,
+   "6": 288,
+   "7": 61461,
+   "12": 360,
+   "13": 40992,
+   "18": 240,
+   "19": 40966
+  }
+ },
+ "nbm_range": {
+  "KATL": [
+   "2024-01-01 01:00:00+00:00",
+   "2026-12-01 12:00:00+00:00",
+   10910
+  ],
+  "KAUS": [
+   "2024-01-01 01:00:00+00:00",
+   "2026-12-01 12:00:00+00:00",
+   10912
+  ],
+  "KBOS": [
+   "2024-01-01 01:00:00+00:00",
+   "2026-12-01 12:00:00+00:00",
+   10910
+  ],
+  "KDCA": [
+   "2024-01-01 01:00:00+00:00",
+   "2026-12-01 12:00:00+00:00",
+   10912
+  ],
+  "KDEN": [
+   "2024-01-01 01:00:00+00:00",
+   "2026-12-01 12:00:00+00:00",
+   10912
+  ],
+  "KDFW": [
+   "2024-01-01 01:00:00+00:00",
+   "2026-12-01 12:00:00+00:00",
+   10912
+  ],
+  "KEWR": [
+   "2024-01-01 01:00:00+00:00",
+   "2026-12-01 12:00:00+00:00",
+   10912
+  ],
+  "KHOU": [
+   "2024-01-01 01:00:00+00:00",
+   "2026-12-01 12:00:00+00:00",
+   10912
+  ],
+  "KLAS": [
+   "2024-01-01 01:00:00+00:00",
+   "2026-12-01 12:00:00+00:00",
+   10910
+  ],
+  "KLAX": [
+   "2024-01-01 01:00:00+00:00",
+   "2026-12-01 12:00:00+00:00",
+   10915
+  ],
+  "KMDW": [
+   "2024-01-01 01:00:00+00:00",
+   "2026-12-01 12:00:00+00:00",
+   10915
+  ],
+  "KMIA": [
+   "2024-01-01 01:00:00+00:00",
+   "2026-12-01 12:00:00+00:00",
+   10915
+  ],
+  "KMSP": [
+   "2024-01-01 01:00:00+00:00",
+   "2026-12-01 12:00:00+00:00",
+   10913
+  ],
+  "KMSY": [
+   "2024-01-01 01:00:00+00:00",
+   "2026-12-01 12:00:00+00:00",
+   10915
+  ],
+  "KNYC": [
+   "2024-01-01 01:00:00+00:00",
+   "2026-12-01 12:00:00+00:00",
+   10913
+  ],
+  "KOKC": [
+   "2024-01-01 01:00:00+00:00",
+   "2026-12-01 12:00:00+00:00",
+   10913
+  ],
+  "KPHL": [
+   "2024-01-01 01:00:00+00:00",
+   "2026-12-01 12:00:00+00:00",
+   10913
+  ],
+  "KPHX": [
+   "2024-01-01 01:00:00+00:00",
+   "2026-12-01 12:00:00+00:00",
+   10913
+  ],
+  "KSAN": [
+   "2024-01-01 01:00:00+00:00",
+   "2026-12-01 12:00:00+00:00",
+   10913
+  ],
+  "KSAT": [
+   "2024-01-01 01:00:00+00:00",
+   "2026-12-01 12:00:00+00:00",
+   10913
+  ],
+  "KSDF": [
+   "2024-01-01 01:00:00+00:00",
+   "2026-12-01 12:00:00+00:00",
+   10915
+  ],
+  "KSEA": [
+   "2024-01-01 01:00:00+00:00",
+   "2026-12-01 12:00:00+00:00",
+   10913
+  ],
+  "KSFO": [
+   "2024-01-01 01:00:00+00:00",
+   "2026-12-01 12:00:00+00:00",
+   10913
+  ],
+  "KTTN": [
+   "2024-01-01 01:00:00+00:00",
+   "2026-12-01 12:00:00+00:00",
+   10913
+  ]
+ },
+ "lookahead_run": {
+  "station_days_with_forecast": 25536,
+  "runs_after_cutoff": 0,
+  "hours_before_snapshot": {
+   "min": 2.0,
+   "median": 8.0,
+   "max": 36.0
+  }
+ },
+ "run_choice": {
+  "chosen_run_hour": {
+   "1": 57,
+   "6": 48,
+   "7": 20343,
+   "12": 5088
+  },
+  "station_days_where_latest_run_had_no_same_day_max": 15699,
+  "that_latest_run_hour": {
+   "13": 15699
+  }
+ },
+ "lookahead_error_window": {
+  "sampled": 300,
+  "largest_difference": 0.0
+ },
+ "event_days": {
+  "station_days": 9255,
+  "with_forecast": 9255,
+  "with_120_error_days": 9255
+ },
+ "event_days_by_station": {
+  "KATL": {
+   "days": 299,
+   "forecast": 299,
+   "error_window_ok": 299,
+   "median_spread": 3.0246104539706264,
+   "median_bias": 0.23204419889502761
+  },
+  "KAUS": {
+   "days": 698,
+   "forecast": 698,
+   "error_window_ok": 698,
+   "median_spread": 2.8656543740556764,
+   "median_bias": 0.005479452054794521
+  },
+  "KBOS": {
+   "days": 298,
+   "forecast": 298,
+   "error_window_ok": 298,
+   "median_spread": 3.20923852987562,
+   "median_bias": 0.41758241758241754
+  },
+  "KDCA": {
+   "days": 314,
+   "forecast": 314,
+   "error_window_ok": 314,
+   "median_spread": 3.3197949141081047,
+   "median_bias": 0.35277777777777775
+  },
+  "KDEN": {
+   "days": 698,
+   "forecast": 698,
+   "error_window_ok": 698,
+   "median_spread": 3.1562905829639742,
+   "median_bias": 0.010958904109589041
+  },
+  "KDFW": {
+   "days": 292,
+   "forecast": 292,
+   "error_window_ok": 292,
+   "median_spread": 2.526274679963033,
+   "median_bias": 0.2520775623268698
+  },
+  "KEWR": {
+   "days": 96,
+   "forecast": 96,
+   "error_window_ok": 96,
+   "median_spread": 2.976231801580839,
+   "median_bias": 0.23424657534246573
+  },
+  "KHOU": {
+   "days": 320,
+   "forecast": 320,
+   "error_window_ok": 320,
+   "median_spread": 2.2821250919631164,
+   "median_bias": 0.1712707182320442
+  },
+  "KLAS": {
+   "days": 320,
+   "forecast": 320,
+   "error_window_ok": 320,
+   "median_spread": 1.5870789318190348,
+   "median_bias": 0.06060606060606061
+  },
+  "KLAX": {
+   "days": 694,
+   "forecast": 694,
+   "error_window_ok": 694,
+   "median_spread": 2.637031754532186,
+   "median_bias": 0.09890184535265481
+  },
+  "KMDW": {
+   "days": 698,
+   "forecast": 698,
+   "error_window_ok": 698,
+   "median_spread": 2.796689771192529,
+   "median_bias": 0.3561643835616438
+  },
+  "KMIA": {
+   "days": 698,
+   "forecast": 698,
+   "error_window_ok": 698,
+   "median_spread": 1.4861520760993499,
+   "median_bias": 0.08989791545501852
+  },
+  "KMSP": {
+   "days": 299,
+   "forecast": 299,
+   "error_window_ok": 299,
+   "median_spread": 2.7618397025944565,
+   "median_bias": 0.22465753424657534
+  },
+  "KMSY": {
+   "days": 320,
+   "forecast": 320,
+   "error_window_ok": 320,
+   "median_spread": 2.4019144712262204,
+   "median_bias": 0.06575342465753424
+  },
+  "KNYC": {
+   "days": 698,
+   "forecast": 698,
+   "error_window_ok": 698,
+   "median_spread": 2.5169992575848177,
+   "median_bias": 0.37534246575342467
+  },
+  "KOKC": {
+   "days": 292,
+   "forecast": 292,
+   "error_window_ok": 292,
+   "median_spread": 2.898427263168978,
+   "median_bias": 0.26575342465753427
+  },
+  "KPHL": {
+   "days": 698,
+   "forecast": 698,
+   "error_window_ok": 698,
+   "median_spread": 2.6338987928774866,
+   "median_bias": 0.26575342465753427
+  },
+  "KPHX": {
+   "days": 299,
+   "forecast": 299,
+   "error_window_ok": 299,
+   "median_spread": 1.6197635322312416,
+   "median_bias": -0.021917808219178082
+  },
+  "KSAN": {
+   "days": 102,
+   "forecast": 102,
+   "error_window_ok": 102,
+   "median_spread": 2.272370092648006,
+   "median_bias": 0.28296703296703296
+  },
+  "KSAT": {
+   "days": 292,
+   "forecast": 292,
+   "error_window_ok": 292,
+   "median_spread": 2.5997848936920738,
+   "median_bias": 0.06986301369863013
+  },
+  "KSDF": {
+   "days": 94,
+   "forecast": 94,
+   "error_window_ok": 94,
+   "median_spread": 3.4053800046492655,
+   "median_bias": 0.510958904109589
+  },
+  "KSEA": {
+   "days": 320,
+   "forecast": 320,
+   "error_window_ok": 320,
+   "median_spread": 2.168975746302666,
+   "median_bias": 0.012358956941771387
+  },
+  "KSFO": {
+   "days": 320,
+   "forecast": 320,
+   "error_window_ok": 320,
+   "median_spread": 2.8718686285208634,
+   "median_bias": -0.19172171318985726
+  },
+  "KTTN": {
+   "days": 96,
+   "forecast": 96,
+   "error_window_ok": 96,
+   "median_spread": 2.5833901827084294,
+   "median_bias": 0.0
+  }
+ },
+ "candles": {
+  "rows": 108110,
+  "markets_with_any": 54793,
+  "unknown_ticker": 0,
+  "after_snapshot": 0,
+  "markets_with_candle_at_snapshot": 53998
+ },
+ "trades": {
+  "rows": 3748461,
+  "markets_with_any": 47746,
+  "before_snapshot": 0,
+  "after_noon": 0,
+  "missing_outcome_side": 0,
+  "missing_both_sides": 0,
+  "outcome_side_vs_taker_side_disagree": 0
+ },
+ "settlement_agreement_by_series_place": {
+  "KXHIGHAUS | Austin": {
+   "events": 1,
+   "events_agree": 1.0
+  },
+  "KXHIGHAUS | Austin (CLIAUS)": {
+   "events": 106,
+   "events_agree": 1.0
+  },
+  "KXHIGHAUS | Austin Bergstrom": {
+   "events": 590,
+   "events_agree": 1.0
+  },
+  "KXHIGHAUS | Austin(CLIAUS)": {
+   "events": 1,
+   "events_agree": 1.0
+  },
+  "KXHIGHCHI | Chicago (CLIMDW)": {
+   "events": 106,
+   "events_agree": 1.0
+  },
+  "KXHIGHCHI | Chicago Midway, IL": {
+   "events": 590,
+   "events_agree": 1.0
+  },
+  "KXHIGHCHI | Chicago(CLIMDW)": {
+   "events": 2,
+   "events_agree": 1.0
+  },
+  "KXHIGHDEN | Denver": {
+   "events": 1,
+   "events_agree": 1.0
+  },
+  "KXHIGHDEN | Denver (CLIDEN)": {
+   "events": 106,
+   "events_agree": 1.0
+  },
+  "KXHIGHDEN | Denver(CLIDEN)": {
+   "events": 1,
+   "events_agree": 1.0
+  },
+  "KXHIGHDEN | Denver, CO": {
+   "events": 590,
+   "events_agree": 1.0
+  },
+  "KXHIGHHOU | Houston Hobby": {
+   "events": 27,
+   "events_agree": 0.9629629629629629
+  },
+  "KXHIGHLAX | Los Angeles (CLILAX)": {
+   "events": 107,
+   "events_agree": 1.0
+  },
+  "KXHIGHLAX | Los Angeles Airport, CA": {
+   "events": 584,
+   "events_agree": 1.0
+  },
+  "KXHIGHLAX | Los Angeles(CLILAX)": {
+   "events": 1,
+   "events_agree": 1.0
+  },
+  "KXHIGHMIA | Miami": {
+   "events": 1,
+   "events_agree": 1.0
+  },
+  "KXHIGHMIA | Miami (CLIMIA)": {
+   "events": 106,
+   "events_agree": 0.9905660377358491
+  },
+  "KXHIGHMIA | Miami International Airport": {
+   "events": 469,
+   "events_agree": 1.0
+  },
+  "KXHIGHMIA | Miami(CLIMIA)": {
+   "events": 1,
+   "events_agree": 1.0
+  },
+  "KXHIGHMIA | Miami, FL": {
+   "events": 115,
+   "events_agree": 1.0
+  },
+  "KXHIGHNY | Central Park, New York": {
+   "events": 588,
+   "events_agree": 1.0
+  },
+  "KXHIGHNY | New York City": {
+   "events": 1,
+   "events_agree": 1.0
+  },
+  "KXHIGHNY | New York City (CLINYC)": {
+   "events": 106,
+   "events_agree": 1.0
+  },
+  "KXHIGHNY | New York City(CLINYC)": {
+   "events": 1,
+   "events_agree": 1.0
+  },
+  "KXHIGHPHIL | Philadelphia": {
+   "events": 1,
+   "events_agree": 1.0
+  },
+  "KXHIGHPHIL | Philadelphia (CLIPHL)": {
+   "events": 106,
+   "events_agree": 1.0
+  },
+  "KXHIGHPHIL | Philadelphia International Airport": {
+   "events": 475,
+   "events_agree": 1.0
+  },
+  "KXHIGHPHIL | Philadelphia(CLIPHL)": {
+   "events": 1,
+   "events_agree": 1.0
+  },
+  "KXHIGHPHIL | Philadelphia, PA": {
+   "events": 115,
+   "events_agree": 1.0
+  },
+  "KXHIGHTATL | Atlanta": {
+   "events": 192,
+   "events_agree": 1.0
+  },
+  "KXHIGHTATL | Atlanta (CLIATL)": {
+   "events": 106,
+   "events_agree": 1.0
+  },
+  "KXHIGHTATL | Atlanta(CLIATL)": {
+   "events": 1,
+   "events_agree": 1.0
+  },
+  "KXHIGHTBOS | Boston": {
+   "events": 190,
+   "events_agree": 1.0
+  },
+  "KXHIGHTBOS | Boston (CLIBOS)": {
+   "events": 106,
+   "events_agree": 1.0
+  },
+  "KXHIGHTBOS | Boston(CLIBOS)": {
+   "events": 1,
+   "events_agree": 1.0
+  },
+  "KXHIGHTDAL | Dallas": {
+   "events": 185,
+   "events_agree": 1.0
+  },
+  "KXHIGHTDAL | Dallas (CLIDFW)": {
+   "events": 106,
+   "events_agree": 1.0
+  },
+  "KXHIGHTDAL | Dallas(CLIDFW)": {
+   "events": 1,
+   "events_agree": 1.0
+  },
+  "KXHIGHTDC | Washington DC": {
+   "events": 207,
+   "events_agree": 1.0
+  },
+  "KXHIGHTDC | Washington DC (CLIDCA)": {
+   "events": 106,
+   "events_agree": 1.0
+  },
+  "KXHIGHTDC | Washington DC(CLIDCA)": {
+   "events": 1,
+   "events_agree": 1.0
+  },
+  "KXHIGHTEWR | Newark (CLIEWR)": {
+   "events": 96,
+   "events_agree": 1.0
+  },
+  "KXHIGHTHOU | Houston": {
+   "events": 185,
+   "events_agree": 1.0
+  },
+  "KXHIGHTHOU | Houston (CLIHOU)": {
+   "events": 106,
+   "events_agree": 1.0
+  },
+  "KXHIGHTHOU | Houston(CLIHOU)": {
+   "events": 1,
+   "events_agree": 1.0
+  },
+  "KXHIGHTLV | Las Vegas": {
+   "events": 213,
+   "events_agree": 1.0
+  },
+  "KXHIGHTLV | Las Vegas (CLILAS)": {
+   "events": 106,
+   "events_agree": 1.0
+  },
+  "KXHIGHTLV | Las Vegas(CLILAS)": {
+   "events": 1,
+   "events_agree": 1.0
+  },
+  "KXHIGHTMIN | Minneapolis": {
+   "events": 192,
+   "events_agree": 1.0
+  },
+  "KXHIGHTMIN | Minneapolis (CLIMSP)": {
+   "events": 106,
+   "events_agree": 1.0
+  },
+  "KXHIGHTMIN | Minneapolis(CLIMSP)": {
+   "events": 1,
+   "events_agree": 1.0
+  },
+  "KXHIGHTNOLA | New Orleans": {
+   "events": 213,
+   "events_agree": 1.0
+  },
+  "KXHIGHTNOLA | New Orleans (CLIMSY)": {
+   "events": 106,
+   "events_agree": 1.0
+  },
+  "KXHIGHTNOLA | New Orleans(CLIMSY)": {
+   "events": 1,
+   "events_agree": 1.0
+  },
+  "KXHIGHTOKC | Oklahoma City": {
+   "events": 185,
+   "events_agree": 1.0
+  },
+  "KXHIGHTOKC | Oklahoma City (CLIOKC)": {
+   "events": 106,
+   "events_agree": 1.0
+  },
+  "KXHIGHTOKC | Oklahoma City(CLIOKC)": {
+   "events": 1,
+   "events_agree": 1.0
+  },
+  "KXHIGHTPHX | Phoenix": {
+   "events": 192,
+   "events_agree": 1.0
+  },
+  "KXHIGHTPHX | Phoenix (CLIPHX)": {
+   "events": 105,
+   "events_agree": 1.0
+  },
+  "KXHIGHTPHX | Phoenix(CLIPHX)": {
+   "events": 1,
+   "events_agree": 1.0
+  },
+  "KXHIGHTSAN | San Diego (CLISAN)": {
+   "events": 102,
+   "events_agree": 1.0
+  },
+  "KXHIGHTSATX | San Antonio": {
+   "events": 185,
+   "events_agree": 1.0
+  },
+  "KXHIGHTSATX | San Antonio (CLISAT)": {
+   "events": 106,
+   "events_agree": 1.0
+  },
+  "KXHIGHTSATX | San Antonio(CLISAT)": {
+   "events": 1,
+   "events_agree": 1.0
+  },
+  "KXHIGHTSDF | Louisville (CLISDF)": {
+   "events": 94,
+   "events_agree": 1.0
+  },
+  "KXHIGHTSEA | Seattle": {
+   "events": 213,
+   "events_agree": 1.0
+  },
+  "KXHIGHTSEA | Seattle (CLISEA)": {
+   "events": 106,
+   "events_agree": 1.0
+  },
+  "KXHIGHTSEA | Seattle(CLISEA)": {
+   "events": 1,
+   "events_agree": 1.0
+  },
+  "KXHIGHTSFO | San Francisco": {
+   "events": 213,
+   "events_agree": 1.0
+  },
+  "KXHIGHTSFO | San Francisco (CLISFO)": {
+   "events": 106,
+   "events_agree": 1.0
+  },
+  "KXHIGHTSFO | San Francisco(CLISFO)": {
+   "events": 1,
+   "events_agree": 1.0
+  },
+  "KXHIGHTTTN | Trenton (CLITTN)": {
+   "events": 96,
+   "events_agree": 1.0
+  }
+ },
+ "settlement_agreement_by_source": {
+  "nws": {
+   "events": 6695,
+   "events_agree": 0.9998506348020911
+  },
+  "weather.com": {
+   "events": 2547,
+   "events_agree": 0.9996073812328229
+  }
+ },
+ "markets_without_cli_high": 76
+}

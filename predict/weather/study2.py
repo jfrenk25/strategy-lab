@@ -82,6 +82,38 @@ def yes_wins_from_high(strike_type: str, floor, cap, high: int) -> bool:
     return float(floor) <= high <= float(cap)
 
 
+def strike_from_ticker(mk: pd.DataFrame) -> pd.DataFrame:
+    """The strike as the ticker states it. B70.5 is 70 to 71; a T market above the event's
+    brackets is 'above T' (greater, floor T); one below them is 'below T' (less, cap T)."""
+    suf = mk["ticker"].str.rsplit("-", n=1).str[1]
+    kind = suf.str[0]
+    num = pd.to_numeric(suf.str[1:], errors="coerce")
+    b = num.where(kind == "B")
+    hi = b.groupby(mk["event_ticker"]).transform("max")
+    lo = b.groupby(mk["event_ticker"]).transform("min")
+    st = np.select([kind == "B", (kind == "T") & (num > hi), (kind == "T") & (num < lo)],
+                   ["between", "greater", "less"], default="")
+    floor = np.where(st == "between", num - 0.5, np.where(st == "greater", num, np.nan))
+    cap = np.where(st == "between", num + 0.5, np.where(st == "less", num, np.nan))
+    return pd.DataFrame({"strike_type": pd.Series(st, index=mk.index).replace("", np.nan),
+                         "floor_strike": floor, "cap_strike": cap}, index=mk.index)
+
+
+def fill_missing_strikes(mk: pd.DataFrame):
+    """Kalshi's archive returned some markets without strike fields (all from Jan 16 to Feb 9,
+    2025, and every one settled YES, so dropping them would drop only winners). Their tickers
+    carry the strike, read the same way as every other market's."""
+    mk = mk.copy()
+    miss = mk["strike_type"].isna() | (mk["floor_strike"].isna() & mk["cap_strike"].isna())
+    if miss.any():
+        d = strike_from_ticker(mk)
+        for col in ("strike_type", "floor_strike", "cap_strike"):
+            mk.loc[miss, col] = d.loc[miss, col]
+    if mk["strike_type"].isna().any():
+        raise ValueError(f"{int(mk['strike_type'].isna().sum())} markets still have no strike")
+    return mk, int(miss.sum())
+
+
 def cli_frame(cli: pd.DataFrame) -> pd.DataFrame:
     cli = cli.copy()
     cli["date"] = pd.to_datetime(cli["date"]).dt.date
@@ -281,6 +313,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     markets = pd.read_csv(os.path.join(DATA, "markets.csv"))
     markets["event_date"] = pd.to_datetime(markets["event_date"]).dt.date
+    markets, n_filled = fill_missing_strikes(markets)
     candles = pd.read_csv(os.path.join(DATA, "candles.csv.gz"))
     trades = pd.read_csv(os.path.join(DATA, "trades.csv.gz"))
     cli = cli_frame(pd.read_csv(os.path.join(DATA, "cli_high.csv.gz")))
@@ -300,7 +333,7 @@ def main():
     c = c[c["end_ts"] == c["snap"]].drop_duplicates("ticker")
     m = m.merge(c[["ticker", "yes_bid", "yes_ask"]], on="ticker", how="left")
 
-    funnel = {"markets": int(len(m))}
+    funnel = {"markets": int(len(m)), "strikes_read_from_ticker": n_filled}
     m = m[m["yes_bid"].notna() & m["yes_ask"].notna()]
     funnel["with_10am_candle"] = int(len(m))
     m = m[(m["yes_bid"] > 0) & (m["yes_ask"] < 1) & (m["yes_ask"] - m["yes_bid"] <= MAX_SPREAD + 1e-9) & (m["yes_ask"] > m["yes_bid"])]

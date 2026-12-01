@@ -54,6 +54,23 @@ def main():
     markets = list(rows("markets.csv"))
     tz_of = {m["station"]: m["tz"] for m in markets}
 
+    # every strike read from the ticker alone (some archived markets have blank strike fields)
+    values = defaultdict(list)
+    for m in markets:
+        tail = m["ticker"].split("-")[-1]
+        m["_kind"], m["_v"] = tail[0], float(tail[1:])
+        values[m["event_ticker"]].append(m["_v"])
+    for m in markets:
+        v, vals = m["_v"], values[m["event_ticker"]]
+        if m["_kind"] == "B":
+            m["_st"], m["_lo"], m["_hi"] = "between", v - 0.5, v + 0.5
+        elif v == max(vals):
+            m["_st"], m["_lo"], m["_hi"] = "greater", v, None
+        elif v == min(vals):
+            m["_st"], m["_lo"], m["_hi"] = "less", None, v
+        else:
+            raise ValueError(f"cannot read the strike of {m['ticker']}")
+
     # forecasts: (station, valid 00Z epoch) -> list of (runtime, txn)
     fc = defaultdict(list)
     for r in rows("nbm_txn.csv.gz"):
@@ -115,14 +132,14 @@ def main():
         trades[r["ticker"]].append((utc_epoch(r["created_time"][:19]), side, num(r["yes_price"]), num(r["no_price"])))
 
     def chance(m, centre, width):
-        st = m["strike_type"]
+        st = m["_st"]
         if st == "less":
-            top = math.ceil(float(m["cap_strike"])) - 1
+            top = math.ceil(m["_hi"]) - 1
             return norm.cdf((top + 0.5 - centre) / width)
         if st == "greater":
-            bottom = math.floor(float(m["floor_strike"])) + 1
+            bottom = math.floor(m["_lo"]) + 1
             return norm.sf((bottom - 0.5 - centre) / width)
-        lo, hi = math.ceil(float(m["floor_strike"])), math.floor(float(m["cap_strike"]))
+        lo, hi = math.ceil(m["_lo"]), math.floor(m["_hi"])
         return norm.cdf((hi + 0.5 - centre) / width) - norm.cdf((lo - 0.5 - centre) / width)
 
     def fee(p):
