@@ -1293,5 +1293,33 @@
   ],
   "timed": false,
   "universe": "fifteen"
+ },
+ {
+  "name": "double_key_reversal",
+  "hash": "7a84211c2a01",
+  "added": "2026-12-01",
+  "source": "T. Bulkowski, \"Bullish Double-Key Reversal\", https://thepatternsite.com/DoubleKeyBull.html",
+  "summary": "+1 when bar 1 closed in the bottom quarter of its range and each of the next two bars made a lower low but a higher close than the bar before; -1 for the mirror image.",
+  "variants": [
+   {
+    "edge": 0.25
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
+ },
+ {
+  "name": "two_close_reversal",
+  "hash": "761128a099ae",
+  "added": "2026-12-01",
+  "source": "T. Bulkowski, \"Bullish 2-Close Reversal\", https://thepatternsite.com/2Closebull.html (mirror image: first three bars of https://thepatternsite.com/2StepBear.html)",
+  "summary": "+1 when the previous bar made a lower low and lower close than the bar before it and this bar makes a still lower low but closes above both earlier closes; -1 for the mirror image.",
+  "variants": [
+   {
+    "mirror": 1
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
  }
 ]

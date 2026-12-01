@@ -1,0 +1,46 @@
+id: gao_intraday_momentum
+title: "Intraday Momentum: The First Half-Hour Return Predicts the Last Half-Hour Return"
+authors: "Lei Gao, Yufeng Han, Sophia Zhengzi Li, Guofu Zhou"
+published: "2014-03-31"      # first draft March 2014 (day not given); the copy read is dated December 2015; later published as "Market intraday momentum", Journal of Financial Economics 129(2), 2018
+url: "https://c.mql5.com/forextsd/forum/173/intraday_momentum_-_the_first_half-hour_return_predicts_the_last_half-hour_return.pdf"
+found: "2026-12-01"
+status: cant_test
+market: "SPY, the S&P 500 fund; also checked by the authors on ten other funds and on FTSE 100 and Euro Stoxx 50 futures"
+timeframe: "Thirteen half-hour steps per cash session; one trade a day from 15:30 to 16:00 New York time"
+data_needed:
+  - "SPY trade prices at 10:00, 15:00, 15:30 and 16:00 New York time, so 30-minute bars of the cash session"
+  - "the previous session's 16:00 close"
+testable_here: false
+why_not: "The signal is read at 10:00 and the trade runs from 15:30 to 16:00 New York time. The lab's bars are one hour long, so the 10:00 and 15:30 prices are not in them, and neither engine can exit at a set time."
+missing_data:
+  - thirty_minute_bars
+  - cash_session_open_close
+formulas:
+  - name: "First half-hour return"
+    definition: "r1(t) = P(10:00, t) / P(16:00, t-1) - 1"
+    variables: "It starts from the previous day's close, so the overnight move is inside it."
+  - name: "Twelfth half-hour return"
+    definition: "r12(t) = P(15:30, t) / P(15:00, t) - 1"
+    variables: "The half-hour just before the one traded."
+  - name: "Rule 1"
+    definition: "position(t) = +1 if r1(t) > 0, -1 if r1(t) <= 0, held from 15:30 to 16:00"
+    variables: ""
+  - name: "Rule 2"
+    definition: "position(t) = +1 if r1 > 0 and r12 > 0; -1 if r1 <= 0 and r12 <= 0; 0 otherwise"
+    variables: ""
+rules:
+  entry_long: "At 15:30 New York time buy SPY if it rose from yesterday's close to 10:00 today (rule 2: and also rose from 15:00 to 15:30)."
+  entry_short: "At 15:30 sell short if that return was zero or negative (rule 2: and the 15:00 to 15:30 return was too)."
+  exit: "At the 16:00 close of the same day. Nothing is held overnight."
+  holding_period: "30 minutes"
+reported_results:
+  sample_period: "1 February 1993 to 31 December 2013"
+  markets: "SPY"
+  headline: "Rule 1: 6.67% a year, volatility 6.19%, Sharpe 1.08, right on 54.37% of days, before costs; always being long in that half-hour made -1.11% a year. Rule 2: 4.39% a year (8.85% and Sharpe 1.39 when its flat days are left out)."
+  costs_included: "The headline is before costs. The authors say it stays significant after the quoted spread at 15:30, commissions excluded; the after-cost figures (4.46% a year from July 2001, 6.52% from January 2005) came from a summary of a table and were not checked."
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "The two rules and the first table were read word for word. The authors find the effect stronger on volatile, high-volume and news days, present in other stock funds and two index futures, and absent in currencies and commodities, which matters for a lab where 9 of 15 markets are currencies, gold and oil. The 'first half-hour' includes the night, which the title hides. The sample ends in 2013; nothing read today says how it has done since. The lab registered an hourly cousin of the signal as the trigger `intraday_momentum` on 2026-11-20 (written from recall then); it uses the lab's exits and is not a test of this paper. Related file: `jfe_142_1_377_baltussen`, a later paper by other authors that extends the idea to about 60 futures."

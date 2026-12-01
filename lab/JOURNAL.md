@@ -3536,3 +3536,39 @@ Attempt counter starts at 96.
 - Passed the screen: 0. Confirmed on unseen years: 0. Candidates: 0.
 - Totals under version 4: 21320 of 21320 catalogue ideas screened, 286 survivors (441 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
 - Every screened idea is in `lab/screen/log.csv`.
+
+### 2026-12-01 · screen survivor 442 · `double_key_reversal_edge0.25.fade.with_trend.ny.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 552845e6d6). No stated reason.
+- Screen years: 283 trades, profit factor 1.36, t-stat 2.39
+- Confirm years: 237 trades, profit factor 1.11, +18.6R, t-stat 0.73 (needed 3.69); markets 8 of 15; double-cost profit factor 1.05; beats 71% of random entries
+- Failed: profit factor >= 1.15; beats 95% of random entries; t-stat >= 3.69 (bar for survivor 442)
+
+### 2026-12-01 · screen survivor 443 · `double_key_reversal_edge0.25.fade.none.ny.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 3a980fbd02). No stated reason.
+- Screen years: 566 trades, profit factor 1.17, t-stat 1.67
+- Confirm years: 434 trades, profit factor 1.06, +18.5R, t-stat 0.55 (needed 3.69); markets 9 of 15; double-cost profit factor 1.00; beats 77% of random entries
+- Failed: profit factor >= 1.15; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.69 (bar for survivor 443)
+
+### 2026-12-01 · screen survivor 444 · `double_key_reversal_edge0.25.fade.with_trend.ny.stop3_rr1.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 020ad14ee3). No stated reason.
+- Screen years: 290 trades, profit factor 1.22, t-stat 1.68
+- Confirm years: 240 trades, profit factor 0.91, -13.7R, t-stat -0.71 (needed 3.69); markets 7 of 15; double-cost profit factor 0.85; beats 26% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.69 (bar for survivor 444)
+
+### 2026-12-01 · screen survivor 445 · `double_key_reversal_edge0.25.fade.high_vol.ny.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id f2153e8a30). No stated reason.
+- Screen years: 274 trades, profit factor 1.33, t-stat 2.13
+- Confirm years: 216 trades, profit factor 0.89, -18.1R, t-stat -0.79 (needed 3.69); markets 8 of 15; double-cost profit factor 0.85; beats 26% of random entries
+- Failed: profit factor >= 1.15; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.69 (bar for survivor 445)
+
+### 2026-12-01 · screen survivor 446 · `double_key_reversal_edge0.25.follow.high_vol.london.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 8042ba224c). No stated reason.
+- Screen years: 255 trades, profit factor 1.32, t-stat 2.01
+- Confirm years: 181 trades, profit factor 0.88, -16.3R, t-stat -0.78 (needed 3.69); markets 8 of 15; double-cost profit factor 0.84; beats 30% of random entries
+- Failed: profit factor >= 1.15; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.69 (bar for survivor 446)
+
+### 2026-12-01 · screen batch · 320 ideas
+- New triggers registered: double_key_reversal, two_close_reversal.
+- Passed the screen: 5. Confirmed on unseen years: 0. Candidates: 0.
+- Totals under version 4: 21640 of 21640 catalogue ideas screened, 291 survivors (446 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
+- Every screened idea is in `lab/screen/log.csv`.

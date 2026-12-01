@@ -1,0 +1,48 @@
+id: quantpedia_margin_debt_spy
+title: "Can Margin Debt Help Predict SPY's Growth & Bear Markets?"
+authors: "Sona Beluska (Quantpedia)"
+published: "2025-03-05"      # date of the blog post
+url: "https://quantpedia.com/can-margin-debt-help-predict-spys-growth-bear-markets/"
+found: "2026-12-01"
+status: cant_test
+market: "SPY (the S&P 500 fund, total return) against SHY (a 1 to 3 year Treasury fund) as the cash stand-in; long only"
+timeframe: "Monthly: one decision at each month end"
+data_needed:
+  - "FINRA's monthly margin debt figures (published from 1998, about a month late)"
+  - "month-end total-return prices of SPY and SHY"
+  - "12 months of both series before the first decision; the post's sample starts in January 1998"
+testable_here: false
+why_not: "The signal needs FINRA's margin debt series, which is not price data, and the rule switches into a Treasury fund the lab does not hold. With one decision a month the lab's history from April 2021 would also give only about 55 decisions."
+missing_data:
+  - margin_debt_data
+  - etf_prices
+  - longer_history
+formulas:
+  - name: "Price signal"
+    definition: "A_N(t) = 1 if P(t) > mean of P over the last N month ends, else 0"
+    variables: "P(t): SPY's month-end total-return price. N: 3 to 12 months tested; 6 to 12 used in the final version."
+  - name: "Margin debt signal"
+    definition: "B_N(t) = 1 if D(t-1) > mean of D over the N months ending at t-1, else 0"
+    variables: "D: FINRA margin debt. The lag of one month is the post's: at the end of May the April figure is the newest one known."
+  - name: "Combined position"
+    definition: "hold SPY in month t+1 if A_N(t) = 1 and B_N(t) = 1, else hold SHY"
+    variables: "The same N is used for both signals."
+  - name: "Final version"
+    definition: "capital split equally over the seven combined rules N = 6, 7, ..., 12"
+    variables: ""
+rules:
+  entry_long: "At a month end, hold SPY for the next month if SPY is above its N-month average and the latest known margin debt figure is above its own N-month average."
+  entry_short: "None. The rule is long SPY or in the Treasury fund."
+  exit: "At the first month end where either condition fails, move that slice into SHY."
+  holding_period: "One month at a time"
+reported_results:
+  sample_period: "30 January 1998 to 31 December 2024"
+  markets: "SPY and SHY"
+  headline: "Only in words in the text read: the combined rules had a better return for the risk taken than price alone or margin debt alone, mainly for N of 6 to 12. The tables with returns, Sharpe ratios and drawdowns are images and were not read."
+  costs_included: "No costs are mentioned"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "The price half is a price-above-moving-average rule, a class these notes closed. The author says the standout 6-month margin debt result may be luck, which is why the final version averages seven lengths; the lengths were still chosen on the same 27 years. Not stated in the text read: every number in the result tables, the trade count and any cost. The lab's S&P 500 CFD was not used to stand in for the fund pair."

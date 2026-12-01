@@ -1,0 +1,45 @@
+id: jfe_142_1_377_baltussen
+title: "Hedging demand and market intraday momentum"
+authors: "Guido Baltussen, Zhi Da, Sten Lammers, Martin Martens"
+published: "2021-05-04"      # online in the Journal of Financial Economics 142(1), 377-403; received by the journal in January 2020, the first public draft's date was not shown
+url: "https://academicweb.nd.edu/~zda/intramom.pdf"
+found: "2026-12-01"
+status: cant_test
+market: "About 60 futures: stock indices, government bonds, commodities and currencies (the summary read gives 17, 16, 21 and 8), equal weight inside each group"
+timeframe: "Half-hour steps built from 1-minute bars; one trade a day held for the last 30 minutes of the session"
+data_needed:
+  - "prices 30 minutes before each market's close and at the close, so bars of 30 minutes or finer (the authors use 1-minute futures bars)"
+  - "each market's own session close, matched to its cash market's hours"
+  - "about 60 futures; the paper's sample is December 1974 to May 2020"
+testable_here: false
+why_not: "The trade opens 30 minutes before the close and ends at the close. The lab's bars are one hour long, so the price half an hour before the close does not exist in them, and the lab's CFD bars carry no exchange session close for most markets."
+missing_data:
+  - intraday_bars_under_1h
+  - cash_session_open_close
+  - futures_universe
+formulas:
+  - name: "Rest-of-day return"
+    definition: "r_ROD(t) = P(c-30, t) / P(c, t-1) - 1"
+    variables: "P(c-30, t): the price 30 minutes before the close on day t. P(c, t-1): the previous day's closing price. So it covers the night and the whole day up to the last half-hour."
+  - name: "Last half-hour return"
+    definition: "r_LH(t) = P(c, t) / P(c-30, t) - 1"
+    variables: "The return the rule tries to capture."
+  - name: "Position (as summarised, not read word for word)"
+    definition: "position(t) = +1 if r_ROD(t) > 0, -1 otherwise, held over r_LH(t)"
+    variables: "A second version uses the first half-hour's return as well and trades only when its sign agrees with r_ROD's, staying flat otherwise."
+rules:
+  entry_long: "Thirty minutes before the close, buy if the market is above yesterday's close."
+  entry_short: "Thirty minutes before the close, sell short if the market is at or below yesterday's close."
+  exit: "At the close of the same session."
+  holding_period: "30 minutes"
+reported_results:
+  sample_period: "December 1974 to May 2020"
+  markets: "Stock index, bond, commodity and currency futures"
+  headline: "Sharpe ratio between 0.87 and 1.73 depending on the asset class (read word for word). From a summary of the tables, not checked: stock indices about 6.9% a year at 4.0% volatility, Sharpe 1.73, against 0.11 for always being long in that half-hour."
+  costs_included: "No transaction costs in those figures, by the summary read"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "The two return definitions were read word for word. The trading equation, the count of markets per group and the table figures came back only as the reading helper's summary of the pages it could not show, so they are marked as such above. Unclear from what was read: what is done on a day with a zero return, the exact entry minute per market, and which of the two versions the headline Sharpe ratios belong to. The authors tie the effect to option hedgers and leveraged funds trading into the close and say it reverses over the next days. A one-trade-a-day rule that earns a few hundredths of a percent would have to clear the lab's round-trip cost each day. The lab already holds a rough hourly cousin as the trigger `intraday_momentum` (from Gao and others); that is a screen of the signal with the lab's exits, not a test of this paper. Related file: `gao_intraday_momentum`."
