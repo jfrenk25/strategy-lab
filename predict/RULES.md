@@ -75,6 +75,11 @@ Kalshi's daily high-temperature brackets settle on one weather station's reading
 ### Sample
 - **Series:** every daily high-temperature series in Kalshi's Climate and Weather category whose market rules name a US National Weather Service climate station by its CLI code (for example CLINYC). This takes in the older NWS-settled series and the newer series that settle on The Weather Company's report of the same station. Left out: international cities, the national series (HIGHUS, KXHIGHUS) and Death Valley.
 - **Station:** "K" plus the three letters after "CLI" in the market's rules (CLINYC is KNYC). A market whose rules name no CLI code is left out.
+- **Amendment (December 1, 2026, before any prices or outcomes were downloaded).**
+  - **Why:** the first download of the market list showed that Kalshi's rules carry a CLI code only from about August 2026. Older markets name the station by place, for example "Central Park, New York". Read literally, the rule above would drop everything before August 2026.
+  - **New rule:** a market without a code takes the station that the same series names by code in its other markets. Failing that, it takes the station in the series' NWS settlement link (issuedby=XXX).
+  - **Check:** every place name is checked by hand against its station, and the mapping is listed in the journal. A series whose place names don't match its station is left out.
+  - **Only seen:** market counts by series and two rules texts.
 - **Period:** events dated January 1, 2025 through November 29, 2026.
 - **Markets:** binary markets that settled yes or no.
 

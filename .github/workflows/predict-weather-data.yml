@@ -39,6 +39,7 @@ jobs:
           name: markets
           path: |
             predict/weather/data/markets.csv
+            predict/weather/data/station_map.csv
             predict/weather/data/raw/series.json
 
   quotes:
@@ -117,7 +118,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add predict/weather/data/markets.csv predict/weather/data/candles.csv.gz \
+          git add predict/weather/data/markets.csv predict/weather/data/station_map.csv predict/weather/data/candles.csv.gz \
                   predict/weather/data/trades.csv.gz predict/weather/data/nbm_txn.csv.gz \
                   predict/weather/data/cli_high.csv.gz predict/weather/data/fetch_errors.json
           git commit -m "Prediction lab: weather data for Study 2 (Kalshi daily highs, NBM runs, climate highs)" || exit 0

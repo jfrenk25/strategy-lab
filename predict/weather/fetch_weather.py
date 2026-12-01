@@ -156,6 +156,19 @@ def cli_station(rules: str):
     return ("K" + m.group(1)) if m else None
 
 
+def rules_place(rules: str):
+    m = re.search(r"recorded (?:at|in) (.+?) for ", rules or "")
+    return m.group(1).strip() if m else ""
+
+
+def series_link_station(series: dict):
+    for s in series.get("settlement_sources") or []:
+        m = re.search(r"issuedby=([A-Z]{3})", s.get("url") or "", re.I)
+        if m:
+            return "K" + m.group(1).upper()
+    return None
+
+
 def local_ts(day: dt.date, hour: int, tz: str) -> int:
     return int(dt.datetime(day.year, day.month, day.day, hour, 0, tzinfo=ZoneInfo(tz)).timestamp())
 
@@ -177,23 +190,27 @@ def read_csv(path: str) -> list[dict]:
 
 
 # ---------------------------------------------------------------- stage: markets
-MARKET_FIELDS = ["ticker", "event_ticker", "series", "station", "tz", "event_date", "strike_type",
-                 "floor_strike", "cap_strike", "open_time", "close_time", "result", "source",
+MARKET_FIELDS = ["ticker", "event_ticker", "series", "station", "station_from", "place", "tz", "event_date",
+                 "strike_type", "floor_strike", "cap_strike", "open_time", "close_time", "result", "source",
                  "volume", "market_type", "settle_source"]
 
 
 def stage_markets():
+    """Station (Study 2 amendment of Dec 1, 2026, made before any prices or outcomes were downloaded):
+    the CLI code in the market's rules (CLINYC -> KNYC); for markets whose rules name the station
+    only by place, the station the same series names by CLI code in its other markets; failing
+    that, the station in the series' NWS settlement link (issuedby=XXX)."""
     j = get(KALSHI + "/series", {"category": "Climate and Weather"})
     series = [s for s in (j.get("series") or []) if s.get("frequency") == "daily"
               and "HIGH" in s.get("ticker", "") and s["ticker"] not in EXCLUDE_SERIES]
     os.makedirs(RAW, exist_ok=True)
     with open(os.path.join(RAW, "series.json"), "w") as f:
         json.dump(series, f)
-    rows, skipped = [], {}
+    rows = []
     for s in sorted(series, key=lambda x: x["ticker"]):
         st = s["ticker"]
-        src_text = " ".join((x.get("url") or "") for x in s.get("settlement_sources") or [])
-        n0 = len(rows)
+        link = series_link_station(s)
+        mine = []
         for path, source in (("/markets", "live"), ("/historical/markets", "historical")):
             params = {"series_ticker": st, "limit": 1000}
             if source == "live":
@@ -202,30 +219,56 @@ def stage_markets():
                 ed = event_date(m.get("event_ticker", ""))
                 if ed is None or not (FIRST_EVENT <= ed <= LAST_EVENT):
                     continue
-                station = cli_station(m.get("rules_primary", ""))
-                if station is None or station not in STATION_TZ:
-                    skipped[st] = skipped.get(st, 0) + 1
-                    continue
                 if m.get("result") not in ("yes", "no"):
                     continue
-                rows.append({
+                rules = m.get("rules_primary") or ""
+                mine.append({
                     "ticker": m["ticker"], "event_ticker": m["event_ticker"], "series": st,
-                    "station": station, "tz": STATION_TZ[station], "event_date": ed.isoformat(),
+                    "code_station": cli_station(rules), "place": rules_place(rules), "event_date": ed.isoformat(),
                     "strike_type": m.get("strike_type"), "floor_strike": m.get("floor_strike"),
                     "cap_strike": m.get("cap_strike"), "open_time": m.get("open_time"),
                     "close_time": m.get("close_time"), "result": m.get("result"), "source": source,
                     "volume": fp(m, "volume"), "market_type": m.get("market_type"),
-                    "settle_source": "weather.com" if "weather.com" in (m.get("rules_primary") or "") + src_text else "nws",
+                    "settle_source": "weather.com" if "weather.com" in rules.lower() or "weather company" in rules.lower() else "nws",
                 })
-        print(f"{st}: {len(rows) - n0} markets", flush=True)
-    # de-duplicate (a market can appear in both lists around the cutoff)
+        coded = {r["code_station"] for r in mine if r["code_station"]}
+        series_station = next(iter(coded)) if len(coded) == 1 else None
+        kept = 0
+        for r in mine:
+            if r["code_station"]:
+                station, how = r["code_station"], "rules_code"
+            elif series_station:
+                station, how = series_station, "series_code"
+            elif link:
+                station, how = link, "series_link"
+            else:
+                continue
+            if station not in STATION_TZ:
+                continue
+            r.update(station=station, station_from=how, tz=STATION_TZ[station])
+            rows.append(r)
+            kept += 1
+        print(f"{st}: {len(mine)} markets in period, kept {kept}; coded stations {sorted(coded)}; link {link}", flush=True)
     seen, uniq = set(), []
     for r in rows:
         if r["ticker"] not in seen:
             seen.add(r["ticker"])
             uniq.append(r)
     write_csv(os.path.join(DATA, "markets.csv"), uniq, MARKET_FIELDS)
-    print(f"markets kept {len(uniq)}; skipped (no US CLI station) {skipped}")
+    # one line per (series, station, how, place) for the hand check of place names
+    combos = {}
+    for r in uniq:
+        k = (r["series"], r["station"], r["station_from"], r["place"])
+        combos.setdefault(k, [0, r["event_date"], r["event_date"]])
+        c = combos[k]
+        c[0] += 1
+        c[1] = min(c[1], r["event_date"])
+        c[2] = max(c[2], r["event_date"])
+    write_csv(os.path.join(DATA, "station_map.csv"),
+              [{"series": k[0], "station": k[1], "station_from": k[2], "place": k[3], "markets": v[0], "first": v[1], "last": v[2]}
+               for k, v in sorted(combos.items())],
+              ["series", "station", "station_from", "place", "markets", "first", "last"])
+    print(f"markets kept {len(uniq)}")
 
 
 # ---------------------------------------------------------------- stage: quotes (candle + trades)
