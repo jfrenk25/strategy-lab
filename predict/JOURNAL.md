@@ -83,3 +83,9 @@ Append-only. Every rule tested is logged here with its verdict.
   - 2b near zero and failing: as expected.
   - 2c was expected to make money on most days and give much of it back on a few. It lost overall.
 - **Count:** 4 attempts used. The next rule's bar is 2.88.
+
+### 2026-12-01 · Study 3 registered (attempts 5 and 6)
+- Afternoon airport readings vs price, written in `RULES.md` before any afternoon price or airport reading was downloaded.
+- Rule 3a compares the 15:00 price with a chance built from the readings so far (bar 2.88).
+- Rule 3b takes the winning side of brackets the readings have already decided (bar 2.94).
+- **Only seen:** everything from Study 2, and the market list's open and close times.

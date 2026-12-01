@@ -172,6 +172,111 @@ Kalshi's daily high-temperature brackets settle on one weather station's reading
 - For the newer series, gaps between The Weather Company's reported high and the NWS climate report used to correct the forecast.
 - Days when settlement was delayed or revised.
 
+## Study 3: afternoon airport readings vs price (written December 1, 2026, before any afternoon prices or airport readings were downloaded)
+
+### Question
+By 3 p.m. local, the airport has reported its temperature every hour since midnight. Those readings already rule out some brackets and make others more or less likely. Does the 3 p.m. price lag what the readings say, by enough to make money after fees?
+
+### Why it might
+- Weather traders say the money is in reacting to live airport readings faster than other traders (Abomination81, ColdMath and WeatherEdgeFind; claims, not verified).
+- In Study 2 the 10 a.m. price beat a forecast made about 8 hours earlier. The fair next test uses readings as fresh as the price.
+
+### Who would be losing
+- Traders whose orders still rest after the readings have moved.
+- People who misjudge how much warmer the rest of the afternoon can get.
+
+### What has been seen before writing this
+- **All of Study 2:** its 10 a.m. prices, its 10:00 to 12:00 trades, the NBM runs and official highs from January 2024 to November 2026, the settlement check and Study 2's results.
+- **Market times:** the open and close times in the market list. Every market is open at 15:00 local on its event day and closes 8 to 10 hours later.
+- **Not seen:** no price after 12:00 local and no airport reading has been downloaded or looked at.
+- **Where the idea comes from:** traders' claims about weather bots, and the theory at the end of Study 2's write-up.
+
+### Sample
+- The same markets as Study 2: 55,528 binary daily-high markets in 25 series at 24 stations, events January 1, 2025 through November 29, 2026.
+- The same station mapping, and strikes read from the ticker where the archive left them blank, as logged in the journal on December 1, 2026.
+
+### The snapshot
+- **Time:** 15:00 local clock time on the event day.
+- **Quote:** the hourly candle that ends at 15:00 local. It uses that candle's closing YES bid and YES ask.
+
+### The readings
+- **Source:** Iowa State's archive of the station's routine and special METAR reports.
+- **Temperature:** from each report's T-group (tenths of a degree Celsius), converted to °F and rounded to the nearest whole degree. Reports without a T-group are skipped.
+- **Day:** the official climate day starts at midnight local standard time. During daylight saving time that is 1:00 a.m. on the clock.
+- **Cutoff:** reports valid at or before 14:55 local.
+- **High so far (M):** the highest reading from the start of the climate day to the cutoff.
+- **Latest (C):** the last reading at or before the cutoff. It must be valid within 90 minutes of the cutoff, or the market is left out.
+- **Forecast (F):** Study 2's forecast high, with the run issued at least 2 hours before 15:00 local: the latest NBM run by 13:00 local that gives a max for the event day.
+
+### Rule 3a: price vs the readings (attempt 5)
+- **Remaining rise:** R = the official high minus M.
+- **Groups:** each station-day falls in one of 12 groups, by:
+  - how far the latest reading is below the high so far: M − C = 0, 1 to 2, or 3 or more;
+  - how far the forecast is above it: F − M = 0 or less, 1 to 2, 3 to 4, or 5 or more.
+- **Chance of each rise:** P(R = r) is the share of days in the event day's group that had R = r.
+  - The days used are the 365 days before the event day, at all 24 stations, with the same 15:00 readings.
+  - Only days with all four numbers (M, a fresh C, F and the official high) count.
+  - At least 50 such days in the group, or the market is left out.
+- **The chance (q):** the sum of P(R = r) over every r for which a high of M + r makes the bracket's YES win.
+- **The bet:** as in 2a.
+  - Buy YES at the ask if q − ask − fee ≥ 0.05.
+  - Otherwise buy NO at (1 − bid) if (1 − q) − (1 − bid) − fee ≥ 0.05.
+  - Only if the bid is above 0, the ask is below 1 and the spread is at most 10 cents. At most one side per market. Hold to settlement.
+
+### Rule 3b: brackets the readings have already decided (attempt 6)
+- **Decided:** the high so far settles the bracket by itself.
+  - YES can't win: the bracket's top is below M. That is "X° or below" with X < M, or "X° to Y°" with Y < M.
+  - YES has already won: "X° or above" with M ≥ X.
+- **The bet:** take the side that has won (NO at 1 − bid, or YES at the ask) if it costs 97 cents or less.
+  - There is no spread limit; the side taken just needs a price.
+  - Taker fee. Hold to settlement.
+
+### Fees and profit
+- As in Study 2. Taker fee per contract: 0.07 × price × (1 − price). A win pays 1 − cost − fee, and a loss costs cost + fee.
+
+### Pass (each rule separately, all must hold)
+1. **Enough bets:** at least 300 bets on at least 60 different event days.
+2. **Average profit above zero, with a t-stat of at least:**
+   - 2.88 for 3a (attempt 5)
+   - 2.94 for 3b (attempt 6)
+
+   The t-stat is computed on daily averages, one number per event day across all cities.
+3. **Both halves:** average profit above zero in the first half of the event days and in the second half.
+4. **Worse costs:** average profit still above zero when every cost is 1 cent worse.
+5. **Without the best city:** average profit still above zero after removing the single most profitable city.
+
+### What a result means
+- **PASS:** the rule goes to a forward watch on events after November 29, 2026. It is not a reason to trade yet.
+- **FAIL:** the rule is rejected. It is not re-run with another snapshot time, grouping, threshold or cutoff on this data.
+
+### Reported alongside, not part of the verdict
+- How often each band of q came true, the same for the 15:00 mid price, and the Brier score of each.
+- How many brackets were already decided at 15:00, and what they were priced at.
+- Bets by city.
+- The longest losing run, and the worst drop in cumulative profit, in contracts.
+
+### Checks
+- **Before the run, on made-up data:**
+  - Hand-built cases for the T-group (including below freezing), the start of the climate day in winter and summer, the cutoff, the 90-minute freshness, the groups and their 365-day window, each strike type and the fee.
+  - The chances across one event's brackets add up to 1.
+  - A market whose prices equal the true chances: takers should lose about the fee, and nothing should pass.
+  - A market with stale prices on decided brackets: rule 3b should find them.
+- **Look-ahead checks on the real data:**
+  - No reading after the cutoff.
+  - No day on or after the event day in the 365-day window.
+  - The candle used ends at 15:00 local.
+  - The forecast run is issued by 13:00 local.
+- **After the run:** every bet rebuilt by a separately written second program and compared.
+
+### Expected result, stated up front (a theory)
+- Rule 3a fails. Traders and bots watch the same readings, and the 3 p.m. price already reflects them.
+- Rule 3b fails for lack of bets. Decided brackets get repriced to a cent or two within minutes of the reading.
+
+### Not modelled
+- How much size the quote could fill. It uses 1 contract.
+- The 5-minute readings (HFMETAR) that some traders use. They arrive faster than the hourly reports.
+- For the newer series, gaps between The Weather Company's reported high and the NWS climate report.
+
 ## Counting
 - Attempts in the prediction lab start at 1 with Study 1. Every later rule raises the bar: required t-stat = the normal quantile at 1 - 0.01 / attempts.
 - Every run is logged in `predict/JOURNAL.md`. Entries are never edited or deleted.
