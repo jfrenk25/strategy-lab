@@ -89,3 +89,22 @@ Append-only. Every rule tested is logged here with its verdict.
 - Rule 3a compares the 15:00 price with a chance built from the readings so far (bar 2.88).
 - Rule 3b takes the winning side of brackets the readings have already decided (bar 2.94).
 - **Only seen:** everything from Study 2, and the market list's open and close times.
+
+### 2026-12-01 · Study 3 data checks, before the run
+- **Download:** GitHub job 46712171829. Every job passed, with no fetch errors.
+  - 52,593 of 55,528 markets have a candle ending at 15:00 local.
+  - 721,226 METAR reports at 24 stations, January 2024 to November 2026. 710,395 of them (98.5%) have a T-group.
+  - The format was checked on June 1, 2023, a day the study doesn't use.
+- **Readings:**
+  - T-group vs Iowa State's own temperature: 710,338 of 710,348 agree within half a degree. The 10 that don't are kept, as the rules say. The worst reads 201°F at New Orleans on January 19, 2024, which is a training day only.
+  - 21 report times carry two different temperatures. Both programs keep the higher one.
+  - 25,467 of 25,492 station-days have a reading within 90 minutes of the cutoff.
+- **Outcome checks (no prices):**
+  - The official high is below the high so far on 11 of 25,438 station-days. Most are a single reading out of line with the rest of the day, and a few fall just after midnight. They're kept, because the rules use the readings as reported.
+  - Of 16,380 brackets the readings had decided by 15:00, Kalshi settled 2 the other way: Boston on April 20, 2026 and Louisville on November 23, 2026.
+- **Look-ahead checks, all passed:**
+  - No reading after 14:55 local or before the start of the climate day is used. M rebuilt from scratch matches on every station-day.
+  - Every forecast run was issued at least 7 hours before 15:00 local.
+  - The 365-day tables rebuilt from scratch for 40 random event days match exactly.
+  - No candle ends after 15:00 local.
+- **Next:** the one run of `study3.py`, then `study3_verify.py`.

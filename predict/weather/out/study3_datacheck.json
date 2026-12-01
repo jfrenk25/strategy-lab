@@ -1,0 +1,265 @@
+{
+ "reports": {
+  "rows": 721226,
+  "with_t_group": 710395,
+  "stations": 24,
+  "first": "2024-01-01 00:00:00+00:00",
+  "last": "2026-11-30 23:56:00+00:00",
+  "specials": 767
+ },
+ "reports_by_station": {
+  "KATL": {
+   "rows": 29709,
+   "t_group_share": 0.9835066814769935,
+   "first": "2024-01-01 00:52",
+   "last": "2026-11-30 23:52"
+  },
+  "KAUS": {
+   "rows": 29379,
+   "t_group_share": 0.9906395724837469,
+   "first": "2024-01-01 00:53",
+   "last": "2026-11-30 23:53"
+  },
+  "KBOS": {
+   "rows": 30203,
+   "t_group_share": 0.9906300698606099,
+   "first": "2024-01-01 00:00",
+   "last": "2026-11-30 23:54"
+  },
+  "KDCA": {
+   "rows": 31079,
+   "t_group_share": 0.985327713246887,
+   "first": "2024-01-01 00:52",
+   "last": "2026-11-30 23:52"
+  },
+  "KDEN": {
+   "rows": 29421,
+   "t_group_share": 0.9901770843954998,
+   "first": "2024-01-01 00:53",
+   "last": "2026-11-30 23:53"
+  },
+  "KDFW": {
+   "rows": 29049,
+   "t_group_share": 0.9849564528899446,
+   "first": "2024-01-01 00:00",
+   "last": "2026-11-30 23:53"
+  },
+  "KEWR": {
+   "rows": 28810,
+   "t_group_share": 0.9858035404373482,
+   "first": "2024-01-01 00:51",
+   "last": "2026-11-30 23:51"
+  },
+  "KHOU": {
+   "rows": 30363,
+   "t_group_share": 0.9718077923788822,
+   "first": "2024-01-01 00:53",
+   "last": "2026-11-30 23:53"
+  },
+  "KLAS": {
+   "rows": 26600,
+   "t_group_share": 0.9989097744360902,
+   "first": "2024-01-01 00:56",
+   "last": "2026-11-30 23:56"
+  },
+  "KLAX": {
+   "rows": 30376,
+   "t_group_share": 0.9840005267316302,
+   "first": "2024-01-01 00:00",
+   "last": "2026-11-30 23:53"
+  },
+  "KMDW": {
+   "rows": 29415,
+   "t_group_share": 0.9911609722930478,
+   "first": "2024-01-01 00:53",
+   "last": "2026-11-30 23:53"
+  },
+  "KMIA": {
+   "rows": 28793,
+   "t_group_share": 0.9830514361129441,
+   "first": "2024-01-01 00:00",
+   "last": "2026-11-30 23:53"
+  },
+  "KMSP": {
+   "rows": 31109,
+   "t_group_share": 0.9883956411327911,
+   "first": "2024-01-01 00:53",
+   "last": "2026-11-30 23:53"
+  },
+  "KMSY": {
+   "rows": 30386,
+   "t_group_share": 0.988810636477325,
+   "first": "2024-01-01 00:53",
+   "last": "2026-11-30 23:53"
+  },
+  "KNYC": {
+   "rows": 31597,
+   "t_group_share": 0.9653764597904865,
+   "first": "2024-01-01 00:51",
+   "last": "2026-11-30 23:51"
+  },
+  "KOKC": {
+   "rows": 29371,
+   "t_group_share": 0.9904667869667358,
+   "first": "2024-01-01 00:52",
+   "last": "2026-11-30 23:52"
+  },
+  "KPHL": {
+   "rows": 32607,
+   "t_group_share": 0.9840525040635446,
+   "first": "2024-01-01 00:00",
+   "last": "2026-11-30 23:54"
+  },
+  "KPHX": {
+   "rows": 26520,
+   "t_group_share": 0.9972473604826546,
+   "first": "2024-01-01 00:51",
+   "last": "2026-11-30 23:51"
+  },
+  "KSAN": {
+   "rows": 32351,
+   "t_group_share": 0.9737875181601805,
+   "first": "2024-01-01 00:00",
+   "last": "2026-11-30 23:51"
+  },
+  "KSAT": {
+   "rows": 30450,
+   "t_group_share": 0.9732676518883415,
+   "first": "2024-01-01 00:00",
+   "last": "2026-11-30 23:51"
+  },
+  "KSDF": {
+   "rows": 32105,
+   "t_group_share": 0.980812957483258,
+   "first": "2024-01-01 00:00",
+   "last": "2026-11-30 23:56"
+  },
+  "KSEA": {
+   "rows": 31009,
+   "t_group_share": 0.9900673997871585,
+   "first": "2024-01-01 00:53",
+   "last": "2026-11-30 23:53"
+  },
+  "KSFO": {
+   "rows": 28926,
+   "t_group_share": 0.9951254926363825,
+   "first": "2024-01-01 00:00",
+   "last": "2026-11-30 23:56"
+  },
+  "KTTN": {
+   "rows": 31598,
+   "t_group_share": 0.9785429457560605,
+   "first": "2024-01-01 00:53",
+   "last": "2026-11-30 23:53"
+  }
+ },
+ "same_time_reports": {
+  "times_with_2plus": 42,
+  "with_different_temps": 21
+ },
+ "t_group_vs_iem_tmpf": {
+  "compared": 710348,
+  "within_half_degree": 0.9999859223929679,
+  "largest_gap": 152.0
+ },
+ "lookahead_readings": {
+  "station_days_with_M": 25492,
+  "latest_reading_minus_cutoff_s": 0,
+  "climate_start_minus_earliest_reading_s": 0,
+  "M_recomputed_differs": 0
+ },
+ "lookahead_forecast": {
+  "station_days_with_F": 25512,
+  "min_hours_before_snapshot": 7.0
+ },
+ "freshness": {
+  "station_days_with_M": 25492,
+  "fresh": 25467
+ },
+ "lookahead_window": {
+  "event_days_sampled": 40,
+  "tables_that_differ": 0
+ },
+ "training_days_by_group": {
+  "0": 5611,
+  "1": 6327,
+  "2": 3664,
+  "3": 1960,
+  "4": 1927,
+  "5": 1715,
+  "6": 874,
+  "7": 527,
+  "8": 1540,
+  "9": 695,
+  "10": 343,
+  "11": 230
+ },
+ "official_high_vs_high_so_far": {
+  "station_days": 25438,
+  "high_below_M": 11,
+  "by_station_high_below_M": {
+   "KBOS": 1,
+   "KHOU": 2,
+   "KMSP": 1,
+   "KMSY": 3,
+   "KNYC": 2,
+   "KPHL": 1,
+   "KSDF": 1
+  },
+  "R_distribution": {
+   "-136": 1,
+   "-9": 1,
+   "-8": 1,
+   "-7": 2,
+   "-6": 2,
+   "-2": 1,
+   "-1": 3,
+   "0": 5389,
+   "1": 9985,
+   "2": 5488,
+   "3": 2574,
+   "4": 1101,
+   "5": 459,
+   "6": 189,
+   "7": 95,
+   "8": 58,
+   "9": 32,
+   "10": 13,
+   "11": 9,
+   "12": 6,
+   "13": 6,
+   "14": 8,
+   "15": 7,
+   "16": 1,
+   "17": 2,
+   "18": 1,
+   "19": 2,
+   "20": 1,
+   "27": 1
+  }
+ },
+ "candles": {
+  "rows": 105552,
+  "markets_with_any": 53710,
+  "unknown_ticker": 0,
+  "after_snapshot": 0,
+  "markets_with_candle_at_15h": 52593
+ },
+ "candle_fetch_errors": 0,
+ "decided_vs_settlement": {
+  "decided_markets": 16380,
+  "settled_against_readings": 2,
+  "examples": [
+   {
+    "ticker": "KXHIGHTBOS-26APR20-B52.5",
+    "M": 54.0,
+    "settle_source": "nws"
+   },
+   {
+    "ticker": "KXHIGHTSDF-26NOV23-B52.5",
+    "M": 59.0,
+    "settle_source": "weather.com"
+   }
+  ]
+ }
+}
