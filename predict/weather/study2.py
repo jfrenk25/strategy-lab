@@ -46,6 +46,14 @@ def local_ts(day: dt.date, hour: int, tz: str) -> int:
     return int(dt.datetime(day.year, day.month, day.day, hour, 0, tzinfo=ZoneInfo(tz)).timestamp())
 
 
+EPOCH = pd.Timestamp("1970-01-01", tz="UTC")
+
+
+def to_epoch(s: pd.Series) -> pd.Series:
+    """Whole seconds since 1970 UTC, whatever unit pandas stores the times in."""
+    return ((s - EPOCH) // pd.Timedelta(seconds=1)).astype("int64")
+
+
 def bracket_prob(strike_type: str, floor, cap, centre: float, width: float) -> float:
     """Chance that the whole-degree high lands in the market's YES range.
 
@@ -110,7 +118,7 @@ def forecast_for(index: dict, station: str, day: dt.date, tz: str):
 
 
 def nbm_index(nbm: pd.DataFrame) -> dict:
-    df = nbm.assign(r=nbm["runtime"].astype("int64") // 10**9, v=nbm["ftime"].astype("int64") // 10**9)
+    df = nbm.assign(r=to_epoch(nbm["runtime"]), v=to_epoch(nbm["ftime"]))
     df = df.sort_values(["station", "v", "r"]).drop_duplicates(["station", "v", "r"], keep="last")
     out = {}
     for (st, v), g in df.groupby(["station", "v"]):
@@ -307,7 +315,7 @@ def main():
     m["city"] = m["station"]
 
     t = trades.copy()
-    t["ts"] = pd.to_datetime(t["created_time"], utc=True, format="ISO8601").astype("int64") // 10**9
+    t["ts"] = to_epoch(pd.to_datetime(t["created_time"], utc=True, format="ISO8601"))
     t["side"] = t["taker_outcome_side"].fillna(t.get("taker_side"))
     bets = apply_rules(m, t)
     bets.to_csv(os.path.join(OUT, "study2_bets.csv"), index=False)
