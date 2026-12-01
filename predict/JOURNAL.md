@@ -108,3 +108,28 @@ Append-only. Every rule tested is logged here with its verdict.
   - The 365-day tables rebuilt from scratch for 40 random event days match exactly.
   - No candle ends after 15:00 local.
 - **Next:** the one run of `study3.py`, then `study3_verify.py`.
+
+### 2026-12-01 · Study 3 result: 3a and 3b both FAIL
+- **The run:** one run of `study3.py`. `study3_verify.py` rebuilt every bet: MATCH.
+- **Funnel:**
+  - 55,528 markets → 52,593 with a 15:00 candle → 52,545 with fresh readings.
+  - 3a: 17,939 with a usable quote, all with a forecast and a group of at least 50 days.
+  - 3b: 14,393 brackets already decided by 15:00.
+- **3a, price vs the readings (attempt 5): FAIL.**
+  - 11,099 bets on 695 days: −2.8¢ per contract, t = −6.69 (bar 2.88).
+  - It lost in both halves, with costs 1¢ worse (−3.9¢), and without the best city (Houston).
+- **3b, decided brackets (attempt 6): FAIL.**
+  - 5 bets on 4 days, all won (+19.4¢ each). It needed 300 bets on 60 days.
+  - Of the 14,159 brackets the readings had ruled out, 14,144 had no YES bid at all at 15:00. Only 4 had a bid of 3¢ or more.
+  - Of the 234 brackets that had already won, 232 had no YES offer below $1.
+  - Two of the five bets came from one Houston day, January 26, 2025. That day a single 77° reading at 9:53 a.m. stood well above the rest of the day. Kalshi's settlement went with that reading; Iowa State's copy of the official report says 70°.
+- **Why (reported alongside, not part of the verdict):**
+  - When the readings model and the price disagreed, the price was right.
+    - 3a's NO bets: the model said 58%, the price was 32¢, and they came true 30% of the time.
+    - 3a's YES bets: the model said 40%, the price was 18¢, and they came true 16% of the time.
+  - The 15:00 mid price was far better calibrated than the model: Brier score 0.103 for the market and 0.159 for the model.
+  - Brackets the readings have settled are repriced to 0¢ or $1 before the top of the hour.
+- **Against the expected result written beforehand:**
+  - 3a failing: as expected.
+  - 3b failing for lack of bets: as expected.
+- **Count:** 6 attempts used. The next rule's bar is 2.98.
