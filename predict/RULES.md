@@ -277,6 +277,95 @@ By 3 p.m. local, the airport has reported its temperature every hour since midni
 - The 5-minute readings (HFMETAR) that some traders use. They arrive faster than the hourly reports.
 - For the newer series, gaps between The Weather Company's reported high and the NWS climate report.
 
+## Study 4: options-implied price vs Kalshi's daily crypto markets (written December 1, 2026, before any Kalshi crypto price or outcome was downloaded)
+
+### Question
+Kalshi's daily 5 p.m. ET markets ask whether bitcoin or ether will be above a strike. The options market publishes how big a move it expects (Deribit's volatility index, DVOL). If a price built from that expected move and from how big moves have really been gives a strike a different chance than Kalshi's price, can you make money after fees by taking the price, or by selling strikes that are far out of reach?
+
+### Why it might
+- Traders say crypto bots make money pricing Kalshi and Polymarket crypto targets from options, buying YES near the price and NO on far targets (helicerat0x; a claimed $3.1M crypto bot; claims, none verified).
+- Research on Kalshi found cheap contracts overpriced across categories (Bürgi, Deng and Whelan).
+
+### Who would be losing
+- Buyers of far-away strikes at a few cents, if those strikes are priced above their chance.
+- Takers who pay a price that ignores what the options market expects.
+
+### What has been seen before writing this
+- **Kalshi:** the list of crypto series and how their markets are built: strike types, strikes per event, open and close times, and how far back the 5 p.m. events go. No price or outcome.
+- **Deribit and Coinbase:** the format of DVOL and of hourly candles, for June 1, 2023 only, a day this study doesn't use.
+- **Where the idea comes from:** the December 1 research note (`claude/prediction-markets-research-2026-12-01.md` in the project).
+
+### Sample
+- **Series:** KXBTCD (bitcoin) and KXETHD (ether), "above $X" markets.
+- **Events:** only the 5 p.m. ET event of each day. It opens at 5 p.m. ET the day before and settles on the 60-second average of CF Benchmarks' index before 5 p.m. ET.
+- **Period:** events January 1, 2025 through November 30, 2026.
+- **Markets:** binary markets that settled yes or no. The range series (KXBTC, KXETH) are left out: their brackets are built from the same strikes, so including them would count the same prices twice.
+
+### The snapshot
+- **Time:** 12:00 ET on the event day, 5 hours before settlement.
+- **Quote:** the hourly candle that ends at 12:00 ET. It uses that candle's closing YES bid and YES ask.
+
+### The chance (q)
+- **Price now (S):** Coinbase's BTC-USD or ETH-USD hourly candle that ends at 12:00 ET, its close.
+- **Expected move (v):** Deribit's DVOL for the coin, the hourly bar that ends at 12:00 ET, its close, divided by 100.
+- **Past moves:** for each of the 365 days before the event day, with the same coin:
+  - z = ln(Coinbase close at 17:00 ET ÷ Coinbase close at 12:00 ET) ÷ that day's v.
+  - A day counts only if all three numbers exist. At least 300 such days, or the market is left out.
+- **The chance:** for strike K, q = the share of those past days with z above ln(K ÷ S) ÷ v.
+- So the size of today's expected move comes from the options market, and the shape of the moves (fat tails included) comes from the past year.
+
+### Rule 4a: take the price (attempt 7)
+- Buy YES at the ask if q − ask − fee ≥ 0.05.
+- Otherwise buy NO at (1 − bid) if (1 − q) − (1 − bid) − fee ≥ 0.05.
+- Only if the bid is above 0, the ask is below 1 and the spread is at most 10 cents. At most one side per market. Hold to settlement.
+
+### Rule 4b: sell far-away strikes (attempt 8)
+- Buy NO at (1 − bid) if q ≤ 0.02 and (1 − bid) is between 0.90 and 0.98.
+- Taker fee. Hold to settlement.
+
+### Fees and profit
+- **Taker fee per contract:** 0.07 × price × (1 − price). This is the standard rate. Kalshi lowers it on some markets, so it's the cautious figure.
+- **Profit:** a win pays 1 − cost − fee, and a loss costs cost + fee.
+
+### Pass (each rule separately, all must hold)
+1. **Enough bets:** at least 300 bets on at least 60 different event days.
+2. **Average profit above zero, with a t-stat of at least:**
+   - 2.98 for 4a (attempt 7)
+   - 3.02 for 4b (attempt 8)
+
+   The t-stat is computed on daily averages, one number per event day across both coins.
+3. **Both halves:** average profit above zero in the first half of the event days and in the second half.
+4. **Worse costs:** average profit still above zero when every cost is 1 cent worse.
+5. **Without the best coin:** average profit still above zero after removing the more profitable of the two coins.
+
+### What a result means
+- **PASS:** the rule goes to a forward watch on events after November 30, 2026. It is not a reason to trade yet.
+- **FAIL:** the rule is rejected. It is not re-run with another snapshot time, volatility measure, window or threshold on this data.
+
+### Reported alongside, not part of the verdict
+- How often each band of q came true, the same for the 12:00 mid price, and the Brier score of each.
+- Bets by coin.
+- The longest losing run, and the worst drop in cumulative profit, in contracts.
+
+### Checks
+- **Before the run, on made-up data:**
+  - Hand-built cases for the snapshot and settlement hours in winter and summer, the candle times, z, the 365-day window and its 300-day minimum, q for a strike, the fee and both rules.
+  - A market whose prices equal the true chances: takers should lose about the fee, and nothing should pass.
+  - A market with planted mispricing: both rules should find it.
+- **Look-ahead checks on the real data:**
+  - The Kalshi candle, the Coinbase close and the DVOL bar all end at 12:00 ET.
+  - No past day on or after the event day.
+- **After the run:** every bet rebuilt by a separately written second program and compared.
+
+### Expected result, stated up front (a theory)
+- Rule 4a fails. Kalshi's crypto markets are quoted by bots that price off the options market already.
+- Rule 4b fails. Far strikes sit at a cent or two, so few bets qualify. Where they do, the price already allows for crypto's fat tails.
+
+### Not modelled
+- How much size the quote could fill. It uses 1 contract.
+- The gap between Coinbase's price and CF Benchmarks' index. It is small next to a 5-hour move.
+- DVOL is a 30-day measure. Scaling the past moves by it allows for that on average, but not day by day.
+
 ## Counting
 - Attempts in the prediction lab start at 1 with Study 1. Every later rule raises the bar: required t-stat = the normal quantile at 1 - 0.01 / attempts.
 - Every run is logged in `predict/JOURNAL.md`. Entries are never edited or deleted.

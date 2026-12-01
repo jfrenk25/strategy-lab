@@ -133,3 +133,9 @@ Append-only. Every rule tested is logged here with its verdict.
   - 3a failing: as expected.
   - 3b failing for lack of bets: as expected.
 - **Count:** 6 attempts used. The next rule's bar is 2.98.
+
+### 2026-12-01 · Study 4 registered (attempts 7 and 8)
+- Options-implied price vs Kalshi's daily 5 p.m. ET bitcoin and ether markets, written in `RULES.md` before any Kalshi crypto price or outcome was downloaded.
+- Rule 4a takes the price when the chance differs by 5¢ or more after the fee (bar 2.98).
+- Rule 4b sells far-away strikes at 90–98¢ NO (bar 3.02).
+- **Only seen:** two format probes (series structure, event times, how far back the 5 p.m. events go) and DVOL and Coinbase formats for June 1, 2023. The "hit $X this month" markets that traders talk about have only about 50 settled markets on Kalshi, too few to test.
