@@ -57,3 +57,29 @@ Append-only. Every rule tested is logged here with its verdict.
   - Every event's station-day has a forecast and at least 120 error days.
   - 53,998 of 55,528 markets have a candle ending at 10:00 local.
 - **Next:** the one run of `study2.py`, then `study2_verify.py`.
+
+### 2026-12-01 · Study 2 result: 2a, 2b and 2c all FAIL
+- **The run:** one run of `study2.py`. `study2_verify.py` rebuilt every bet and fill: MATCH.
+- **Funnel:** 55,528 markets → 53,998 with a 10:00 candle → 37,088 with a usable quote (bid above 0, ask below 1, spread at most 10¢). All 37,088 had a forecast and at least 120 error days. They cover 24 stations and 698 event days.
+- **2a, take the price (attempt 2): FAIL.**
+  - 24,447 bets on 698 days: −3.2¢ per contract, t = −10.9 (bar 2.58).
+  - It lost in both halves, in every city, and with costs 1¢ worse (−4.2¢).
+- **2b, rest an order (attempt 3): FAIL.**
+  - 11,387 fills on 697 days: +0.66¢ per fill, t = 1.48 (bar 2.71).
+  - It was above zero in both halves and without the best city (Los Angeles).
+  - It was −0.34¢ with costs 1¢ worse, and +0.39¢ with Kalshi's standard maker fee.
+- **2c, sell dead brackets (attempt 4): FAIL.**
+  - 547 bets on 312 days: −2.9¢ per contract, t = −2.28 (bar 2.81).
+  - It won 93.6% of bets but still lost money. Brackets the forecast gave 2% or less came true 6.4% of the time.
+- **Why (reported alongside, not part of the verdict):**
+  - When the forecast and the price disagreed, the price was right.
+    - 2a's YES bets: the forecast said 22%, the price was 8¢, and they came true 6% of the time.
+    - 2a's NO bets: the forecast said 76%, the price was 55¢, and they came true 52% of the time.
+  - The market's mid price was better calibrated than the forecast. Brier score 0.128 for the market and 0.163 for the forecast (lower is better).
+  - Cheap brackets were only slightly overpriced. The 0–10¢ band priced 4.2% on average and came true 3.3%.
+  - The forecast was old by the snapshot. Before May 5, 2026 the run used was 7Z, about 8 hours before 10:00 local.
+- **Against the expected result written beforehand:**
+  - 2a failing after fees: as expected.
+  - 2b near zero and failing: as expected.
+  - 2c was expected to make money on most days and give much of it back on a few. It lost overall.
+- **Count:** 4 attempts used. The next rule's bar is 2.88.
