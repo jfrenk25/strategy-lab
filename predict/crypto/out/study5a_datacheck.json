@@ -1,0 +1,80 @@
+{
+ "markets": {
+  "rows": 65500,
+  "events": 1394,
+  "by_coin": {
+   "BTC": 37150,
+   "ETH": 28350
+  },
+  "first_event": "2025-01-01",
+  "last_event": "2026-11-30",
+  "strike_types": {
+   "between": 62664,
+   "less": 1394,
+   "greater": 1394,
+   "NaN": 48
+  },
+  "events_not_found": 4,
+  "events_not_found_list": [
+   "KXBTC-25DEC2617",
+   "KXBTC-25DEC3117",
+   "KXETH-25DEC2617",
+   "KXETH-25DEC3117"
+  ],
+  "markets_per_event": {
+   "count": 1394.0,
+   "mean": 47.0,
+   "std": 14.5,
+   "min": 40.0,
+   "25%": 40.0,
+   "50%": 40.0,
+   "75%": 40.0,
+   "max": 80.0
+  },
+  "yes_per_event": {
+   "1": 1394
+  }
+ },
+ "blank_strikes": {
+  "rows": 48,
+  "results": {
+   "yes": 48
+  },
+  "dates": [
+   "2025-01-17",
+   "2025-02-09"
+  ],
+  "kinds": {
+   "B": 48
+  }
+ },
+ "ticker_vs_fields": {
+  "brackets": 62664,
+  "bracket_centre_matches": 62664,
+  "bracket_widths": {
+   "40.0": 26932,
+   "500.0": 18572,
+   "250.0": 17160
+  },
+  "tails": 2788,
+  "tail_value_matches": 2788,
+  "tail_on_the_right_side": 2788
+ },
+ "settlement_vs_coinbase": {
+  "markets": 65500,
+  "agree": 0.9981679389312977,
+  "disagree": 120,
+  "disagree_further_than_0.2pct_from_an_edge": 0
+ },
+ "candles": {
+  "rows": 90059,
+  "unknown_ticker": 0,
+  "after_snapshot": 0,
+  "markets_with_candle_at_12": 45089
+ },
+ "candle_fetch_errors": 0,
+ "lookahead_window": {
+  "event_days_sampled": 30,
+  "largest_count_difference": 0
+ }
+}

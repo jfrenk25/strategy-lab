@@ -187,3 +187,16 @@ Append-only. Every rule tested is logged here with its verdict.
 - **5a (bar 3.06):** the range markets (KXBTC, KXETH), 5 p.m. ET events, January 2025 to November 2026. These are the same period but markets the lab hasn't looked at.
 - **5b (bar 3.09):** both market types from December 2, 2026 on. It runs once, at the first month-end with 300 bets on 60 days. That is likely about 2 months.
 - **Why two tests:** Jeff asked for a faster answer than a 5-month watch. 5a gives an answer tonight on unseen markets. 5b, on new days, is still the real test.
+
+### 2026-12-02 · Study 5a data checks, before the run
+- **Download:** GitHub job 46788586934. Every job passed, with no fetch errors.
+  - 65,500 range markets in 1,394 events (BTC 37,150, ETH 28,350), with one YES per event.
+  - 4 events weren't found: December 26 and 31, 2025, for both coins.
+  - 45,089 markets have a candle ending at 12:00 ET.
+- **Blank strikes:** 48 brackets from January 17 to February 9, 2025, every one a YES winner. This is the same archive problem as before.
+  - They are read from the ticker, using the event's own bracket width.
+  - On every other market the ticker matches the strike fields: 62,664 of 62,664 bracket centres and 2,788 of 2,788 tails.
+  - Bracket widths are $250 or $500 for bitcoin and $40 for ether.
+- **Settlement check (uses outcomes, no prices):** Kalshi's result agrees with Coinbase's 17:00 ET price on 65,380 of 65,500 markets. All 120 misses are within 0.2% of a bracket edge.
+- **Look-ahead:** no candle ends after 12:00 ET. The 365-day window counts rebuilt for 30 random days match.
+- **Next:** the one run of `study5.py`, then `study5_verify.py`.
