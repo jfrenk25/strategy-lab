@@ -366,6 +366,67 @@ Kalshi's daily 5 p.m. ET markets ask whether bitcoin or ether will be above a st
 - The gap between Coinbase's price and CF Benchmarks' index. It is small next to a 5-hour move.
 - DVOL is a 30-day measure. Scaling the past moves by it allows for that on average, but not day by day.
 
+## Study 5: the far-strike rule on new markets and new days (written December 1, 2026, before any range-market price or any later event was downloaded)
+
+### Question
+Rule 4b (buy NO at 90–98¢ when the options-based chance is 2% or less) made +1.9¢ a contract on Kalshi's "above $X" markets but fell just short of its bar (t = 2.85, bar 3.02). Does the same rule, unchanged, hold up on markets and days the lab hasn't looked at?
+
+### Why it might
+- In Study 4, Kalshi's noon prices sat too close to 50¢. Strikes priced 0–10¢ came true 1.5% of the time, at 4.1¢ on average.
+- This is the favourite-longshot bias found across Kalshi (Bürgi, Deng and Whelan) and in prediction markets generally (Le 2026).
+
+### What has been seen before writing this
+- All of Study 4, including its calibration table, which is where this idea comes from.
+- The structure of the range markets from the format probes (brackets plus a tail at each end, 40 to 80 markets per 5 p.m. event). No range-market price or outcome.
+
+### Two tests
+- **5a, same period, new markets (attempt 9):**
+  - Kalshi's bitcoin and ether range markets (KXBTC, KXETH), the 5 p.m. ET event of each day, events January 1, 2025 through November 30, 2026.
+  - Study 4 left these out, so none of their prices have been seen.
+  - This tests whether the pattern holds beyond one market type. Being the same period, it can't show whether the pattern lasts.
+- **5b, new days (attempt 10):**
+  - Both the "above" markets (KXBTCD, KXETHD) and the range markets (KXBTC, KXETH), 5 p.m. ET events from December 2, 2026 on.
+  - It runs once, at the first month-end where it has at least 300 bets on at least 60 event days. Counting bets uses prices and the chance only, never outcomes.
+
+### The rule (exactly as 4b)
+- **Snapshot:** 12:00 ET on the event day; the hourly candle that ends at 12:00 ET, its closing YES bid.
+- **The chance (q):** as in Study 4, from Coinbase's noon price, DVOL at noon and the same coin's moves over the 365 days before (at least 300 days).
+  - "Above X": q = share of past z above ln(X ÷ S) ÷ v.
+  - "Below X": q = share of past z below ln(X ÷ S) ÷ v.
+  - "Between L and H": q = share of past z from ln(L ÷ S) ÷ v to ln(H ÷ S) ÷ v.
+- **The bet:** buy NO at (1 − bid) if q ≤ 0.02 and (1 − bid) is between 0.90 and 0.98. Taker fee 0.07 × price × (1 − price). Hold to settlement.
+- **Strikes the archive left blank** are read from the ticker, as in Study 4 ("B52050" is the bracket centred on 52,050, with the event's bracket width; "T…" is a tail at that end).
+
+### Pass (each test separately, all must hold)
+1. At least 300 bets on at least 60 different event days.
+2. Average profit above zero, with a t-stat of at least 3.06 for 5a (attempt 9) and 3.09 for 5b (attempt 10). The t-stat is computed on daily averages, one number per event day.
+3. Average profit above zero in the first half of the event days and in the second half.
+4. Average profit still above zero when every cost is 1 cent worse.
+5. Average profit still above zero after removing the more profitable of the two coins.
+
+### What a result means
+- **5a PASS:** the pattern isn't limited to one market type. It doesn't replace 5b.
+- **5b PASS:** the rule held up on events after it was written down. That is the lab's standard for considering real trades, at small size.
+- **FAIL:** the test is rejected and not re-run with other settings on that data.
+
+### Reported alongside, not part of the verdict
+- How often each band of the noon mid price came true, for the range markets.
+- Bets by coin and, for 5b, by market type.
+- The longest losing run, and the worst drop in cumulative profit, in contracts.
+
+### Checks
+- **Before the run, on made-up data:** hand-built cases for bracket strikes read from tickers, q for a bracket and each tail, and the rule; a fair-price world where nothing passes; a planted world where the rule finds the overpricing.
+- **On the real data:** strikes from tickers against the strike fields; Kalshi's result against Coinbase's 17:00 price; candles, prices and DVOL all ending at 12:00 ET; the 365-day window ending the day before.
+- **After the run:** every bet rebuilt by a separately written second program.
+
+### Expected result, stated up front (a theory)
+- 5a: the longshot pattern shows in the range markets too, but +1 to 2¢ a contract is small next to the noise, so it falls short of 3.06.
+- 5b: open.
+
+### Not modelled
+- As in Study 4: size at the bid, the Coinbase vs CF Benchmarks gap, and DVOL being a 30-day measure.
+- Kalshi rounds each order's fee up to the cent, which matters for one-contract orders at 2–3¢.
+
 ## Counting
 - Attempts in the prediction lab start at 1 with Study 1. Every later rule raises the bar: required t-stat = the normal quantile at 1 - 0.01 / attempts.
 - Every run is logged in `predict/JOURNAL.md`. Entries are never edited or deleted.

@@ -181,3 +181,9 @@ Append-only. Every rule tested is logged here with its verdict.
   - 4b was expected to fail for lack of bets, or because prices already allowed for fat tails. Instead it found 932 bets and fell just short of the bar.
 - **Count:** 8 attempts used. The next rule's bar is 3.06.
 - **The longshot pattern is a description only.** A rule built from it is a new attempt, and it needs events after November 30, 2026.
+
+### 2026-12-01 · Study 5 registered (attempts 9 and 10)
+- Rule 4b, unchanged, on new markets and new days, written in `RULES.md` before any range-market price or later event was downloaded.
+- **5a (bar 3.06):** the range markets (KXBTC, KXETH), 5 p.m. ET events, January 2025 to November 2026. These are the same period but markets the lab hasn't looked at.
+- **5b (bar 3.09):** both market types from December 2, 2026 on. It runs once, at the first month-end with 300 bets on 60 days. That is likely about 2 months.
+- **Why two tests:** Jeff asked for a faster answer than a 5-month watch. 5a gives an answer tonight on unseen markets. 5b, on new days, is still the real test.
