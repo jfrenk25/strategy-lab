@@ -1,0 +1,40 @@
+id: arxiv_2604_27150
+title: "Optimal Stop-Loss and Take-Profit Parameterization for Autonomous Trading Agent Swarm"
+authors: "Nathan Li (University of Oxford), Aikins Laryea and Yigit Ihlamur (Vela Research)"
+published: "2026-04-30"      # the arXiv number is from April 2026; the day is not shown in the copy read and is approximate
+url: "https://arxiv.org/abs/2604.27150"
+found: "2026-12-02"
+status: cant_test
+market: "Crypto. The coin and the exchange are not named."
+timeframe: "Not stated. Entries are refreshed about every 15 minutes; trades are closed after 12 to 72 hours at the latest."
+data_needed:
+  - "the entry signals of the authors' private system of 10 to 20 trading agents (not disclosed)"
+  - "the price path of each of about 900 closed trades"
+testable_here: false
+why_not: "The paper gives exit rules only. The entries come from a private system that follows a 'top trader' signal and is not described, so there is nothing to enter on. An exit grid without entries is not a rule the lab can run."
+missing_data:
+  - proprietary_entry_signals
+  - trade_level_data
+formulas:
+  - name: "Exit settings searched"
+    definition: "fixed stop SL in {5,10,15,20,25,30,50}% loss; trailing stop switched on at a gain TA in {3,5,8,10,15}% and trailing by TD in {2,3,5,8}%; part of the trade closed at a gain PTP in {5,10,15,20}%, the part being PF in {25,33,50,75}%; trade closed if still open after {12,24,48,72} hours"
+    variables: "8,960 combinations. The five best were then tried with an ATR stop (1 to 3 ATR), an ATR target (2 to 6 ATR) and a rule that cuts trade size after 2 to 5 losses in a row. The ATR length is not given."
+  - name: "Score"
+    definition: "Sharpe = annualised mean trade return / standard deviation of trade returns"
+    variables: "How it is annualised is not stated."
+rules:
+  entry_long: ""
+  entry_short: ""
+  exit: "The authors' recommended setting: stop at a 10% loss; once the trade is up 3%, trail a stop 5% behind; close 75% of the trade at a 10% gain; close whatever is left after 48 hours. With the overlay: stop at 1 ATR, target at 2 ATR, and a quarter of the usual size after two losses in a row."
+  holding_period: "48 hours at most under the recommended setting"
+reported_results:
+  sample_period: "Not stated; a little over 900 closed trades, the newest from early in the Iran war"
+  markets: "Crypto (not named)"
+  headline: "By the authors' count: the system's old exits (stop 25%, trail from 3% by 2%, half off at 5%, 24 hours) Sharpe 0.42 and profit factor 1.64; best of the grid 0.53 and 1.76; with the ATR and loss-streak overlay 0.65 and 2.38."
+  costs_included: "Not mentioned"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Read through the page-reading helper, in its own words. The entries are withheld, which is the part that would have to carry any edge. The exits were chosen by searching about 9,000 combinations on some 900 trades; the trades were shuffled before the 70/30 split, and the authors themselves say this weakens the out-of-sample claim. Not stated: trade direction, whether stops are checked on closes or inside bars, which exit wins when two fall in one bar, how the partial exit and the trailing stop interact, dates, fees. The best first-pass row (trail 3%, part exit at 5%) differs from the recommended setting. Nothing here was run on lab data."

@@ -1,0 +1,37 @@
+id: arxiv_2512_15720
+title: "Hidden Order in Trades Predicts the Size of Price Moves"
+authors: "Mainak Singha (NASA Goddard Space Flight Center; Catholic University of America)"
+published: "2025-12-02"
+url: "https://arxiv.org/abs/2512.15720"
+found: "2026-12-02"
+status: cant_test
+market: "SPY (the S&P 500 fund), single trades"
+timeframe: "Trade-by-trade data; 5-minute returns; trades last 300 seconds at most"
+data_needed:
+  - "every trade in SPY with its size and side, to build a 15-state order-flow measure"
+  - "prices at a resolution fine enough for a stop of 0.05% and a 300-second time limit"
+testable_here: false
+why_not: "The signal is an entropy measure computed from individual trades, and the trade lasts five minutes at most. The lab has 1-hour bars and no trade-level data."
+missing_data:
+  - tick_trades
+  - intraday_bars_under_1h
+formulas:
+  - name: "Order-flow entropy"
+    definition: "entropy of the recent sequence of trades after each trade is put into one of 15 states"
+    variables: "How the 15 states are built, and the window, were not read. Low entropy means the trades follow an orderly pattern."
+rules:
+  entry_long: "When the entropy is in its lowest 5% and the last 5-minute return is positive, buy."
+  entry_short: "When the entropy is in its lowest 5% and the last 5-minute return is negative, sell short."
+  exit: "A stop 5 basis points (0.05%) away, or after 300 seconds, whichever comes first."
+  holding_period: "300 seconds at most"
+reported_results:
+  sample_period: ""
+  markets: "SPY"
+  headline: "The authors' main finding is about size, not direction: low entropy goes with larger 5-minute moves, while the direction is right only about 45% of the time. The backtest's own figures were not read."
+  costs_included: ""
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Only the helper's summary of this paper was read today: the abstract in two sentences and one line on the backtest rule in the body. The state definitions, the entropy window, the sample period and every result of the backtest are missing from this file and were not filled in from recall. The abstract itself states no trading rule; the rule above is from the body. A directional hit rate of 45% is the authors' own caution against reading it as a trading signal."

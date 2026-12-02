@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-01",
- "watched": 44,
+ "updated": "2026-12-02",
+ "watched": 45,
  "verdict_trades": 200,
- "need_t": 3.05,
+ "need_t": 3.06,
  "data_ends": {
   "BTCUSD": "2026-11-20 05:00:00+00:00",
   "ETHUSD": "2026-11-19 23:00:00+00:00",
@@ -757,6 +757,23 @@
    "name": "open_distance_frac1.follow.with_trend.asia.stop2_rr1.5",
    "why": "near miss",
    "start": "2026-11-24",
+   "status": "WATCHING",
+   "trades": 0,
+   "pf": null,
+   "totalR": 0.0,
+   "t": null,
+   "dbl_pf": null,
+   "markets_profitable": [
+    0,
+    0
+   ],
+   "by_market": {}
+  },
+  {
+   "id": "2230ba065d",
+   "name": "two_tall_k1.5.follow.low_vol.asia.stop2_rr2.5",
+   "why": "near miss",
+   "start": "2026-12-03",
    "status": "WATCHING",
    "trades": 0,
    "pf": null,

@@ -1321,5 +1321,37 @@
   ],
   "timed": false,
   "universe": "fifteen"
+ },
+ {
+  "name": "two_dance",
+  "hash": "7e6a28a5175a",
+  "added": "2026-12-02",
+  "source": "T. Bulkowski, \"2-Dance\", https://www.thepatternsite.com/2Dance.html",
+  "summary": "+1 at the first close above two adjacent bars that each had one shadow at least 3 times the body and twice the other shadow, within 5 bars of the pair; -1 at the first close below the pair.",
+  "variants": [
+   {
+    "shadow": 3.0,
+    "ratio": 2.0
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
+ },
+ {
+  "name": "two_tall",
+  "hash": "e85a66861e11",
+  "added": "2026-12-02",
+  "source": "T. Bulkowski, \"2-Tall\", https://www.thepatternsite.com/TallDance.html",
+  "summary": "+1 at the first close above two adjacent bars that were each k times taller than the average of the 22 bars before them, within 5 bars of the pair; -1 at the first close below the pair.",
+  "variants": [
+   {
+    "k": 2.0
+   },
+   {
+    "k": 1.5
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
  }
 ]

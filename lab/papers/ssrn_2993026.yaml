@@ -1,0 +1,44 @@
+id: ssrn_2993026
+title: "A Century of Evidence on Trend-Following Investing"
+authors: "Brian Hurst, Yao Hua Ooi and Lasse Heje Pedersen (AQR Capital Management)"
+published: "2017-06-27"      # SSRN abstract 2993026; the copy read shows no date. The sample ends December 2016 and the SSRN number falls in mid 2017, so the day is approximate. It does not matter for the lab: the paper is not tested.
+url: "https://ssrn.com/abstract=2993026"
+found: "2026-12-02"
+status: cant_test
+market: "67 markets by the text: 29 commodities, 11 stock indices, 15 bond markets and 12 currency pairs (the appendix lists 10 currencies). Futures where they exist, cash prices financed at the local short rate before that."
+timeframe: "Month-end prices; positions are reset once a month and held for one month"
+data_needed:
+  - "month-end prices or returns for about 67 futures and cash markets in four asset classes, 1880 to 2016"
+  - "local short-term interest rates, to turn returns into excess returns"
+  - "36 months of returns before the first trade (for the volatility scaling) and 12 months for the longest signal"
+testable_here: false
+why_not: "The rule is a portfolio of 67 markets that includes bonds and 29 commodities, sized with three years of monthly returns. The lab holds fifteen markets, no bonds, two commodities, and bars from April 2021 only, so after the three-year warm-up almost nothing would be left to judge."
+missing_data:
+  - bond_futures
+  - commodity_futures
+  - futures_universe
+  - longer_history
+  - interest_rates
+formulas:
+  - name: "Trend signal"
+    definition: "s(i,t,k) = sign of r(i,t,k)"
+    variables: "r(i,t,k): excess return of market i over the k months ending at month-end t, with k = 1, 3 or 12. s = +1 means long, -1 means short; a market is never flat."
+  - name: "Position size"
+    definition: "each market's position is scaled so that every market adds about the same volatility; the three strategies (k = 1, 3, 12) are weighted equally, added up, and the total is scaled to 10% expected volatility a year"
+    variables: "Volatility comes from a rolling 36-month, equally weighted covariance of monthly returns. The exact sizing formula is not written out in the copy read."
+rules:
+  entry_long: "At each month end, be long a market whose excess return over the past 1, 3 or 12 months is positive (one position per lookback)."
+  entry_short: "At each month end, be short a market whose excess return over that lookback is negative."
+  exit: "None of its own. The sign is read again at the next month end and the position is kept or reversed. No stop and no target."
+  holding_period: "One month"
+reported_results:
+  sample_period: "January 1880 to December 2016"
+  markets: "67 markets in commodities, stock indices, bonds and currencies"
+  headline: "Excess return per year 18.0% before costs, 11.0% after the authors' cost estimates, 7.3% after costs and a 2-and-20 fee; volatility 9.7%; Sharpe 0.76 after costs and fees. Positive in every decade and in 8 of the 10 worst drawdowns of a 60/40 portfolio. Gross Sharpe by lookback: 1.38, 1.19 and 1.32 (1, 3 and 12 months); trading one month late: 0.45, 0.64 and 1.04."
+  costs_included: "Yes in the net figures (the authors' own cost table by asset class and period, plus fees). Futures roll costs are left out, and the authors do not claim the early decades could have been traded."
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Read through the page-reading helper from a copy on a forum's file server, which gave the rule in its own words; several exhibits are charts and were not read. Not stated in what was read: the first publication date, the short-rate series, the exact sizing formula, how the three signals are netted, and the rule for markets entering the sample. The lab has already tested two trend rules in position mode on its own markets (`ts_momentum`, `valeyre_ema_trend`); both were rejected because copies of their positions shifted in time did as well. Those were tests of other papers, not of this one, and the lab's markets were not used to approximate this portfolio."

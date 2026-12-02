@@ -3572,3 +3572,121 @@ Attempt counter starts at 96.
 - Passed the screen: 5. Confirmed on unseen years: 0. Candidates: 0.
 - Totals under version 4: 21640 of 21640 catalogue ideas screened, 291 survivors (446 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
 - Every screened idea is in `lab/screen/log.csv`.
+
+### 2026-12-02 · screen survivor 447 · `two_tall_k1.5.follow.none.asia.stop3_rr1.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 17626916b3). No stated reason.
+- Screen years: 684 trades, profit factor 1.16, t-stat 1.88
+- Confirm years: 623 trades, profit factor 1.07, +24.7R, t-stat 0.80 (needed 3.69); markets 7 of 15; double-cost profit factor 0.99; beats 94% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.69 (bar for survivor 447)
+
+### 2026-12-02 · screen survivor 448 · `two_tall_k2.fade.high_vol.london.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id c8cc5772e6). No stated reason.
+- Screen years: 185 trades, profit factor 1.41, t-stat 2.14
+- Confirm years: 108 trades, profit factor 1.33, +23.0R, t-stat 1.34 (needed 3.69); markets 10 of 15; double-cost profit factor 1.27; beats 90% of random entries
+- Failed: beats 95% of random entries; t-stat >= 3.69 (bar for survivor 448)
+
+### 2026-12-02 · screen survivor 449 · `two_tall_k1.5.follow.low_vol.asia.stop2_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 2230ba065d). No stated reason.
+- Screen years: 322 trades, profit factor 1.23, t-stat 1.70
+- Confirm years: 332 trades, profit factor 1.15, +37.1R, t-stat 1.21 (needed 3.69); markets 8 of 15; double-cost profit factor 1.03; beats 97% of random entries
+- Failed: t-stat >= 3.69 (bar for survivor 449)
+
+### 2026-12-02 · screen survivor 450 · `two_tall_k2.follow.with_trend.asia.stop3_rr1.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id cf48c5831f). No stated reason.
+- Screen years: 154 trades, profit factor 1.39, t-stat 2.00
+- Confirm years: 153 trades, profit factor 0.61, -44.5R, t-stat -3.08 (needed 3.69); markets 3 of 15; double-cost profit factor 0.56; beats 0% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.69 (bar for survivor 450)
+
+### 2026-12-02 · screen survivor 451 · `two_tall_k2.follow.with_trend.ny.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id cfe69cf538). No stated reason.
+- Screen years: 1216 trades, profit factor 1.17, t-stat 2.43
+- Confirm years: 789 trades, profit factor 0.94, -33.3R, t-stat -0.75 (needed 3.69); markets 6 of 15; double-cost profit factor 0.90; beats 33% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.69 (bar for survivor 451)
+
+### 2026-12-02 · screen survivor 452 · `two_tall_k2.follow.none.asia.stop2_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id b19ca93829). No stated reason.
+- Screen years: 231 trades, profit factor 1.29, t-stat 1.80
+- Confirm years: 228 trades, profit factor 0.89, -20.3R, t-stat -0.84 (needed 3.69); markets 6 of 15; double-cost profit factor 0.80; beats 42% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.69 (bar for survivor 452)
+
+### 2026-12-02 · screen survivor 453 · `two_tall_k1.5.follow.with_trend.asia.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id fb91e66c01). No stated reason.
+- Screen years: 412 trades, profit factor 1.29, t-stat 2.38
+- Confirm years: 375 trades, profit factor 0.89, -32.9R, t-stat -1.08 (needed 3.69); markets 4 of 15; double-cost profit factor 0.83; beats 14% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.69 (bar for survivor 453)
+
+### 2026-12-02 · screen survivor 454 · `two_tall_k1.5.follow.with_trend.asia.stop3_rr1.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 91e74da08c). No stated reason.
+- Screen years: 437 trades, profit factor 1.34, t-stat 2.99
+- Confirm years: 401 trades, profit factor 0.90, -25.2R, t-stat -1.02 (needed 3.69); markets 6 of 15; double-cost profit factor 0.84; beats 26% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.69 (bar for survivor 454)
+
+### 2026-12-02 · screen survivor 455 · `two_tall_k2.follow.with_trend.any.stop2_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 879501f1b2). No stated reason.
+- Screen years: 1804 trades, profit factor 1.10, t-stat 1.90
+- Confirm years: 1209 trades, profit factor 0.88, -115.2R, t-stat -2.09 (needed 3.70); markets 4 of 15; double-cost profit factor 0.82; beats 10% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.70 (bar for survivor 455)
+
+### 2026-12-02 · screen survivor 456 · `two_tall_k2.follow.with_trend.asia.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 5f87c7c7a0). No stated reason.
+- Screen years: 152 trades, profit factor 1.54, t-stat 2.44
+- Confirm years: 151 trades, profit factor 0.64, -44.8R, t-stat -2.49 (needed 3.70); markets 4 of 15; double-cost profit factor 0.60; beats 1% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.70 (bar for survivor 456)
+
+### 2026-12-02 · screen survivor 457 · `two_tall_k2.follow.with_trend.asia.stop2_rr1.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id ff8e95bd3c). No stated reason.
+- Screen years: 155 trades, profit factor 1.32, t-stat 1.71
+- Confirm years: 155 trades, profit factor 0.77, -24.3R, t-stat -1.60 (needed 3.70); markets 4 of 15; double-cost profit factor 0.69; beats 21% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.70 (bar for survivor 457)
+
+### 2026-12-02 · screen survivor 458 · `two_tall_k2.follow.with_trend.asia.stop2_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 9cb9d4db3a). No stated reason.
+- Screen years: 154 trades, profit factor 1.48, t-stat 2.25
+- Confirm years: 155 trades, profit factor 0.64, -48.1R, t-stat -2.57 (needed 3.70); markets 4 of 15; double-cost profit factor 0.58; beats 3% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.70 (bar for survivor 458)
+
+### 2026-12-02 · screen survivor 459 · `two_tall_k2.follow.with_trend.ny.stop2_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 4e56d06405). No stated reason.
+- Screen years: 1420 trades, profit factor 1.11, t-stat 1.81
+- Confirm years: 924 trades, profit factor 0.90, -70.2R, t-stat -1.45 (needed 3.70); markets 4 of 15; double-cost profit factor 0.84; beats 22% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.70 (bar for survivor 459)
+
+### 2026-12-02 · screen survivor 460 · `two_tall_k2.follow.with_trend.any.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id c69bb18405). No stated reason.
+- Screen years: 1531 trades, profit factor 1.15, t-stat 2.54
+- Confirm years: 1016 trades, profit factor 0.92, -63.4R, t-stat -1.27 (needed 3.70); markets 6 of 15; double-cost profit factor 0.87; beats 16% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.70 (bar for survivor 460)
+
+### 2026-12-02 · screen survivor 461 · `two_tall_k1.5.follow.with_trend.asia.stop2_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id d80e675645). No stated reason.
+- Screen years: 438 trades, profit factor 1.30, t-stat 2.54
+- Confirm years: 408 trades, profit factor 0.98, -6.3R, t-stat -0.19 (needed 3.70); markets 6 of 15; double-cost profit factor 0.89; beats 62% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.70 (bar for survivor 461)
+
+### 2026-12-02 · screen survivor 462 · `two_tall_k1.5.follow.low_vol.asia.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 26059d8d8e). No stated reason.
+- Screen years: 319 trades, profit factor 1.28, t-stat 2.05
+- Confirm years: 317 trades, profit factor 1.10, +22.8R, t-stat 0.79 (needed 3.70); markets 6 of 15; double-cost profit factor 1.01; beats 84% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; beats 95% of random entries; t-stat >= 3.70 (bar for survivor 462)
+
+### 2026-12-02 · screen survivor 463 · `two_tall_k1.5.follow.with_trend.asia.stop2_rr1.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 0a6271ddc3). No stated reason.
+- Screen years: 443 trades, profit factor 1.29, t-stat 2.69
+- Confirm years: 414 trades, profit factor 1.00, +0.2R, t-stat 0.01 (needed 3.70); markets 7 of 15; double-cost profit factor 0.90; beats 89% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.70 (bar for survivor 463)
+
+### 2026-12-02 · screen survivor 464 · `two_tall_k2.follow.none.asia.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 692142f673). No stated reason.
+- Screen years: 228 trades, profit factor 1.32, t-stat 1.90
+- Confirm years: 224 trades, profit factor 0.95, -8.5R, t-stat -0.36 (needed 3.70); markets 7 of 15; double-cost profit factor 0.89; beats 44% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.70 (bar for survivor 464)
+
+### 2026-12-02 · screen batch · 480 ideas
+- New triggers registered: two_dance, two_tall.
+- Passed the screen: 18. Confirmed on unseen years: 0. Candidates: 0.
+- Totals under version 4: 22120 of 22120 catalogue ideas screened, 309 survivors (464 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
+- Every screened idea is in `lab/screen/log.csv`.
+
+### 2026-12-02 · forward watch · 1 ideas registered
+- `two_tall_k1.5.follow.low_vol.asia.stop2_rr2.5`
+- Forward trades count from 2026-12-03 00:00 UTC. Verdict at 200 trades. Rules: "Forward watch" in `LAB_RULES.md`.

@@ -1147,5 +1147,30 @@
   },
   "verdict": null,
   "long_history": "FAIL"
+ },
+ {
+  "id": "2230ba065d",
+  "name": "two_tall_k1.5.follow.low_vol.asia.stop2_rr2.5",
+  "spec": {
+   "trigger": "plugin:two_tall",
+   "params": {
+    "k": 1.5
+   },
+   "direction": "follow",
+   "regime": "low_vol",
+   "session": "asia",
+   "exit": 1,
+   "universe": "fifteen"
+  },
+  "why": "near miss",
+  "registered": "2026-12-02",
+  "start": "2026-12-03",
+  "confirm": {
+   "trades": 332,
+   "pf": 1.155,
+   "t": 1.21,
+   "need_t": 3.69
+  },
+  "verdict": null
  }
 ]
