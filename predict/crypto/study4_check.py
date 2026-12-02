@@ -72,6 +72,16 @@ def hand_cases():
     check("q less", math.isclose(s4.chance("less", None, 100.0, 100.0, 0.5, z), 0.25))
     check("q between", math.isclose(s4.chance("between", 100.0, 100 * math.exp(0.5), 100.0, 0.5, z), 0.5))
     check("fee", math.isclose(s2.taker_fee(0.5), 0.0175))
+    mm = pd.DataFrame([{"ticker": "KXBTCD-25FEB0217-T96499.99", "strike_type": np.nan, "floor_strike": np.nan, "cap_strike": np.nan},
+                       {"ticker": "KXBTCD-25FEB0217-T96749.99", "strike_type": "greater", "floor_strike": 96749.99, "cap_strike": np.nan}])
+    f, n = s4.fill_missing_strikes(mm)
+    check("blank strike read from the ticker", n == 1 and f["strike_type"].tolist() == ["greater", "greater"]
+          and math.isclose(f["floor_strike"].iloc[0], 96499.99) and math.isclose(f["floor_strike"].iloc[1], 96749.99))
+    try:
+        s4.fill_missing_strikes(pd.DataFrame([{"ticker": "KXBTC-25FEB0217-B96500", "strike_type": np.nan, "floor_strike": np.nan, "cap_strike": np.nan}]))
+        check("a ticker without a strike is refused", False)
+    except ValueError:
+        check("a ticker without a strike is refused", True)
 
     base = {"coin": "BTC", "event_date": D, "yes_won": 1}
     m = pd.DataFrame([{**base, "ticker": "A", "q": 0.60, "yes_bid": 0.48, "yes_ask": 0.50},

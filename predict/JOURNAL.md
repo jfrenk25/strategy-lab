@@ -139,3 +139,21 @@ Append-only. Every rule tested is logged here with its verdict.
 - Rule 4a takes the price when the chance differs by 5¢ or more after the fee (bar 2.98).
 - Rule 4b sells far-away strikes at 90–98¢ NO (bar 3.02).
 - **Only seen:** two format probes (series structure, event times, how far back the 5 p.m. events go) and DVOL and Coinbase formats for June 1, 2023. The "hit $X this month" markets that traders talk about have only about 50 settled markets on Kalshi, too few to test.
+
+### 2026-12-01 · Study 4 data checks, before the run
+- **Download:** GitHub job 46774011084. Every job passed, with no fetch errors.
+  - 66,376 markets in 1,397 events (BTC 37,986, ETH 28,390). One event wasn't found: ether on December 26, 2025.
+  - 54,708 markets have a candle ending at 12:00 ET.
+  - Coinbase hourly prices are complete for January 2024 to November 2026. DVOL is complete except one 2-hour gap per coin.
+- **Blank strike fields on 48 markets:**
+  - This is the same archive problem as the weather study. The 48 are from January 17 to February 9, 2025, one per event, and every one settled YES. Dropping them would drop only winners.
+  - The ticker states the strike ("-T96499.99" is above 96,499.99). On the other 66,328 markets the ticker matches the strike field to within a millionth of a dollar.
+  - `study4.py` fills the 48 from their tickers. `study4_verify.py` reads every strike from the ticker. Two hand checks were added (26 → 28).
+- **Settlement check (uses outcomes, no prices):** does Kalshi's result agree with Coinbase's 17:00 ET price against the strike?
+  - It agrees on 66,316 of 66,376 markets.
+  - All 60 misses are strikes within 0.2% of the price. Kalshi settles on CF Benchmarks' 60-second average, so small gaps are expected there.
+- **Look-ahead checks, all passed:**
+  - No candle ends after 12:00 ET.
+  - The Coinbase and DVOL bars used are the ones that end at 12:00 ET.
+  - The 365-day windows rebuilt from scratch for 40 random event days match exactly.
+- **Next:** the one run of `study4.py`, then `study4_verify.py`.

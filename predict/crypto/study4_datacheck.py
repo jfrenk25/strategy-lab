@@ -36,6 +36,16 @@ def main():
                       "events_not_found_sample": missing[:12],
                       "markets_per_event": m.groupby("event_ticker").size().describe().round(1).to_dict()}
 
+    blank = m["strike_type"].isna()
+    tk = m["ticker"].str.extract(r"-T(\d+(?:\.\d+)?)$")[0].astype(float)
+    known = ~blank
+    rep["strikes"] = {"blank_in_archive": int(blank.sum()), "blank_results": m.loc[blank, "result"].value_counts().to_dict(),
+                      "blank_dates": [str(m.loc[blank, "event_date"].min()), str(m.loc[blank, "event_date"].max())],
+                      "blank_events": int(m.loc[blank, "event_ticker"].nunique()),
+                      "with_fields": int(known.sum()),
+                      "ticker_matches_field_within_0.0001": int(((tk - m["floor_strike"]).abs() < 1e-4)[known].sum())}
+    m, _ = s4.fill_missing_strikes(m)
+
     spot = s4.hourly(os.path.join(s4.DATA, "spot.csv.gz"))
     dvol = s4.hourly(os.path.join(s4.DATA, "dvol.csv.gz"))
     for name, src in (("spot", spot), ("dvol", dvol)):

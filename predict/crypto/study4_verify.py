@@ -107,16 +107,12 @@ def main():
         zs = cache[(m["coin"], day)]
         if len(zs) < 300:
             continue
-        st = m["strike_type"]
-        if st == "greater":
-            cut = math.log(float(m["floor_strike"]) / s) / v
-            q = sum(1 for z in zs if z > cut) / len(zs)
-        elif st == "less":
-            cut = math.log(float(m["cap_strike"]) / s) / v
-            q = sum(1 for z in zs if z < cut) / len(zs)
-        else:
-            lo, hi = math.log(float(m["floor_strike"]) / s) / v, math.log(float(m["cap_strike"]) / s) / v
-            q = sum(1 for z in zs if lo <= z <= hi) / len(zs)
+        # every strike read from the ticker ("-T96499.99" = above 96,499.99); the archive left some fields blank
+        head, sep, number = m["ticker"].rpartition("-T")
+        if not sep:
+            raise ValueError(f"not an 'above' ticker: {m['ticker']}")
+        cut = math.log(float(number) / s) / v
+        q = sum(1 for z in zs if z > cut) / len(zs)
         bid, ask = quote[k]
         won = m["result"] == "yes"
         # 4b: far strikes, NO at 90-98c, no spread limit

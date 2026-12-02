@@ -116,6 +116,21 @@ def rule_4b(m: pd.DataFrame) -> list:
     return bets
 
 
+def fill_missing_strikes(m: pd.DataFrame):
+    """Kalshi's archive returned some markets without strike fields (Jan 17 to Feb 9, 2025, every one
+    settled YES, so dropping them would drop only winners). The ticker states the strike:
+    KXBTCD-25FEB0217-T96499.99 is 'above 96,499.99'."""
+    m = m.copy()
+    miss = m["strike_type"].isna() | (m["floor_strike"].isna() & m["cap_strike"].isna())
+    if miss.any():
+        tail = m.loc[miss, "ticker"].str.extract(r"-T(\d+(?:\.\d+)?)$")[0]
+        if tail.isna().any():
+            raise ValueError(f"cannot read the strike of {list(m.loc[miss, 'ticker'][tail.isna()])[:5]}")
+        m.loc[miss, "strike_type"] = "greater"
+        m.loc[miss, "floor_strike"] = tail.astype(float)
+    return m, int(miss.sum())
+
+
 def verdict(rule: str, b: pd.DataFrame) -> dict:
     s2.BARS[rule] = BARS[rule]          # Study 2's verdict code, with this study's bar
     return s2.verdict(rule, b)
@@ -125,6 +140,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     m = pd.read_csv(os.path.join(DATA, "markets.csv"))
     m["event_date"] = pd.to_datetime(m["event_date"]).dt.date
+    m, n_filled = fill_missing_strikes(m)
     candles = pd.read_csv(os.path.join(DATA, "candles12.csv.gz"))
     spot = hourly(os.path.join(DATA, "spot.csv.gz"))
     dvol = hourly(os.path.join(DATA, "dvol.csv.gz"))
@@ -132,7 +148,7 @@ def main():
     first = min(m["event_date"]) - dt.timedelta(days=WINDOW_DAYS)
     daily = daily_inputs(spot, dvol, coins, first, max(m["event_date"]))
 
-    funnel = {"markets": int(len(m))}
+    funnel = {"markets": int(len(m)), "strikes_read_from_ticker": n_filled}
     m["snap"] = [ny_ts(d, SNAP_HOUR) for d in m["event_date"]]
     c = candles.merge(m[["ticker", "snap"]], on="ticker")
     c = c[c["end_ts"] == c["snap"]].drop_duplicates("ticker")

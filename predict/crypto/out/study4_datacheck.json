@@ -1,0 +1,127 @@
+{
+ "markets": {
+  "rows": 66376,
+  "events": 1397,
+  "first_event": "2025-01-01",
+  "last_event": "2026-11-30",
+  "by_coin": {
+   "BTC": 37986,
+   "ETH": 28390
+  },
+  "strike_types": {
+   "greater": 66328
+  },
+  "sources": {
+   "historical": 58555,
+   "live": 7821
+  },
+  "events_not_found": 1,
+  "events_not_found_sample": [
+   "KXETHD-25DEC2617"
+  ],
+  "markets_per_event": {
+   "count": 1397.0,
+   "mean": 47.5,
+   "std": 14.7,
+   "min": 40.0,
+   "25%": 40.0,
+   "50%": 40.0,
+   "75%": 50.0,
+   "max": 130.0
+  }
+ },
+ "strikes": {
+  "blank_in_archive": 48,
+  "blank_results": {
+   "yes": 48
+  },
+  "blank_dates": [
+   "2025-01-17",
+   "2025-02-09"
+  ],
+  "blank_events": 48,
+  "with_fields": 66328,
+  "ticker_matches_field_within_0.0001": 66328
+ },
+ "spot": {
+  "BTC": {
+   "hours": 25561,
+   "first": "2024-01-01 00:00:00+00:00",
+   "last": "2026-12-01 00:00:00+00:00",
+   "gaps_over_1h": 0,
+   "longest_gap_h": 1.0,
+   "min": 38706.24,
+   "median": 77595.99,
+   "max": 126099.22
+  },
+  "ETH": {
+   "hours": 25561,
+   "first": "2024-01-01 00:00:00+00:00",
+   "last": "2026-12-01 00:00:00+00:00",
+   "gaps_over_1h": 0,
+   "longest_gap_h": 1.0,
+   "min": 1417.44,
+   "median": 2635.8,
+   "max": 4932.77
+  }
+ },
+ "dvol": {
+  "BTC": {
+   "hours": 25560,
+   "first": "2024-01-01 00:00:00+00:00",
+   "last": "2026-12-01 00:00:00+00:00",
+   "gaps_over_1h": 1,
+   "longest_gap_h": 2.0,
+   "min": 32.89,
+   "median": 48.21,
+   "max": 89.78
+  },
+  "ETH": {
+   "hours": 25560,
+   "first": "2024-01-01 00:00:00+00:00",
+   "last": "2026-12-01 00:00:00+00:00",
+   "gaps_over_1h": 1,
+   "longest_gap_h": 2.0,
+   "min": 41.82,
+   "median": 65.63,
+   "max": 98.33
+  }
+ },
+ "daily_inputs": {
+  "BTC": {
+   "days": 699,
+   "with_S": 699,
+   "with_v": 699,
+   "with_z": 699,
+   "z_sd": 0.021736974158513597,
+   "z_share_beyond_3": 0.0
+  },
+  "ETH": {
+   "days": 699,
+   "with_S": 699,
+   "with_v": 699,
+   "with_z": 699,
+   "z_sd": 0.025192785634547805,
+   "z_share_beyond_3": 0.0
+  }
+ },
+ "candles": {
+  "rows": 109104,
+  "markets_with_any": 57501,
+  "unknown_ticker": 0,
+  "after_snapshot": 0,
+  "markets_with_candle_at_12": 54708
+ },
+ "candle_fetch_errors": 0,
+ "lookahead_window": {
+  "event_days_sampled": 40,
+  "largest_difference": 0
+ },
+ "settlement_vs_coinbase": {
+  "markets": 66376,
+  "agree": 0.9990960588164397,
+  "disagree": 60,
+  "disagree_further_than_0.2pct": 0,
+  "events_with_any_disagreement": 60
+ }
+}
