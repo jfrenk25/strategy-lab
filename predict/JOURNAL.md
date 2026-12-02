@@ -157,3 +157,27 @@ Append-only. Every rule tested is logged here with its verdict.
   - The Coinbase and DVOL bars used are the ones that end at 12:00 ET.
   - The 365-day windows rebuilt from scratch for 40 random event days match exactly.
 - **Next:** the one run of `study4.py`, then `study4_verify.py`.
+
+### 2026-12-01 · Study 4 result: 4a and 4b both FAIL
+- **The run:** one run of `study4.py`. `study4_verify.py` rebuilt every bet: MATCH.
+- **Funnel:** 66,376 markets → 54,708 with a 12:00 candle, all of them with a price, DVOL and at least 300 past days → 12,719 with a usable quote for 4a.
+- **4a, take the price (attempt 7): FAIL.**
+  - 2,025 bets on 421 days: +1.3¢ per contract, t = 0.71 (bar 2.98).
+  - First half −0.6¢, second half +3.0¢.
+- **4b, sell far-away strikes (attempt 8): FAIL, narrowly.**
+  - 932 bets on 359 days: +1.9¢ per contract, t = 2.85 (bar 3.02).
+  - It passed the other four checks: both halves (+1.0¢ and +2.6¢), costs 1¢ worse (+1.0¢), and without bitcoin (+1.3¢).
+  - 923 of the 932 bets won, and the worst drop was 3.4 contracts.
+  - Most of the profit came in 2026: +2.5¢ a bet, against +0.2¢ in 2025.
+  - Three quarters of the bets sold YES at 2–3¢. Kalshi rounds each order's fee up to the cent. On one-contract orders that would cut the average to +1.1¢.
+- **Reported alongside, not part of the verdict:**
+  - The options-based chance was well calibrated. Kalshi's 12:00 mid price sat too close to 50%:
+    - Strikes priced 0–10¢ (4.1% on average) came true 1.5% of the time.
+    - Strikes priced 10–20¢ (14.2%) came true 8.8% of the time.
+    - Strikes priced 90–100¢ (95.9%) came true 97.8% of the time.
+  - Brier score: 0.0808 for the options-based chance and 0.0804 for the market, about equal.
+- **Against the expected result written beforehand:**
+  - 4a failing: as expected.
+  - 4b was expected to fail for lack of bets, or because prices already allowed for fat tails. Instead it found 932 bets and fell just short of the bar.
+- **Count:** 8 attempts used. The next rule's bar is 3.06.
+- **The longshot pattern is a description only.** A rule built from it is a new attempt, and it needs events after November 30, 2026.
