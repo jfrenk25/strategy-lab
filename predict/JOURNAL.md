@@ -200,3 +200,16 @@ Append-only. Every rule tested is logged here with its verdict.
 - **Settlement check (uses outcomes, no prices):** Kalshi's result agrees with Coinbase's 17:00 ET price on 65,380 of 65,500 markets. All 120 misses are within 0.2% of a bracket edge.
 - **Look-ahead:** no candle ends after 12:00 ET. The 365-day window counts rebuilt for 30 random days match.
 - **Next:** the one run of `study5.py`, then `study5_verify.py`.
+
+### 2026-12-02 · Study 5a result: FAIL
+- **The run:** one run of `study5.py`. `study5_verify.py` rebuilt every bet: MATCH.
+- **Funnel:** 65,500 markets → 45,089 with a 12:00 candle, all of them with a price, DVOL and at least 300 past days.
+- **5a (attempt 9): FAIL.**
+  - 920 bets on 392 days: +0.04¢ per contract, t = 1.05 (bar 3.06).
+  - It failed four of the five checks: the t-stat, the first half (−0.7¢), costs 1¢ worse (−0.9¢) and without bitcoin (−0.9¢).
+  - 897 of the 920 bets won. The brackets it sold were priced at 2.7¢ on average. The options-based chance gave them 1.3%, and they came true 2.5% of the time.
+- **Reported alongside, not part of the verdict:** the range markets' 12:00 mid was also a little high on cheap brackets. The 0–10¢ band was priced at 5.0% on average and came true 3.1% of the time. Selling at the bid used up that gap.
+- **What this means:**
+  - The far-strike result from 4b didn't carry over to the range markets on the same days.
+  - 5b (new days, both market types) is still registered. It runs once it has 300 bets on 60 days.
+- **Count:** 9 attempts used. 5b is attempt 10 (bar 3.09). A rule after that needs 3.12.

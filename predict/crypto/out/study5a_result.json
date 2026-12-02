@@ -1,0 +1,185 @@
+{
+  "funnel": {
+    "markets": 65500,
+    "strikes_read_from_ticker": 48,
+    "with_12h_candle": 45089,
+    "with_price_and_dvol": 45089,
+    "with_300_past_days": 45089,
+    "quote_ok_for_calibration": 9893
+  },
+  "rule": {
+    "rule": "5a",
+    "bets": 920,
+    "days": 392,
+    "mean_per_contract": 0.0004227728260869742,
+    "daily_mean": 0.004807781461204632,
+    "t_daily": 1.0516291202302803,
+    "bar": 3.058804356459086,
+    "win_rate": 0.975,
+    "total_pnl": 0.38895100000001626,
+    "first_half_mean": -0.0072429954954954774,
+    "second_half_mean": 0.007573195378151282,
+    "mean_worse_costs": -0.008908407608695646,
+    "best_city": "BTC",
+    "mean_without_best_city": -0.00849630468749998,
+    "max_drawdown_contracts": 4.810817999999992,
+    "longest_losing_run": 2,
+    "by_city": {
+      "BTC": {
+        "bets": 664,
+        "pnl": 2.564005000000014
+      },
+      "ETH": {
+        "bets": 256,
+        "pnl": -2.1750539999999945
+      }
+    },
+    "checks": {
+      "1_enough": true,
+      "2_tstat": false,
+      "3_halves": "False",
+      "4_worse_costs": false,
+      "5_without_best_city": false
+    },
+    "verdict": "FAIL"
+  },
+  "calibration": {
+    "market_mid": {
+      "brier": 0.09195142272313757,
+      "table": [
+        {
+          "band": "0.0-0.1",
+          "n": 4990,
+          "mean_prob": 0.05019739478957916,
+          "came_true": 0.031462925851703405
+        },
+        {
+          "band": "0.1-0.2",
+          "n": 2876,
+          "mean_prob": 0.14074930458970794,
+          "came_true": 0.13908205841446453
+        },
+        {
+          "band": "0.2-0.3",
+          "n": 1145,
+          "mean_prob": 0.24047598253275113,
+          "came_true": 0.24541484716157205
+        },
+        {
+          "band": "0.3-0.4",
+          "n": 453,
+          "mean_prob": 0.3398123620309051,
+          "came_true": 0.36644591611479027
+        },
+        {
+          "band": "0.4-0.5",
+          "n": 212,
+          "mean_prob": 0.4416745283018868,
+          "came_true": 0.5330188679245284
+        },
+        {
+          "band": "0.5-0.6",
+          "n": 134,
+          "mean_prob": 0.5394029850746269,
+          "came_true": 0.6268656716417911
+        },
+        {
+          "band": "0.6-0.7",
+          "n": 45,
+          "mean_prob": 0.6492222222222221,
+          "came_true": 0.8
+        },
+        {
+          "band": "0.7-0.8",
+          "n": 24,
+          "mean_prob": 0.7383333333333333,
+          "came_true": 0.75
+        },
+        {
+          "band": "0.8-0.9",
+          "n": 10,
+          "mean_prob": 0.8310000000000001,
+          "came_true": 0.9
+        },
+        {
+          "band": "0.9-1.0",
+          "n": 4,
+          "mean_prob": 0.9362499999999999,
+          "came_true": 0.75
+        }
+      ]
+    },
+    "options_q": {
+      "brier": 0.09271912029555045,
+      "table": [
+        {
+          "band": "0.0-0.1",
+          "n": 5854,
+          "mean_prob": 0.03624684678781865,
+          "came_true": 0.040655961735565425
+        },
+        {
+          "band": "0.1-0.2",
+          "n": 1751,
+          "mean_prob": 0.14628509736119477,
+          "came_true": 0.15705311250713877
+        },
+        {
+          "band": "0.2-0.3",
+          "n": 1255,
+          "mean_prob": 0.24376575888227914,
+          "came_true": 0.2342629482071713
+        },
+        {
+          "band": "0.3-0.4",
+          "n": 525,
+          "mean_prob": 0.3409628180039139,
+          "came_true": 0.3466666666666667
+        },
+        {
+          "band": "0.4-0.5",
+          "n": 204,
+          "mean_prob": 0.44758259468170836,
+          "came_true": 0.45098039215686275
+        },
+        {
+          "band": "0.5-0.6",
+          "n": 135,
+          "mean_prob": 0.5535464231354642,
+          "came_true": 0.5481481481481482
+        },
+        {
+          "band": "0.6-0.7",
+          "n": 108,
+          "mean_prob": 0.6474124809741247,
+          "came_true": 0.6111111111111112
+        },
+        {
+          "band": "0.7-0.8",
+          "n": 59,
+          "mean_prob": 0.7381936382632923,
+          "came_true": 0.7627118644067796
+        },
+        {
+          "band": "0.8-0.9",
+          "n": 0,
+          "mean_prob": null,
+          "came_true": null
+        },
+        {
+          "band": "0.9-1.0",
+          "n": 2,
+          "mean_prob": 0.9753424657534246,
+          "came_true": 0.5
+        }
+      ]
+    }
+  },
+  "strike_types": {
+    "between": 43521,
+    "greater": 795,
+    "less": 773
+  },
+  "first_event": "2025-01-01",
+  "last_event": "2026-11-30"
+}
