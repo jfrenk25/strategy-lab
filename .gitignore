@@ -5,3 +5,4 @@ __pycache__/
 # prediction lab raw download shards (combined files are committed)
 predict/weather/data/raw/
 predict/crypto/data/raw/
+predict/crypto/data5/raw/

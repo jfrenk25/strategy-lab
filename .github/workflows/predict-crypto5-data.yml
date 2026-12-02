@@ -1,0 +1,95 @@
+name: predict-crypto5-data
+
+# Downloads the range markets for prediction-lab Study 5a (KXBTC and KXETH 5 p.m. ET events
+# and their 12:00 ET candles) and commits them to predict/crypto/data5/. Kalshi's public API, no keys.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - predict/crypto/fetch_crypto5.py
+      - .github/workflows/predict-crypto5-data.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: predict-crypto5-data
+  cancel-in-progress: false
+
+env:
+  KALSHI_RPS: "5"
+
+jobs:
+  markets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python predict/crypto/fetch_crypto5.py markets
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c5-markets
+          path: |
+            predict/crypto/data5/markets.csv
+            predict/crypto/data5/missing_events.json
+
+  candles:
+    needs: markets
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - uses: actions/download-artifact@v4
+        with:
+          name: c5-markets
+          path: predict/crypto/data5
+      - run: python predict/crypto/fetch_crypto5.py candles --shard ${{ matrix.shard }} --nshards 8 --workers 5
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c5-cc-${{ matrix.shard }}
+          path: predict/crypto/data5/raw/cc_*.jsonl
+
+  combine:
+    needs: [markets, candles]
+    if: always() && needs.markets.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - uses: actions/download-artifact@v4
+        with:
+          name: c5-markets
+          path: predict/crypto/data5
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: c5-cc-*
+          merge-multiple: true
+          path: predict/crypto/data5/raw
+      - run: python predict/crypto/fetch_crypto5.py combine
+      - name: Commit the data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add predict/crypto/data5/markets.csv predict/crypto/data5/missing_events.json \
+                  predict/crypto/data5/candles12.csv.gz predict/crypto/data5/fetch_errors.json
+          git commit -m "Prediction lab: Study 5a data (Kalshi 5 p.m. crypto range markets, 12:00 candles)" || exit 0
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 10; done
