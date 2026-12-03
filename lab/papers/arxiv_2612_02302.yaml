@@ -1,0 +1,38 @@
+id: arxiv_2612_02302
+title: "Testing the Premises Behind Popular Technical-Analysis Scripts under Pre-Registration"
+authors: "Henry Zhang"
+published: "2026-12-01"      # arXiv v1 stamp; the paper's own date line says November 2026
+url: "https://arxiv.org/abs/2612.02302"
+found: "2026-12-03"
+status: cant_test
+market: "Twelve US-listed names on daily bars: SPY, QQQ, IWM, NVDA, AAPL, MSFT, AMZN, GOOGL, META, TSLA, AVGO and the bitcoin fund IBIT. A side grid uses eight US funds; a regime system uses SPY daily and bitcoin hourly."
+timeframe: "Daily. The rule is decided at a session's close and earns the next session's open-to-close move, so each trade lasts one cash session."
+data_needed:
+  - "daily open, high, low and close of the cash session for the twelve stocks and funds, from April 2019"
+  - "an entry at the session open and an exit at the same session's close"
+testable_here: false
+why_not: "The rules trade US stocks and funds from one cash session's open to its close. The lab holds no stock or fund prices; its S&P 500 and Nasdaq 100 bars are round-the-clock index contracts with no official open and close, and neither engine can leave at a set time."
+missing_data: [daily_stock_prices, etf_prices, session_open_close]
+formulas:
+  - name: "Position in the 20-day range (rsv20)"
+    definition: "rsv20 = (close - lowest low of 20 days) / (highest high of 20 days - lowest low of 20 days)"
+    variables: "The paper uses the name without writing the formula; this is the usual reading (it is the RSV factor of Qlib's Alpha158). Whether today is inside the 20 days is not stated."
+  - name: "20-day trend slope and fit (trend_slope20, trend_r220)"
+    definition: "slope and R-squared of a straight line fitted to the last 20 closes"
+    variables: "Again named but not written out in the paper. What the closes are regressed on, and any scaling of the slope, are not stated."
+rules:
+  entry_long: "P2, the regression-channel premise and the paper's best in discovery: long when the 20-day slope is above 0, the 20-day R-squared is above 0.5 and rsv20 is below 0.33. P1 (Fibonacci): long when the slope is above 0 and rsv20 is between 0.33 and 0.45. P3 (average ribbon): long when the close is above the 5-day average, the 5-day is above the 20-day, and the close is above the 60-day. P4 (support): long when the price is within 2% of a 20-day low set recently. Eight indicator claims are also run, among them RSI(2) under 10, RSI(14) under 30 and three down closes in a row, all long."
+  entry_short: "Only in the indicator claims (RSI(2) above 90, RSI(14) above 70) and in the pivot-channel script (short a close under a channel fitted from swing points, bands at 1.96 residual standard deviations)."
+  exit: "None is written. The payoff is the next session's open-to-close return, so the trade is taken at the next open and closed at that session's close."
+  holding_period: "One cash session"
+reported_results:            # as the author states them, never the lab's numbers
+  sample_period: "April 2019 to August 2026. Discovery to 31 August 2023, validation 1 September 2023 to 25 February 2025, a holdout after that left unread."
+  markets: "The twelve names above (IBIT has no data before 2024). The grid: eight funds, August 2021 to August 2026."
+  headline: "Nothing is supported. P2 passed all nine discovery gates (+14.7 basis points a session, Sharpe 1.66, against +0.7 for always long) and then lost 22.6 basis points a session in validation (Sharpe -2.59). In validation P1 lost 36.2, P3 7.2 and P4 9.8 basis points a session. Of 232 single-condition rules the discovery passers were one long-side drift effect. The 0.618 retracement zone did worse than the zones beside it, and a volatility squeeze came before smaller moves, not larger."
+  costs_included: "Yes: 5 basis points a trade for the daily rules, and each rule also had to pass at double that. Whether that is per side or per round trip is not stated."
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Read as the PDF's text through the page-reading helper (13 pages, reported as complete; tables may be garbled). The paper is a set of negative results and agrees with this lab's own: retail chart premises fixed in advance and tested on unseen years show nothing, and the one rule that looked best in discovery reversed. It is not approximated here with the index contracts, because every result in it is a one-session open-to-close trade in US stocks and funds. Left unstated by the paper: the formulas behind its three feature names, the smoothing of its RSI and averages, the full list of the 232 grid cells, and its position sizing. No loser is named for any premise; the baseline is simply being long. The author links code (github.com/henryzhangpku/autonomous-quant-researcher), which was not opened. Its premises map onto parts the lab already has or has closed: rsv20 is the breakout family, the ribbon is a moving-average rule, the squeeze is built in, and the channel breaks are the td_line_break and lmw families, so no trigger was taken from it."

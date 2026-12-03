@@ -1353,5 +1353,61 @@
   ],
   "timed": false,
   "universe": "fifteen"
+ },
+ {
+  "name": "brooks_high2",
+  "hash": "8da035ea51aa",
+  "added": "2026-12-03",
+  "source": "Al Brooks, \"Reading Price Charts Bar by Bar\" (2009), bar counting as described at https://www.luxalgo.com/library/concept/bar-counting-h1-h2/ and https://www.tradingpedia.com/price-action-trading/counting-bars-to-detect-end-of-corrections",
+  "summary": "+1 at the second bar that tops the previous bar's high (each after at least one lower high) since the last 20-bar high, while the close is above a rising 20-bar EMA; -1 for the mirror image.",
+  "variants": [
+   {
+    "count": 2
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
+ },
+ {
+  "name": "cooper_180",
+  "hash": "4c2f3a88f168",
+  "added": "2026-12-03",
+  "source": "\"180 Bullish Setup\" and \"180 Bearish Setup\", https://swingtradebot.com/stock-screens/definitions, after Jeff Cooper, \"Hit & Run Trading\" (1996)",
+  "summary": "+1 when the previous bar closed in the bottom quarter of its range and this bar closes in the top quarter and above its 10 and 50 bar averages; -1 for the mirror image.",
+  "variants": [
+   {
+    "edge": 0.25
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
+ },
+ {
+  "name": "flag_break",
+  "hash": "714d3dcbcc6c",
+  "added": "2026-12-03",
+  "source": "\"Bear Flags and Pennants\" and \"Bear Flag and Pennant Breakdowns\" (and the bull-flag mirror), https://swingtradebot.com/stock-screens/definitions",
+  "summary": "-1 at the first close below a 5 to 15 bar pause that followed a fall of 5 ATR or more within 10 bars and gave back no more than half of it; +1 for the mirror image.",
+  "variants": [
+   {
+    "pole_atr": 5
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
+ },
+ {
+  "name": "wti_expiry",
+  "hash": "9c177dddfa19",
+  "added": "2026-12-03",
+  "source": "Quantpedia, \"Crude Oil Futures Expiration\", 2 December 2026, https://quantpedia.com/crude-oil-futures-expiration/",
+  "summary": "-1 on the first bar of the day the front WTI future expires: three weekdays before the 25th (or before the weekday preceding it).",
+  "variants": [
+   {
+    "back": 3
+   }
+  ],
+  "timed": true,
+  "universe": "fifteen"
  }
 ]

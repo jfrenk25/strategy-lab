@@ -1,0 +1,38 @@
+id: quantpedia_crude_oil_expiration
+title: "Crude Oil Futures Expiration"
+authors: "Quantpedia (the author's name was not captured in the page read)"
+published: "2026-12-02"      # date of the blog post
+url: "https://quantpedia.com/crude-oil-futures-expiration/"
+found: "2026-12-03"
+status: cant_test
+market: "The US oil fund USO and the stock fund SPY, each alone; and two fund pairs, Brent fund BNO against USO and gasoline fund UGA against USO"
+timeframe: "Daily closes; a position is held for the one to six trading days around the day the front WTI future expires, once a month"
+data_needed:
+  - "daily adjusted closes of USO, SPY, BNO and UGA"
+  - "the WTI futures expiration calendar (it can be computed, apart from exchange holidays)"
+testable_here: false
+why_not: "The rule trades four US-listed funds at their daily closes. The lab holds no fund prices. Its oil bars are a crude oil contract for difference, not USO: the fund's return around expiration includes the roll of its own futures holdings, which is the effect the post is about."
+missing_data: [etf_prices]
+formulas:
+  - name: "Expiration day D"
+    definition: "D = the 3rd business day before the 25th of the month before delivery; if the 25th is not a business day, the 3rd business day before the business day preceding it"
+    variables: "Business days are exchange trading days. Windows are counted in trading days around D."
+  - name: "Pair return"
+    definition: "r_pair(d) = r_long(d) - r_short(d)"
+    variables: "r_long, r_short: the two funds' daily percent returns (BNO or UGA long, USO short)."
+rules:
+  entry_long: "Pairs only: at the close before the window, buy BNO (or UGA) and short USO in equal value."
+  entry_short: "Single funds: short USO (or SPY) at the close before the window. The main window is D to D+1; the post also shows D-1 to D+1, D-2 to D+2 and D-3 to D+3."
+  exit: "Close everything at the close of the window's last day. Flat at all other times."
+  holding_period: "Two trading days in the main case, up to seven in the widest window"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "Daily data January 1998 to 31 May 2026 (SPY from 1998, USO from 2006); the expiration test covers 20 February 2015 to 19 May 2026, 136 expirations"
+  markets: "USO, SPY, BNO, UGA"
+  headline: "Short D to D+1: a cumulative gain of about 2.37% in USO and about 1.72% in SPY over the 136 expirations. The pairs average about +0.20% (BNO against USO) and +0.25% (UGA against USO) on D+1, and all four pair windows end positive. The authors call the short rules' risk-adjusted results relatively weak, with the gains in the earlier years and a flatter recent stretch. The tables are images and were not read, so no Sharpe ratio or drawdown is recorded here."
+  costs_included: "No. No trading cost, slippage or borrow fee for the shorts is mentioned."
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Read in full through the page-reading helper on 2026-12-03, except the three result tables (images). A gain of about 2.4% over 136 two-day shorts is under 0.02% a trade before costs, which is below what a round trip in oil costs at the lab's table (0.04%), so the single-fund short would lose here even if the effect carried over to the contract the lab holds. Not approximated with the lab's oil bars for the reason in why_not. No loser is named; the implied story is selling pressure from holders rolling out of the expiring contract. The expiration day itself can be computed from the calendar rule, so it was written as a timed screen trigger (`wti_expiry`): that screens the day as an event with the lab's exits on fifteen markets and is not a test of this post."

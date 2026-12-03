@@ -1,0 +1,86 @@
+{
+ "id": "657ddf3199",
+ "name": "cooper_180_edge0.25.fade.high_vol.london.stop3_rr1.5",
+ "spec": {
+  "trigger": "plugin:cooper_180",
+  "params": {
+   "edge": 0.25
+  },
+  "direction": "fade",
+  "regime": "high_vol",
+  "session": "london",
+  "exit": 2,
+  "universe": "fifteen"
+ },
+ "date": "2026-12-03",
+ "survivor": 471,
+ "need_t": 3.703894930549407,
+ "screen": {
+  "trades": 1538,
+  "pf": 1.1122837161252295,
+  "totalR": 97.76887975568735,
+  "t": 2.040453814068485,
+  "dbl_pf": 1.043457210344042,
+  "markets_profitable": [
+   11,
+   15
+  ],
+  "by_market": {
+   "BTCUSD": 5.7,
+   "ETHUSD": -18.7,
+   "XAUUSD": 13.7,
+   "GBPJPY": 3.4,
+   "USA30": -5.2,
+   "DEU30": 9.6,
+   "NAS100": 7.2,
+   "SPX500": 18.1,
+   "USOIL": 28.1,
+   "EURUSD": -5.0,
+   "GBPUSD": 21.3,
+   "USDJPY": 12.9,
+   "AUDUSD": 6.9,
+   "USDCAD": 16.0,
+   "EURJPY": -16.4
+  }
+ },
+ "confirm": {
+  "trades": 1089,
+  "pf": 0.8782811696359871,
+  "totalR": -83.77907975585822,
+  "t": -2.0994216249813547,
+  "dbl_pf": 0.8220268161090586,
+  "markets_profitable": [
+   5,
+   15
+  ],
+  "by_market": {
+   "BTCUSD": -3.3,
+   "ETHUSD": -12.2,
+   "XAUUSD": 5.8,
+   "GBPJPY": 2.1,
+   "USA30": -27.1,
+   "DEU30": -24.2,
+   "NAS100": 3.6,
+   "SPX500": -1.0,
+   "USOIL": -0.2,
+   "EURUSD": 7.9,
+   "GBPUSD": 9.3,
+   "USDJPY": -12.2,
+   "AUDUSD": -13.8,
+   "USDCAD": -15.1,
+   "EURJPY": -3.3
+  },
+  "beats_random": 12.8
+ },
+ "checks": {
+  "trades >= 60": true,
+  "profit factor >= 1.15": false,
+  "profitable in half the markets that traded": false,
+  "profit factor > 1 at double costs": false,
+  "beats 95% of random entries": false,
+  "t-stat >= 3.70 (bar for survivor 471)": false
+ },
+ "verdict": "REJECT",
+ "catalogue_version": 4,
+ "confirm_years_seen_before": false
+}

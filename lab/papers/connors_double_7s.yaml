@@ -1,0 +1,38 @@
+id: connors_double_7s
+title: "Short Term Trading Strategies That Work, chapter 10: Double 7's Strategy"
+authors: "Larry Connors and Cesar Alvarez"
+published: "2008-11-01"      # the book's publication month; the day is approximate
+url: "https://c.mql5.com/forextsd/forum/56/sttstw_chap10.pdf"
+found: "2026-12-03"
+status: extracted
+market: "SPY, the S&P 500 fund; the chapter also lists results for QQQ, FXI and EWZ"
+timeframe: "Daily closes; long or flat; a trade lasts from a 7-day low close to the next 7-day high close"
+data_needed:
+  - "daily closes of the S&P 500 (the lab can build them from its hourly bars of the index contract, with the day ending at 22:00 UTC, not at the New York close)"
+  - "200 days of history before the first signal"
+testable_here: true
+why_not: ""
+missing_data: []
+formulas:
+  - name: "Trend filter"
+    definition: "C_t > SMA200_t"
+    variables: "C_t: today's close. SMA200_t: the average of the last 200 closes."
+  - name: "Entry and exit levels"
+    definition: "buy if C_t = min(C_t-6 .. C_t); sell if C_t = max(C_t-6 .. C_t)"
+    variables: "A 7-day low (high) close is read as the lowest (highest) of the last seven closes, today included. The chapter says '7-day low' without spelling out the window."
+rules:
+  entry_long: "With the close above its 200-day average, buy at the close on a day that closes at a 7-day low."
+  entry_short: "None. Long or flat."
+  exit: "Sell at the close on the first day that closes at a 7-day high. No stop is given."
+  holding_period: "Until the exit close; not stated in days"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "SPY from 29 January 1993 to the book's date (2008)"
+  markets: "SPY; also QQQ from March 1999, FXI from October 2004, EWZ from July 2000"
+  headline: "SPY: 153 trades, average gain 0.85% a trade, 80.4% winners. QQQ: 68 trades, 0.93%, 79.4%. FXI: 26 trades, 1.41%, 76.9%. EWZ: 63 trades, 1.82%, 81.0%. The book says the results are simulated. Variants with 5, 6, 8, 9 and 10 days are shown too."
+  costs_included: "Not stated in the chapter read"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: pending
+may_stop_working: ""
+notes: "Not coded. The chapter (read in full, 7 pages, through the page-reading helper) states the rule completely and the lab holds the S&P 500, but it is the same idea the lab has already rejected twice: buy a short dip in an index that is above its long average. `rsi2_reversion` (attempt 98, from the same authors' book) failed every check on the lab's markets, and the Nasdaq dip-buy of study 14 was a reject on eleven unseen years of futures (t 1.88 against 1.96). A 7-day low close and a 2-day RSI under 10 use the same information, so by the lab's rule against re-testing a failed class it was not run. Practical limits if Jeff wants it anyway: about ten trades a year on one market gives roughly 30 trades in the lab's three test years, far under the 500 days in the market and the t-stat bar the position track asks for; and the lab's day ends at 22:00 UTC, not at the fund's close. The chapter names no loser. It turned up in a search for bar-pattern rules, not in a paper listing."

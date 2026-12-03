@@ -3690,3 +3690,69 @@ Attempt counter starts at 96.
 ### 2026-12-02 · forward watch · 1 ideas registered
 - `two_tall_k1.5.follow.low_vol.asia.stop2_rr2.5`
 - Forward trades count from 2026-12-03 00:00 UTC. Verdict at 200 trades. Rules: "Forward watch" in `LAB_RULES.md`.
+
+### 2026-12-03 · screen survivor 465 · `brooks_high2_count2.fade.high_vol.ny.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 7765d466a4). No stated reason.
+- Screen years: 901 trades, profit factor 1.23, t-stat 2.84
+- Confirm years: 644 trades, profit factor 0.98, -10.0R, t-stat -0.26 (needed 3.70); markets 6 of 15; double-cost profit factor 0.93; beats 58% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.70 (bar for survivor 465)
+
+### 2026-12-03 · screen survivor 466 · `brooks_high2_count2.fade.with_trend.ny.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 9056dbe397). No stated reason.
+- Screen years: 668 trades, profit factor 1.17, t-stat 1.83
+- Confirm years: 444 trades, profit factor 0.93, -24.9R, t-stat -0.73 (needed 3.70); markets 6 of 15; double-cost profit factor 0.87; beats 23% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.70 (bar for survivor 466)
+
+### 2026-12-03 · screen survivor 467 · `brooks_high2_count2.fade.high_vol.ny.stop3_rr1.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 69f48f0725). No stated reason.
+- Screen years: 928 trades, profit factor 1.26, t-stat 3.42
+- Confirm years: 667 trades, profit factor 0.99, -4.6R, t-stat -0.15 (needed 3.70); markets 8 of 15; double-cost profit factor 0.93; beats 76% of random entries
+- Failed: profit factor >= 1.15; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.70 (bar for survivor 467)
+
+### 2026-12-03 · screen survivor 468 · `brooks_high2_count2.fade.high_vol.ny.stop2_rr1.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id c4e3e96b62). No stated reason.
+- Screen years: 961 trades, profit factor 1.24, t-stat 3.27
+- Confirm years: 695 trades, profit factor 0.90, -43.5R, t-stat -1.35 (needed 3.70); markets 5 of 15; double-cost profit factor 0.83; beats 54% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.70 (bar for survivor 468)
+
+### 2026-12-03 · screen survivor 469 · `brooks_high2_count2.fade.high_vol.ny.stop2_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 319dd6c407). No stated reason.
+- Screen years: 939 trades, profit factor 1.29, t-stat 3.61
+- Confirm years: 684 trades, profit factor 0.95, -23.6R, t-stat -0.57 (needed 3.70); markets 7 of 15; double-cost profit factor 0.89; beats 60% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.70 (bar for survivor 469)
+
+### 2026-12-03 · screen survivor 470 · `brooks_high2_count2.fade.with_trend.ny.stop3_rr1.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id d930033a9c). No stated reason.
+- Screen years: 720 trades, profit factor 1.15, t-stat 1.89
+- Confirm years: 473 trades, profit factor 0.93, -20.8R, t-stat -0.76 (needed 3.70); markets 7 of 15; double-cost profit factor 0.87; beats 35% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.70 (bar for survivor 470)
+
+### 2026-12-03 · screen survivor 471 · `cooper_180_edge0.25.fade.high_vol.london.stop3_rr1.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 657ddf3199). No stated reason.
+- Screen years: 1538 trades, profit factor 1.11, t-stat 2.04
+- Confirm years: 1089 trades, profit factor 0.88, -83.8R, t-stat -2.10 (needed 3.70); markets 5 of 15; double-cost profit factor 0.82; beats 13% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.70 (bar for survivor 471)
+
+### 2026-12-03 · screen survivor 472 · `cooper_180_edge0.25.fade.high_vol.london.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 90434e5737). No stated reason.
+- Screen years: 1481 trades, profit factor 1.16, t-stat 2.60
+- Confirm years: 1062 trades, profit factor 0.96, -30.6R, t-stat -0.62 (needed 3.70); markets 7 of 15; double-cost profit factor 0.90; beats 46% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.70 (bar for survivor 472)
+
+### 2026-12-03 · screen survivor 473 · `flag_break_pole_atr5.follow.against_trend.asia.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 58ae3bed10). No stated reason.
+- Screen years: 151 trades, profit factor 1.34, t-stat 1.66
+- Confirm years: 89 trades, profit factor 1.27, +16.3R, t-stat 1.02 (needed 3.70); markets 9 of 15; double-cost profit factor 1.21; beats 93% of random entries
+- Failed: beats 95% of random entries; t-stat >= 3.70 (bar for survivor 473)
+
+### 2026-12-03 · screen survivor 474 · `wti_expiry_back3.fade.high_vol.any.stop2_rr1.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 68a9237023). No stated reason.
+- Screen years: 233 trades, profit factor 1.26, t-stat 1.72
+- Confirm years: 152 trades, profit factor 0.88, -11.9R, t-stat -0.78 (needed 3.71); markets 7 of 15; double-cost profit factor 0.81; beats 29% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.71 (bar for survivor 474)
+
+### 2026-12-03 · screen batch · 520 ideas
+- New triggers registered: brooks_high2, cooper_180, flag_break, wti_expiry.
+- Passed the screen: 10. Confirmed on unseen years: 0. Candidates: 0.
+- Totals under version 4: 22640 of 22640 catalogue ideas screened, 319 survivors (474 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
+- Every screened idea is in `lab/screen/log.csv`.
