@@ -200,9 +200,17 @@ def iem_coords(station: str):
               ("trace", "T"), ("direct", "no"), ("report_type", "3")]
     for sid in (station[1:], station):
         params[0] = ("station", sid)
-        fw.IEM_RATE.wait()
-        r = fw.SESSION.get(fw.IEM + "/cgi-bin/request/asos.py", params=params, timeout=120)
-        r.raise_for_status()
+        for attempt in range(8):
+            fw.IEM_RATE.wait()
+            time.sleep(2)
+            r = fw.SESSION.get(fw.IEM + "/cgi-bin/request/asos.py", params=params, timeout=120)
+            if r.status_code in (429, 500, 502, 503, 504):
+                time.sleep(min(60, 5 * 2 ** attempt))
+                continue
+            r.raise_for_status()
+            break
+        else:
+            raise RuntimeError(f"IEM kept refusing coordinates for {station}")
         rows = list(csv.DictReader(io.StringIO(r.text)))
         if rows and rows[0].get("lat") not in (None, "", "M"):
             return sid, float(rows[0]["lat"]), float(rows[0]["lon"])
