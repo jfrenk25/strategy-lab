@@ -1,14 +1,12 @@
 # region imports
 from AlgorithmImports import *
 # endregion
-"""Study 17 (lab/LAB_RULES.md): Volrix's two best expiry-day sellers on SPXW options that expire the same day.
-
-Runs in QuantConnect's cloud (the lab has no option prices). One set of contracts per rule per day.
-Books: A (late strangle), B (midday straddle), AW and BW (their defined-risk versions, reported only).
-Every decision is made at a minute's close and its orders are sent on the next minute's data.
-At the end the per-day ledger is written to the log (zlib + base64) and to the Object Store.
-"""
-import json, zlib, base64, math
+# Study 17 (lab/LAB_RULES.md): the two best Volrix expiry-day sellers on SPXW options that expire the same day.
+# Runs in the QuantConnect cloud (the lab has no option prices). One set of contracts per rule per day.
+# Books: A (late strangle), B (midday straddle), AW and BW (their defined-risk versions, reported only).
+# Every decision is made at a minute close and its orders are sent on the next minute of data.
+# At the end a summary is written to the log and the per-day ledger to the Object Store (plain JSON).
+import json, math
 import pandas as pd
 
 SMOKE = False                     # True: the five-day code check declared in the rules
@@ -77,8 +75,7 @@ class Volrix0DTE(QCAlgorithm):
             c = self.at_or_above(calls, s * 1.0025); p = self.at_or_below(puts, s * 0.9975)
             legs = [[c, -1, "short", "C"], [p, -1, "short", "P"]]
             if name == "AW":
-                legs += [[self.at_or_above(calls, (c.id.strike_price if c else 0) + 0.005 * s), 1, "wing", "C"],
-                         [self.at_or_below(puts, (p.id.strike_price if p else 0) - 0.005 * s), 1, "wing", "P"]]
+                legs += [[self.at_or_above(calls, (c.id.strike_price if c else 0) + 0.005 * s), 1, "wing", "C"], [self.at_or_below(puts, (p.id.strike_price if p else 0) - 0.005 * s), 1, "wing", "P"]]
         else:
             k = min({c.id.strike_price for c in calls} & {p.id.strike_price for p in puts}, key=lambda x: (abs(x - s), x))
             c = next(x for x in calls if x.id.strike_price == k); p = next(x for x in puts if x.id.strike_price == k)
@@ -91,9 +88,7 @@ class Volrix0DTE(QCAlgorithm):
         for l in legs:
             if l[0] not in self.subs:
                 self.add_index_option_contract(l[0], Resolution.MINUTE); self.subs.add(l[0])
-        self.books[name] = dict(name=name, legs=[dict(sym=l[0], sign=l[1], role=l[2], side=l[3], open=False, sale=None, stop=None)
-                                                 for l in legs], state="opening", cash=0.0, fees=0.0, cost=0.0, credit=0.0,
-                                stopped=0, to_close=[], spot=s, day=self.time.date(), decided=self.time, armed=False)
+        self.books[name] = dict(name=name, legs=[dict(sym=l[0], sign=l[1], role=l[2], side=l[3], open=False, sale=None, stop=None) for l in legs], state="opening", cash=0.0, fees=0.0, cost=0.0, credit=0.0, stopped=0, to_close=[], spot=s, day=self.time.date(), decided=self.time, armed=False)
 
     # ---------------------------------------------------------------- minute loop
     def mid(self, sym):
@@ -137,7 +132,7 @@ class Volrix0DTE(QCAlgorithm):
                     b["to_close"] += [x for x in grp if x not in b["to_close"]]; b["stopped"] += 1; b["decided"] = self.time
                     for other in b["legs"]:
                         if other["role"] == "short" and other is not lg and other["open"] and other["sale"]:
-                            other["stop"] = other["sale"]                      # the survivor's stop moves to cost
+                            other["stop"] = other["sale"]                      # the stop of the surviving leg moves to cost
 
     def time_exit(self, names):
         for n in names:
@@ -185,22 +180,19 @@ class Volrix0DTE(QCAlgorithm):
         days = sorted(r[0] for r in rows); first, last = days[0], days[-1]
         mid_day = str(pd.Timestamp(first) + (pd.Timestamp(last) - pd.Timestamp(first)) / 2)[:10]
         h1 = sum(r[2] for r in rows if r[0] <= mid_day); h2 = sum(r[2] for r in rows if r[0] > mid_day)
-        yrs = {}
-        for r in rows: yrs[r[0][:4]] = yrs.get(r[0][:4], 0.0) + r[2]
-        return dict(n=n, mean=mu, t=mu / (sd / math.sqrt(n)) if sd > 0 else None, pf=g / l if l > 0 else None, total=sum(x),
-                    mean_dbl=sum(x2) / n, half1=h1, half2=h2, years=yrs, worst=min(x), best=max(x),
-                    avg_credit=sum(r[4] for r in rows) / n, stopped=sum(1 for r in rows if r[5]) / n)
+        yrs, mon = {}, {}
+        for r in rows:
+            yrs[r[0][:4]] = round(yrs.get(r[0][:4], 0.0) + r[2], 2); mon[r[0][:7]] = round(mon.get(r[0][:7], 0.0) + r[2], 2)
+        cum, peak, dd = 0.0, 0.0, 0.0
+        for r in sorted(rows):
+            cum += r[2]; peak = max(peak, cum); dd = max(dd, peak - cum)
+        worst = min(rows, key=lambda r: r[2])
+        return dict(n=n, mean=round(mu, 2), sd=round(sd, 2), t=round(mu / (sd / math.sqrt(n)), 3) if sd > 0 else None, pf=round(g / l, 3) if l > 0 else None, total=round(sum(x), 2), mean_dbl=round(sum(x2) / n, 2), half1=round(h1, 2), half2=round(h2, 2), mid_day=mid_day, years=yrs, months=mon, worst=worst[2], worst_day=worst[0], best=max(x), win=round(sum(1 for v in x if v > 0) / n, 3), maxdd=round(dd, 2), avg_credit=round(sum(r[4] for r in rows) / n, 2), stopped=round(sum(1 for r in rows if r[5]) / n, 3), first=first, last=last)
 
     def on_end_of_algorithm(self):
         out = {"notes": self.notes, "books": {}}
         for n in ("A", "B", "AW", "BW"):
             out["books"][n] = self.stats([r for r in self.ledger if r[1] == n])
-        self.log("SUMMARY " + json.dumps(out, default=str))
-        d0 = pd.Timestamp("2022-01-01"); rows = []
-        for r in self.ledger:
-            rows.append(f"{(pd.Timestamp(r[0]) - d0).days},{'ABWX'[('A','B','AW','BW').index(r[1])]},{int(round(r[2]))},{int(round(r[3]))},{int(round(r[4]))},{r[5]}")
-        blob = base64.b64encode(zlib.compress(";".join(rows).encode(), 9)).decode()
         self.object_store.save("volrix_study17_ledger.json", json.dumps(self.ledger))
-        self.log(f"LEDGER rows={len(self.ledger)} chars={len(blob)}")
-        for i in range(0, len(blob), 1800):
-            self.log(f"L{i // 1800:03d} {blob[i:i + 1800]}")
+        self.object_store.save("volrix_study17_summary.json", json.dumps(out))
+        self.log("SUMMARY " + json.dumps(out, default=str))
