@@ -5,7 +5,7 @@ from AlgorithmImports import *
 # Runs in the QuantConnect cloud (the lab has no option prices). One set of contracts per rule per day.
 # Books: A (late strangle), B (midday straddle), AW and BW (their defined-risk versions, reported only).
 # Every decision is made at a minute close and its orders are sent on the next minute of data.
-# At the end a summary is written to the log and the per-day ledger to the Object Store (plain JSON).
+# At the end a summary and the per-day ledger are written to the log (plain JSON; free accounts cannot write to the Object Store).
 import json, math
 import pandas as pd
 
@@ -40,7 +40,7 @@ class Volrix0DTE(QCAlgorithm):
     def start_day(self):
         self.books = {}
         close = self.securities[self.spx].exchange.hours.get_next_market_close(self.time, False)
-        self.day_ok = close.hour >= 16
+        self.day_ok = close.hour >= 14                                        # exchange clock is Chicago: 15:15 normal close, 12:15 early close
         if not self.day_ok: self.notes["skipped_early_close"] += 1
 
     def todays(self):
@@ -193,6 +193,11 @@ class Volrix0DTE(QCAlgorithm):
         out = {"notes": self.notes, "books": {}}
         for n in ("A", "B", "AW", "BW"):
             out["books"][n] = self.stats([r for r in self.ledger if r[1] == n])
-        self.object_store.save("volrix_study17_ledger.json", json.dumps(self.ledger))
-        self.object_store.save("volrix_study17_summary.json", json.dumps(out))
+        for n in ("A", "B", "AW", "BW"):
+            s = out["books"][n]
+            self.debug("RES " + n + " " + json.dumps({k: s.get(k) for k in ("n", "mean", "t", "pf", "mean_dbl", "half1", "half2", "total", "worst", "worst_day", "maxdd", "win", "avg_credit", "stopped")}))
+            self.debug("YRS " + n + " " + json.dumps(s.get("years")))
+        self.debug("NOTES " + json.dumps(self.notes))
         self.log("SUMMARY " + json.dumps(out, default=str))
+        for i in range(0, len(self.ledger), 40):
+            self.log("LEDGER " + json.dumps(self.ledger[i:i + 40]))
