@@ -28,6 +28,14 @@ Find out whether any mechanical trading idea survives the checks in `LAB_RULES.m
 - With his published trade statistics (40.9% winners, payoff 1.71) the calculator gives, inside 21 days: 2-Step up to 63% and 1-Step up to 58%, but only with about 12 independent trades a day at 0.5% to 0.75% risk; at 2 trades a day and 1% risk, 13% and 38%. His index makes about 2.5 trades a day.
 - The registered three-leg book replayed over 2026 (232 firm days, sizes scaled up, every start day, 21-day window; hindsight-picked legs, so optimistic): at the registered size it made +4.4% all year and never finished in 21 days; at 6 times the size it passed 12% of starts and breached 88% (FTMO 1-Step). Its swings are too large for its drift to be sped up into one month. `book/` was not changed; the replay was a scratch run.
 
+## Volrix study (2026-12-03, Jeff asked for every strategy on app.volrix.ai to be looked through and tested)
+- Volrix publishes 105 strategies with rules in words, code (behind a free sign-in) and every trade: 80 on Indian index options (NIFTY, SENSEX, BANKNIFTY and others), 18 on MCX gold, crude and gas, 4 on Binance crypto, plus NIFTY futures rules. Rules: "Volrix study" in `LAB_RULES.md`. Code and results: `volrix/`. Journal entry of 2026-12-03.
+- V1, Volrix's own trades with its fills taken as given: 19 HOLD UP on all five checks, 49 PARTLY, 37 DO NOT HOLD. All 19 are Indian index options, 17 of them selling premium on or just before expiry day. Their weak spot is fills: several clear only Rs28 to Rs93 a trade after brokerage.
+- V2, 15 Volrix price rules on the lab's markets 2010 to 2026: 0 pass. The long-only ones match buy and hold per unit of risk with smaller falls (exposure, not timing).
+- V3, the index moves behind Volrix's top "buy today, sell tomorrow" option trades, on 2010 to 2021 index futures: 0 of 2 pass. Momentum did not carry overnight; the green-day filter did not beat the plain overnight hold (study 14 stays the only pass).
+- Open: whether Jeff can trade Indian index options from the US at all (NSE IX in GIFT City has a CFTC Part 30 exemption and SEC class relief for index options; brokers and liquidity not checked), and whether to test the US version of the expiry-day strangles (SPX 0DTE), which needs intraday option prices the lab does not have.
+- Attempts now 119 (V2's fifteen rules).
+
 ## Done
 - Lab built and run on two seed ideas (both rejected). See `JOURNAL.md`.
 - 96 ideas tested before the lab existed. None passed.
