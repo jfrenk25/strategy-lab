@@ -9,6 +9,7 @@ from AlgorithmImports import *
 import json, math
 import pandas as pd
 
+BOOKS = ("A", "B")                # the free plan allows 10,000 orders per backtest: the two registered rules run alone
 SMOKE = False                     # True: the five-day code check declared in the rules
 
 
@@ -63,6 +64,7 @@ class Volrix0DTE(QCAlgorithm):
         return None
 
     def open_book(self, name):
+        if name not in BOOKS: return
         if not self.day_ok: return
         s = self.securities[self.spx].price
         if not s or s <= 0: return
