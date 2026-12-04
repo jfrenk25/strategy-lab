@@ -1148,3 +1148,67 @@ Study 14's overnight hold passed on 2010 to 2021 but has no stop, and replayed a
 - A fail says that on these years the cap did not leave an edge. Since the uncapped rule was itself weak here, a fail does not show the stop is what hurt; the reported no-stop line on the same nights is there to tell the two apart.
 - Stops are filled at the stop price unless the bar opens beyond it. A real stop in a fast market fills worse.
 - This study runs once.
+
+## Volrix study: the 105 open strategies on app.volrix.ai (written December 3, 2026, before any statistic was computed from their trades and before any of these rules was run on lab data)
+Jeff asked on December 3, 2026 for every strategy, trade and rule on app.volrix.ai/strategies to be looked through with an open mind and tested with the lab. Volrix publishes 105 strategies, mostly Indian index options (NIFTY, BANKNIFTY, SENSEX and others), some MCX commodities and four on Binance crypto, each with its rules in words and its full trade list. Code: `lab/volrix/volrix_study.py`. Three parts, each run once.
+
+### What has been seen
+- The library page and each strategy's headline numbers (return, CAGR, drawdown, profit factor, win rate, Sharpe, trade count) and its rules in words. Volrix's own risk notes say several results rest on gold's rise or on a few large overnight moves.
+- All 105 trade lists and day lists were downloaded on December 3, 2026 (95,690 trades, 45,070 trade days, checked by a hash after the copy). No statistic has been computed from them.
+- On lab data: none of these rules. Related lab results: `ts_momentum` made money in position mode but no more than the same positions held late (rules version 4); the 44 watched ideas on 2010 to 2021 futures (long-history test); the plain overnight hold PASSED on 2010 to 2021 index futures (Study 14).
+- From general knowledge, not from these files: US indices and gold rose a lot over 2010 to 2026 (gold fell from 2013 to 2015). India changed its index options on November 20, 2024 (weekly expiries kept only for NIFTY and SENSEX, bigger lots) and moved expiry days on September 1, 2025.
+
+### Part V1: Volrix's own trades (all 105)
+The lab cannot replay Indian options: it has no option prices. So this part takes Volrix's fills as given and asks whether each published result holds up.
+- Unit: the P&L of each day with an exit, in Volrix's currency, divided by Volrix's stated capital. Positional strategies book P&L only at exit, so their drawdowns are understated.
+- Checks (all must hold for HOLDS UP):
+  1. Day t-stat of 3.30 or more (the normal quantile at 1 - 0.05 / 105).
+  2. Profitable in both halves of its own dates (split at the middle date).
+  3. Profitable from November 20, 2024 on.
+  4. Profitable in at least 60% of calendar years that have 20 or more trade days.
+  5. Profit factor above 1.0 (by trade) after extra costs: Rs40 a trade for brokerage on Indian strategies (Volrix leaves brokerage out; two Rs20 orders a round trip), then Volrix's own slippage and charges counted a second time (its totals spread evenly over its trades). Crypto: Volrix's costs counted a second time only.
+- PARTLY: checks 3 and 5 hold but another fails. DOES NOT HOLD: check 3 or 5 fails.
+- Also reported, without changing a label: the share of profit from the best 5% of days, the largest closed-P&L drawdown and the worst day as a share of capital, the last 12 months, and the profit per year.
+- What it cannot say: whether Volrix's fills are right, how many versions Volrix tried before publishing, or whether Jeff could trade the contract.
+
+### Part V2: Volrix's price rules on the lab's markets (position mode)
+Fourteen rules that need only prices, run on markets and years Volrix never tested.
+- Data: daily bars built from hourly bars, the day rolling at 22:00 UTC as in position mode. Ten markets have futures from June 2010 (`data_fut/*_fut_1h_long_adj.csv.gz`, ratio-adjusted at rolls) joined to the lab's CFD bars from April 21, 2021: on April 21, 2021 the futures segment is multiplied by the ratio of the CFD close to the futures close, and the CFD is used from April 22, 2021 on. Bitcoin, ether, the DAX and the two yen crosses start April 21, 2021.
+- Markets: long-only rules run on the eight "rising" markets Volrix applied them to in kind: NAS100, SPX500, USA30, DEU30, XAUUSD, USOIL, BTCUSD, ETHUSD. Two-sided rules (R1, R5, R13) run on all fifteen.
+- A rule's position in each market is +1, 0 or -1 (R1v: the volatility-target size), divided by the number of the rule's markets that trade that day. A weight set at a day's close earns the next day's return. Costs: `costs.py` per side times `POSITION_MULT` on every change, as in position mode.
+- The rules, as Volrix states them (Volrix strategy number in brackets):
+  - R1 EWMAC 16/64 (#7, #39): long when the 16-day EMA of closes is above the 64-day EMA, short when below.
+  - R1v EWMAC 16/64 with volatility target (#7), bitcoin and ether only: size min(1, 0.20 / 25-day annualised volatility), set at each flip and not resized between flips.
+  - R2 52-week-high proximity (#47, #79): when flat, buy if the close is within 5% of the highest close of the last 252 days; when long, exit when the close is more than 10% below that high. Long only.
+  - R3 250-day average (#48): long while the close is above its 250-day simple average. Long only.
+  - R4 golden cross (#50): when flat, buy if the 50-day average is above the 200-day average and the close is above the 50-day average; exit when the 50-day average falls below the 200-day average. Long only.
+  - R5 Turtle 55/20 (#56): long on a close above the highest high of the 55 days before; short on a close below the lowest low of the 55 days before; a long exits on a close below the lowest low of the 20 days before, a short on a close above the highest high of the 20 days before.
+  - R6 volatility-managed month (#62, #64, #78): at the last close of each month, long for the next month if the 21-day realised volatility is below its average over the 252 days before; else flat.
+  - R7 Faber 10-month (#71): at the last close of each month, long for the next month if the close is above the 210-day simple average; else flat.
+  - R8 daily Supertrend (10, 3) (#73): long while the Supertrend is up. Long only.
+  - R9 large down day (#75): after a close-to-close fall of 2% or more, long from that close for five days; new falls are ignored for ten days after an event.
+  - R10 turn of the month (#76): long from the close of the second-last trading day of a month to the close of the third trading day of the next.
+  - R11 20-day maximum (#15): long while the close is the highest close of the last 20 days. Long only.
+  - R12 z65 with a hold zone (#17): z = (close - 65-day EMA) / 65-day standard deviation of closes; when flat, buy when z is above 1.0; when long, exit when z is below 0. Long only.
+  - R13 Donchian 20 stop-and-reverse on 1-hour bars (#4): always in; long when an hourly close is above the highest high of the 20 hours before, short when below the lowest low. The position at each day's 22:00 UTC close is the day's weight.
+  - R14 1-hour Supertrend (10, 3) (#77): long while the hourly Supertrend is up, read at each day's 22:00 UTC close. Long only.
+- Years: 12-month blocks from April 21, as everywhere in the lab. Every block before April 21, 2026 is a test block (there is no parameter choice, so there is no training block). The block from April 21, 2026 is held back.
+- Checks (position mode, all must hold): Sharpe of 0.8 or more; at least 500 days in the market; profitable in at least 60% of test years; at least half of its markets contribute a profit; still profitable with costs doubled; beats 95% of 1,000 copies of itself with its weights applied 20 or more days late (position mode's timing baseline, per block); t-stat at or above the rising bar. The fourteen rules are attempts 105 to 118 and are all judged at the bar for 118 (3.34).
+- A rule that passes all seven gets the permutation test (200 joint shuffles, p of 0.01 or less) and then one quarantine run (100 or more days in the market and a positive total).
+- Also reported, without changing a verdict: each market alone; buy and hold of the same markets; 2010 to 2021 and 2021 to 2026 apart; time in the market.
+- What it cannot say: CFD financing is not charged (a future's price carries it; a CFD's nightly swap would come on top for the 2021 to 2026 part and for any CFD account). Long-only rules on rising markets will show profits; check 6 is what separates timing from exposure.
+
+### Part V3: the two "buy today, sell tomorrow" families on index futures, June 2010 to April 2021
+Volrix's best-returning strategies (#1, #3, #24, #28 and #26) buy an index option late in the day and sell it the next morning. The lab cannot replay the options, but it can test the index moves they bet on, on the same futures and years as Study 14, which none of these rules has seen.
+- Data, prices and costs as in Study 14: `data_fut/*_fut_1h_long_adj.csv.gz` for NAS100, SPX500, USA30; New York time; "the price at 10:00" is the close of the bar stamped 09:00, "16:00" the close of the bar stamped 15:00. A day is used only if it has every bar the rule needs. A night counts once: its result is the average over the markets that traded it. Cost: each market's per-side cost twice a trade.
+- ATR: the average of the last 14 daily true ranges, days ending at 16:00.
+- V3a, momentum carried overnight (#1, #3, #24, #28): mark the price at 10:00. At each hourly close from 11:00 to 16:00, the first close at least 0.5 ATR above the mark buys, the first at least 0.5 ATR below sells short; one trade a day. Exit at 10:00 the next trading day. Stop 0.5 ATR from the entry, checked on hourly highs and lows after the entry bar; if a bar opens past the stop it fills at the open.
+- V3b, green day with volume (#26): at 16:00, if the price is above the 10:00 price and the day's volume from 10:00 to 16:00 is above the average of that day and the two days before, buy at 16:00 and sell at 10:00 the next trading day. Long only. No stop.
+- Judged on June 7, 2010 to April 20, 2021 (all must hold, each rule on its own):
+  1. At least 100 trades.
+  2. Average above zero after costs, t-stat of 1.96 or more (two rules are tried, as in Study 14).
+  3. Profit factor of 1.15 or more.
+  4. Average above zero with costs doubled.
+  5. Not just the market drifting. V3a: its total beats 95% of 1,000 copies with the same number of trades, the same sides and the same exit rule, each entered at a random hourly close from 11:00 to 16:00 on a random day. V3b: its nights pay more per unit of risk than the plain overnight hold from 16:00 to 10:00 on every night (mean over variance higher in at least 95% of 1,000 resamples of days).
+- Also reported, without changing a verdict: each year; each market; 0.3 and 0.7 ATR for V3a and V3a with no stop; V3b without the volume part; both on the Nasdaq future from April 21, 2021 on (`NAS100_fut_1h.csv.gz`, not adjusted, nights across a roll left out).
+- What a result means: a pass is a candidate on years it had not seen, like Study 14's overnight hold. A future is not the option Volrix bought: the option adds leverage and convexity and pays time decay, and none of that is tested here.
