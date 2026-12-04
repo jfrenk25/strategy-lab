@@ -1,0 +1,38 @@
+id: mql5_street_smarts_80_20
+title: "80-20 trading strategy"
+authors: "MQL5 article 2785 (author's name not captured), restating the 80-20's setup of Linda Bradford Raschke and Laurence Connors, 'Street Smarts' (1996)"
+published: "2016-12-22"      # date of the article; the book is from 1996
+url: "https://mql5.com/en/articles/2785"
+found: "2026-12-04"
+status: extracted
+market: "Any liquid market; the article tests EURUSD, USDJPY and gold"
+timeframe: "Daily setup bar, entry inside the next day (the book's examples use 15-minute charts)"
+data_needed:
+  - "daily bars"
+  - "intraday prices on the entry day, to fill a resting order at yesterday's low or high and to trail a stop"
+testable_here: true
+why_not: ""
+missing_data: []
+formulas:
+  - name: "Position in the range"
+    definition: "pos(x) = (x - Low) / (High - Low)"
+    variables: "x: yesterday's open or close; High, Low: yesterday's high and low."
+  - name: "Size filter"
+    definition: "High - Low > average daily range"
+    variables: "The article's text gives no length; its code uses 20 days."
+rules:
+  entry_long: "Yesterday opened in the top 20% of its range (pos(open) >= 0.8) and closed in the bottom 20% (pos(close) <= 0.2), with a larger-than-average range. Today's low breaks yesterday's low by at least 5 ticks. Buy with a resting order at yesterday's low as price comes back up."
+  entry_short: "The reverse: yesterday opened in the bottom 20% and closed in the top 20%; today's high breaks yesterday's high; sell at yesterday's high as price comes back down."
+  exit: "Initial stop at today's low (long) or high (short); then a trailing stop. The article's code adds an optional target; the rule as written has none."
+  holding_period: "Not fixed; intraday to a few days"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "About five years on EURUSD and USDJPY and four on gold, daily bars (seen only as the helper's summary)"
+  markets: "EURUSD, USDJPY, XAUUSD"
+  headline: "The article gives no profit or loss figures in its text; the reports sit in an archive that was not read."
+  costs_included: "Not stated"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: pending
+may_stop_working: ""
+notes: "The rules section was read word for word through the page-reading helper on 2026-12-04; the test section only as a summary; the book was not opened. NOT coded: the entry is a resting order inside the day and the exit is a trailing stop, neither of which the lab's signal engine has (it enters at the next bar's open and exits at fixed ATR stops and targets), and a 5-tick minimum has no meaning across the lab's markets. A second page (therighttrader.com, 13 October 2026) gives the bar shapes the other way round (buy after a bar that opened low and closed high) and says there is no reliable published win rate. The book's reason, from recall and not checked: a bar that closes at its extreme often sees follow-through fail early the next day. No loser is named on the pages read. The event itself was written as a screen trigger on 1-hour bars (`eighty_twenty`); that is not a test of this rule on daily bars."

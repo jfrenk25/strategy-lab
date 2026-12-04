@@ -1,0 +1,39 @@
+id: quantconnect_orb_nq_prereg
+title: "Opening range breakout on Nasdaq-100 futures: pre-registered, replicated with real orders, failed out of sample"
+authors: "Ludwig J Marx (forum post on QuantConnect, marked as pending review)"
+published: "2026-11-30"      # the page shows no date; its data ends November 2026, so this day is approximate
+url: "https://www.quantconnect.com/forum/discussion/21814/opening-range-breakout-on-nasdaq-100-futures-pre-registered-replicated-with-real-orders-failed-out-of-sample/"
+found: "2026-12-04"
+status: cant_test
+market: "Nasdaq 100 futures (E-mini NQ in the backtests, Micro MNQ for real orders); the direction is read from the fund QQQ"
+timeframe: "5-minute opening candle and 1-minute bars; one trade a day, closed the same day"
+data_needed:
+  - "1-minute bars of QQQ with real volume for the first five minutes of the US cash session"
+  - "1-minute bars of the Nasdaq 100 future"
+  - "an exit at a set time (15:55 New York)"
+testable_here: false
+why_not: "The rule reads the first 5-minute candle of QQQ and its volume in minutes 9:31 to 9:34, and trades a stop order on 1-minute futures bars with an exit at 15:55. The lab's hourly bars hold none of that, and the lab has no QQQ volume."
+missing_data: [intraday_bars_under_1h, etf_prices, real_volume]
+formulas:
+  - name: "Opening range"
+    definition: "range_high, range_low = the high and low of QQQ's first 5-minute candle (9:30 to 9:35 New York)"
+    variables: ""
+  - name: "Volume filter"
+    definition: "V(9:31 to 9:34 today) >= mean of the same four minutes' volume over the previous 14 sessions"
+    variables: "V: QQQ volume summed over the 9:31, 9:32, 9:33 and 9:34 bars."
+rules:
+  entry_long: "If the first 5-minute candle closed above its open and the volume filter holds: a buy stop at the range high, live until 11:30."
+  entry_short: "If the candle closed below its open and the filter holds: a sell stop at the range low, live until 11:30. No trade after a flat candle."
+  exit: "Stop at the opposite side of the range; otherwise close at 15:55. Risk 1% of equity a trade, position capped at 4 times equity."
+  holding_period: "Within one session"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "Development 2020 to November 2026; a held-back sample 2015 to 2019, opened once. The post's own period labels are not fully consistent."
+  markets: "NQ and MNQ futures"
+  headline: "After costs: 2020 to November 2026, 16.8% a year, Sharpe 0.63, 649 trades. Held-back 2015 to 2019: -4.0% a year, Sharpe -0.33, 426 trades, mean -0.005R a trade, better than only 30% of random-direction runs. The author's verdict: failed its pre-registered out-of-sample test; the ten best trades carry 66% of the profit."
+  costs_included: "Yes by the author's account; slippage 0.16R a trade on minute data and 0.04R on second data. Commission not captured."
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Read in full through the page-reading helper on 2026-12-04. The author says the rule is close to Zarattini and Aziz (2023, SSRN 4416622), with a stop-order entry and a volume filter added. It fails on the years it was not built on, which matches the lab's intraday studies 1 to 4 on the opening range. No loser is named. Not approximated with hourly bars; the hourly cousin is already registered as the trigger `opening_range_break`."

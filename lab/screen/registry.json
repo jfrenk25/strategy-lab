@@ -1409,5 +1409,52 @@
   ],
   "timed": true,
   "universe": "fifteen"
+ },
+ {
+  "name": "eighty_twenty",
+  "hash": "ed9279501dea",
+  "added": "2026-12-04",
+  "source": "Raschke and Connors, \"Street Smarts\" (1996), 80-20's setup, as restated in \"80-20 trading strategy\", MQL5 article 2785, 22 December 2016, https://mql5.com/en/articles/2785",
+  "summary": "+1 when the previous bar opened in the top 20% and closed in the bottom 20% of a larger-than-average range, and this bar dips below its low but closes back above it; -1 for the mirror image.",
+  "variants": [
+   {
+    "edge": 0.2,
+    "n": 20
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
+ },
+ {
+  "name": "pre_holiday",
+  "hash": "22dd4a26f910",
+  "added": "2026-12-04",
+  "source": "Ariel, \"High Stock Returns before Holidays: Existence and Evidence on Possible Causes\", Journal of Finance 45(5), 1990, https://ideas.repec.org/a/bla/jfinan/v45y1990i5p1611-26.html",
+  "summary": "+1 on the first bar at or after `hour` UTC of the last weekday before each of eight US market holidays.",
+  "variants": [
+   {
+    "hour": 0
+   },
+   {
+    "hour": 13
+   }
+  ],
+  "timed": true,
+  "universe": "fifteen"
+ },
+ {
+  "name": "value_area_80",
+  "hash": "f8e21f875908",
+  "added": "2026-12-04",
+  "source": "Market Profile \"80% rule\", as defined at https://www.mypivots.com/dictionary/definition/25/80-rule and https://www.luxalgo.com/library/concept/80-percent-rule/ (no author named)",
+  "summary": "+1 at the first bar that opens and closes inside yesterday's value area on a day that opened below it; -1 on a day that opened above it.",
+  "variants": [
+   {
+    "share": 0.7,
+    "bins": 24
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
  }
 ]

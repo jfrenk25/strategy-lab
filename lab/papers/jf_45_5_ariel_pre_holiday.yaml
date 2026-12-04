@@ -1,0 +1,39 @@
+id: jf_45_5_ariel_pre_holiday
+title: "High Stock Returns before Holidays: Existence and Evidence on Possible Causes"
+authors: "Robert A. Ariel"
+published: "1990-12-01"      # Journal of Finance 45(5), December 1990; the day is approximate
+url: "https://ideas.repec.org/a/bla/jfinan/v45y1990i5p1611-26.html"
+found: "2026-12-04"
+status: extracted
+market: "US stocks (the market portfolio; the abstract does not name the index)"
+timeframe: "Daily; one trading day held, the day before each holiday market closing, about eight days a year"
+data_needed:
+  - "daily closes of a US stock index"
+  - "the list of exchange holidays"
+  - "an exit at a set time (the close of the pre-holiday day)"
+testable_here: true
+why_not: ""
+missing_data: []
+formulas:
+  - name: "Pre-holiday day"
+    definition: "P = the last trading day before a day on which the stock market is closed for a holiday"
+    variables: "The abstract counts eight such days a year in 1963 to 1982. It does not list the holidays."
+  - name: "Pre-holiday return"
+    definition: "r(P) = close(P) / close(P - 1) - 1"
+    variables: "close(P): the index close on day P; P - 1: the trading day before it."
+rules:
+  entry_long: "Buy the market at the close of the trading day before P (implied by the finding; the paper is a study of returns, not a trading system)."
+  entry_short: ""
+  exit: "Sell at the close of P."
+  holding_period: "One trading day"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "1963 to 1982, with 1983 to 1986 looked at afterwards"
+  markets: "US stocks"
+  headline: "Mean return on pre-holiday days 9 to 14 times the mean of other days; more than a third of the market's total return over 1963 to 1982 came on the eight pre-holiday days a year; the high returns show up through the day's hours."
+  costs_included: "Not stated in the abstract"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: pending
+may_stop_working: ""
+notes: "Only the abstract was read (2026-12-04, through the page-reading helper); the full text was not opened, so the holiday list, the index and the tables are not recorded here. NOT coded: the lab holds the S&P 500, but the rule is a one-day hold with an exit at the close, which neither of the lab's engines has (signal mode exits at ATR stops and targets), and eight trades a year gives about 24 trades in the three test years, far under the 150 the checks ask for. Evidence from after the sample, also seen only as an abstract: Ko and Yang, 'The Pre-Holiday Premium of Ariel (1990) Has Largely Become A Small-Firm Effect Out of Sample', Critical Finance Review 13(3-4), 2024, confirm the original numbers and report that over 1983 to 2019 the effect survives only among small firms and is not significant for large firms, especially after 1990. No loser is named in the abstract. The day itself was written as a timed screen trigger (`pre_holiday`, with a holiday list from recall); that screens the day as an event with the lab's exits on fifteen markets and is not a test of this paper."

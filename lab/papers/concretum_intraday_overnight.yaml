@@ -1,0 +1,38 @@
+id: concretum_intraday_overnight
+title: "Breaking the Rules of Intraday Trading: When Intraday Trades are carried overnight"
+authors: "Alberto Pagani (Concretum Group, blog article)"
+published: "2026-03-26"
+url: "https://concretumgroup.com/breaking-the-rules-of-intraday-trading/"
+found: "2026-12-04"
+status: cant_test
+market: "The S&P 500 fund SPY"
+timeframe: "Intraday bars (size not stated) within the US cash session; positions closed at the end of the day in the base rule, or carried to the next open in the variant"
+data_needed:
+  - "intraday SPY bars of the US cash session, with the session open and close"
+  - "the width of the bands around the open, which the article does not give"
+testable_here: false
+why_not: "The rule trades breaks of bands around the cash session's open on bars shorter than 1 hour and exits at the session close or the next session open. The lab's hourly bars of an index contract do not mark the cash session's open and close prices finely enough, and the band multiplier is not stated."
+missing_data: [intraday_bars_under_1h, etf_prices]
+formulas:
+  - name: "Bands"
+    definition: "upper = session open + k x ATR, lower = session open - k x ATR"
+    variables: "k and the ATR length are not given in the article. The session open also serves as the exit level."
+  - name: "Position size"
+    definition: "size = min(4, 2% / daily volatility)"
+    variables: "A 2% daily volatility target with exposure capped at 400% of equity."
+rules:
+  entry_long: "Go long when price breaks above the upper band."
+  entry_short: "Go short when price breaks below the lower band."
+  exit: "Base: leave at the session open level if price returns to it, otherwise at the close. Variant: carry what is left to the next open. Hybrid: carry overnight only when the end-of-day position is long."
+  holding_period: "Within one session, or to the next open"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "January 2006 to January 2026"
+  markets: "SPY"
+  headline: "Before costs. Closed at the end of the day: 14.1% a year, Sharpe 0.88, largest fall 25.6%. Carried overnight: about 15% a year, Sharpe 0.75, largest fall 45.4%. Hybrid (overnight only when long): about 20% a year, Sharpe about 1.07, largest fall 34.1%. The short side gets worse overnight (6.3% a year to 1.5%)."
+  costs_included: "No. The author argues costs would not change the comparison because both versions trade equally often."
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Read in full through the page-reading helper on 2026-12-04. It builds on the intraday band rule of `ssrn_4824172`, which the lab decided on 2026-11-29 not to pursue (no independent replication, cousins failed here). The overnight gain on the long side is the well-known overnight drift of US stocks, earned with leverage: the article's own numbers show the largest fall growing from 26% to 34% or 45%. All figures are before costs. No loser is named."

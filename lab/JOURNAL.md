@@ -3807,3 +3807,15 @@ Attempt counter starts at 96.
   - On Volrix's Indian data the two rules had day t-stats of 6.29 and 4.02 on Volrix's fills; on US prices at real bid and ask they make 1.76 and 1.62. Whether the Indian originals survive real Indian bid and ask is still untested.
   - FTMO and The5ers offer no options. A guide from September 2026 says prop firms that allow options commonly want defined-risk spreads only, no naked short options, and bar or cap same-day expiry; Topstep's own product page lists futures only. A and B as registered could not be run at such firms.
   - The per-day ledger is in the backtest's log in Jeff's QuantConnect project; it could not be copied out of the results panel.
+
+### 2026-12-04 · screen survivor 475 · `eighty_twenty_edge0.2_n20.fade.against_trend.asia.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id dd218b9f06). No stated reason.
+- Screen years: 732 trades, profit factor 1.19, t-stat 2.11
+- Confirm years: 557 trades, profit factor 1.13, +49.5R, t-stat 1.30 (needed 3.71); markets 10 of 15; double-cost profit factor 1.06; beats 98% of random entries
+- Failed: profit factor >= 1.15; t-stat >= 3.71 (bar for survivor 475)
+
+### 2026-12-04 · screen batch · 400 ideas
+- New triggers registered: eighty_twenty, pre_holiday, value_area_80.
+- Passed the screen: 1. Confirmed on unseen years: 0. Candidates: 0.
+- Totals under version 4: 23040 of 23040 catalogue ideas screened, 320 survivors (475 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
+- Every screened idea is in `lab/screen/log.csv`.
