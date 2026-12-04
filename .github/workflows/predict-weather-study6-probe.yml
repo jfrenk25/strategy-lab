@@ -1,0 +1,29 @@
+name: predict-weather-study6-probe
+
+# Format check for prediction-lab Study 6. Reads only June 1, 2023, a day the study never uses:
+# station coordinates and one NBM bulletin from Iowa State, and a few HRRR 2 m temperature fields
+# from NOAA's open data on AWS (Google Cloud's copy as a fallback). Prints formats, sizes and timings.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - predict/weather/fetch_study6.py
+      - .github/workflows/predict-weather-study6-probe.yml
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests numpy pygrib
+      - run: nproc && free -g && df -h . | tail -1
+      - run: python predict/weather/fetch_study6.py probe
