@@ -138,10 +138,18 @@ def check_nbm():
     # a snapshot exactly on a 3-hourly time uses that value
     x, e, rt = s6.nbm_pick(nb, st, day, "America/Denver", 9)      # 15 UTC
     ok(rt == utc(2025, 7, 15, 7) and e == 31.0, "a temperature exactly at the snapshot")
-    # no max temperature for the day in the chosen run: no forecast
+    # amendment: a run without the day's max is passed over for an older one that has it
     rt07, tm07, tx07 = runs[2]
     runs_b = runs[:2] + [(rt07, tm07, {})] + runs[3:]
-    ok(s6.nbm_pick({st: nbm_station(runs_b)}, st, day, NY, 12) is None, "chosen run without the day's max: none")
+    x, e, rt = s6.nbm_pick({st: nbm_station(runs_b)}, st, day, NY, 12)
+    ok(rt == utc(2025, 7, 15, 1) and abs(e - (23 + 1 / 3)) < 1e-12 and x == 70, "07 UTC run without the day's max: the 01 UTC run")
+    # as in the real bulletins: the 13 UTC run lists no max for the same day, so 15:00 EDT uses the 07 UTC run
+    rt13, tm13, tx13 = runs[3]
+    runs_c = runs[:3] + [(rt13, tm13, {t: v for t, v in tx13.items() if t != valid})] + runs[4:]
+    x, e, rt = s6.nbm_pick({st: nbm_station(runs_c)}, st, day, NY, 15)
+    ok(rt == utc(2025, 7, 15, 7) and abs(e - (32 + 1 / 3)) < 1e-12 and x == 80, "13 UTC run without a same-day max: the 07 UTC run")
+    runs_d = [(r, t, {}) for r, t, _ in runs]
+    ok(s6.nbm_pick({st: nbm_station(runs_d)}, st, day, NY, 12) is None, "no run with the day's max: none")
     ok(s6.nbm_pick(nb, "KNONE", day, NY, 12) is None, "no station")
 
 

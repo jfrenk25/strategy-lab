@@ -467,6 +467,10 @@ Weather Edge Finder (weatheredgefinder.com, $99.99 a month) sells a scanner for 
   - **Run:** the latest NBM short-range (NBS) run issued at least 2 hours before the snapshot that has 3-hourly temperatures both at or before the snapshot time and after it.
   - **X:** that run's max temperature for the event day (valid 00 UTC the next day, as in Studies 2 and 3).
   - **E:** that run's temperature at the snapshot time, in a straight line between the 3-hourly values on either side.
+  - **Amendment (December 4, 2026, after the download, before any run).**
+    - **Why:** the data checks showed that NBM runs made at 13 and 19 UTC don't list the same day's max temperature; their first max is the next day's. Read literally, the run rule above picks those runs at most 15:00 snapshots and at 12:00 in the West, so the NBM leg was missing on 6,076 of 18,960 station-days at 12:00 and 13,920 at 15:00.
+    - **New rule:** the latest NBS run issued at least 2 hours before the snapshot that has 3-hourly temperatures on both sides of the snapshot time and a max temperature for the event day. At most afternoon snapshots that is the 07 UTC run.
+    - **Only seen:** input counts by snapshot, the age of the NBM runs, which runs list a max for which day, and HRRR's and NBM's temperature at the snapshot against the reading at the snapshot. No price was compared with any outcome, and no forecast with any outcome.
 
 ### Pace, per-city weights and bias
 - **Pace:** for each source, the source's high is F(k) = the larger of M and X + k × (C − E), where k is the pace sensitivity.

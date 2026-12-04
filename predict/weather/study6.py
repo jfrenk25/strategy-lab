@@ -125,7 +125,8 @@ def load_nbm6(path: str) -> dict:
 
 def nbm_pick(nb: dict, station: str, day: dt.date, tz: str, hour: int):
     """(X, E, run) from the latest run issued 2+ hours before the snapshot whose 3-hourly temperatures
-    lie on both sides of it: X its max temperature for the day (valid 00 UTC next day), E interpolated."""
+    lie on both sides of it and that lists a max temperature for the day (valid 00 UTC next day; the
+    December 4 amendment): X that max, E the temperature interpolated to the snapshot."""
     if station not in nb:
         return None
     rts, runs = nb[station]
@@ -135,11 +136,10 @@ def nbm_pick(nb: dict, station: str, day: dt.date, tz: str, hour: int):
     while k >= 0:
         rt, ft, tmp, txn = runs[k]
         j = int(np.searchsorted(ft, snap, side="right"))       # ft[j-1] <= snap < ft[j]
-        if 1 <= j < len(ft):
+        if 1 <= j < len(ft) and valid in txn:
             t1, t2, v1, v2 = int(ft[j - 1]), int(ft[j]), float(tmp[j - 1]), float(tmp[j])
             e = v1 + (v2 - v1) * (snap - t1) / (t2 - t1)
-            x = txn.get(valid)
-            return None if x is None else (float(x), float(e), int(rt))
+            return float(txn[valid]), float(e), int(rt)
         k -= 1
     return None
 

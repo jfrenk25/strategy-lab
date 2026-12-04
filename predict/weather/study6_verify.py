@@ -143,7 +143,9 @@ def nbm_table(need: pd.DataFrame) -> pd.DataFrame:
         if sp is None:
             out.append((np.nan, np.nan, np.nan))
             continue
+        valid = int((dt.datetime(r.date.year, r.date.month, r.date.day) - dt.datetime(1970, 1, 1)).total_seconds()) + 86400
         c = sp[(sp["rt"] <= r.snap - 7200) & (sp["t0"] <= r.snap) & (sp["t1"] > r.snap)]
+        c = c[[(r.station, int(x), valid) in txn_by for x in c["rt"]]]     # the amendment: the run lists the day's max
         if c.empty:
             out.append((np.nan, np.nan, np.nan))
             continue
@@ -152,9 +154,7 @@ def nbm_table(need: pd.DataFrame) -> pd.DataFrame:
         before = g[g["ft"] <= r.snap].iloc[-1]
         after = g[g["ft"] > r.snap].iloc[0]
         e = before["tmp"] + (after["tmp"] - before["tmp"]) * (r.snap - before["ft"]) / (after["ft"] - before["ft"])
-        valid = int((dt.datetime(r.date.year, r.date.month, r.date.day) - dt.datetime(1970, 1, 1)).total_seconds()) + 86400
-        x = txn_by.get((r.station, rt, valid))
-        out.append((np.nan, np.nan, rt) if x is None else (float(x), float(e), rt))
+        out.append((float(txn_by[(r.station, rt, valid)]), float(e), rt))
     res = need[["station", "date", "hour"]].copy()
     res[["Xn", "En", "nrun"]] = pd.DataFrame(out, index=res.index)
     return res

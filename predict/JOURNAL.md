@@ -222,3 +222,23 @@ Append-only. Every rule tested is logged here with its verdict.
 - **Format probe first** (GitHub job 47415479538), June 1, 2023 only:
   - HRRR's 2 m temperature is one 1.2 MB field per hour, and the nearest grid points to Midway and LAX are 1.6 km away.
   - Iowa State's NBM bulletins come 4 times a day (01, 07, 13 and 19 UTC), with temperatures every 3 hours starting 5 hours after the run. So the NBM leg can be up to about 9 hours old at some snapshots.
+
+### 2026-12-04 · Study 6 amendment, before any run
+- **NBM run rule:** the run must also list a max temperature for the event day. See RULES.md.
+- **Reason:** the data checks showed that NBM runs made at 13 and 19 UTC list no max for the same day; their first max is the next day's. Read literally, the rule picked those runs at most 15:00 snapshots and at 12:00 in the West, leaving the NBM leg missing on 6,076 of 18,960 station-days at 12:00 and 13,920 at 15:00.
+- **Effect:** the afternoon snapshots now use the 07 UTC run (or 01 UTC), so the NBM leg is 12 to 16 hours old at 15:00. HRRR, the fresh leg, is unchanged.
+- **Only seen:** input counts, NBM run ages, which runs list a max for which day, and each forecast's temperature at the snapshot against the reading at the snapshot. No price was compared with any outcome, and no forecast with any outcome.
+
+### 2026-12-04 · Study 6 data checks, before the run
+- **Download:** GitHub job 47415999369. Every job passed.
+  - HRRR: 2,643,840 values from 7,900 runs (October 1, 2024 to November 29, 2026), 24 stations, forecast hours 2 to 18. No field was missing, so no older run was needed.
+  - NBM: 1,821,945 rows from 79,191 runs (September 2024 to November 2026).
+  - Kalshi: 107,646 candles for 54,807 markets; 54,112 have a 09:00 candle and 53,534 a 12:00 candle. No fetch errors, and no candle ends anywhere but a snapshot.
+- **Inputs (18,960 station-days per snapshot):** a fresh reading and both forecasts on 18,924 at 09:00, 18,929 at 12:00 and 18,935 at 15:00.
+- **Look-ahead checks, all passed:**
+  - Every HRRR run was made 2 hours before its snapshot, and every NBM run issued at least 2 hours before (most are 6 to 16 hours old).
+  - M rebuilt from scratch on 300 random station-day-snapshots: 0 mismatches.
+  - On 40 random event days, the 90-day window ends the day before and starts no earlier than 90 days before.
+- **Sanity (inputs only):** at the snapshot, HRRR runs 0.1 to 0.3°F off the airport reading on average (1.7 to 2.0°F typical miss), and NBM about the same. Some stations have steady offsets, for example Las Vegas +4.5°F and San Francisco −4.1°F at noon. The per-city bias is meant to take these out.
+- **Made-up data:** 250 checks pass, including the two amendment cases.
+- **Next:** the one run of `study6.py`, then `study6_verify.py`.
