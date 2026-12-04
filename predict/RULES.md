@@ -427,6 +427,118 @@ Rule 4b (buy NO at 90–98¢ when the options-based chance is 2% or less) made +
 - As in Study 4: size at the bid, the Coinbase vs CF Benchmarks gap, and DVOL being a 30-day measure.
 - Kalshi rounds each order's fee up to the cent, which matters for one-contract orders at 2–3¢.
 
+## Study 6: the Weather Edge Finder scanner, rebuilt (written December 4, 2026, before any HRRR forecast, NBM temperature curve, or 09:00 or 12:00 price was downloaded)
+
+### Question
+Weather Edge Finder (weatheredgefinder.com, $99.99 a month) sells a scanner for Kalshi's temperature markets. Its user guide (version 3, April 2026) says it blends NWS and HRRR forecasts, weights them by each city's past accuracy, adjusts for "pace" (the live airport reading against the forecast's hourly curve, with a sensitivity set per city) and flags brackets where its chance differs from the price. Rebuilt from that description, would following its flags make money after fees?
+
+### Why it might
+- Weather Edge Finder claims "a 9 month track record of statistical edge in temperature markets" (a claim, not verified).
+- It adds three things Studies 2 and 3 didn't have: HRRR, a forecast model rerun every hour; per-city weights, bias and pace sensitivity; and three looks a day.
+
+### Who would be losing
+- Traders who price brackets from a morning forecast or a phone app, and don't update for the latest HRRR run or the live readings.
+
+### What has been seen before writing this
+- **All of Studies 2 and 3:** the 10:00 and 15:00 prices, the 10:00 to 12:00 trades, the NBM max temperatures, the official highs, the METAR readings from January 2024 to November 2026, and their results.
+- **Weather Edge Finder's own material:** its user guide, website, learning articles and Discord channels.
+- **Its builder's Polymarket record:** 155 markets from June 16 to July 15, 2026, −$336 on $5,481 staked (−6.1%).
+- **A format probe** (GitHub job 47415479538): station coordinates, one NBM bulletin and four HRRR fields, all from June 1, 2023, a day this study never uses.
+- **Not seen:** no HRRR forecast, no NBM 3-hourly temperature, and no price at 09:00 or 12:00 local from the study period has been downloaded.
+
+### Sample
+- The same markets as Studies 2 and 3: 55,528 daily-high markets in 25 series at 24 stations, events January 1, 2025 through November 29, 2026.
+
+### Snapshots
+- **Times:** 09:00, 12:00 and 15:00 local clock time on the event day. The user guide names these as the three times the scanner records each day.
+- **Quote:** the hourly candle that ends at the snapshot, its closing YES bid and YES ask. The 15:00 candles are Study 3's.
+
+### Readings (as in Study 3, at each snapshot)
+- **Cutoff:** reports valid at or before 5 minutes before the snapshot (08:55, 11:55, 14:55).
+- **High so far (M)** and **latest reading (C)** in the climate day, as in Study 3. C must be within 90 minutes of the cutoff, or the market is left out at that snapshot.
+
+### The two forecasts
+- **HRRR:**
+  - **Run:** the HRRR run made 2 hours before the snapshot. If it is missing an hour needed below, the run made 3 hours before, then 4, as long as it reaches the end of the climate day.
+  - **Value:** its 2 m temperature at the grid point nearest the station, in °F, one value per hour.
+  - **X:** its highest value from the snapshot time to the end of the climate day.
+  - **E:** its value at the snapshot time.
+- **NBM, standing in for the NWS forecast** (the NWS starts its forecast from NBM):
+  - **Run:** the latest NBM short-range (NBS) run issued at least 2 hours before the snapshot that has 3-hourly temperatures both at or before the snapshot time and after it.
+  - **X:** that run's max temperature for the event day (valid 00 UTC the next day, as in Studies 2 and 3).
+  - **E:** that run's temperature at the snapshot time, in a straight line between the 3-hourly values on either side.
+
+### Pace, per-city weights and bias
+- **Pace:** for each source, the source's high is F(k) = the larger of M and X + k × (C − E), where k is the pace sensitivity.
+- **Fitting:** for each station, snapshot time and source, on the 90 days before the event day:
+  - The days used are those with every input: M, a fresh C, both sources and the official high H.
+  - At least 60 such days, or the market is left out at that snapshot.
+  - For each k in {0, 0.25, 0.5, 0.75, 1}: bias b(k) = the average of F(k) − H, and error e(k) = the average of (F(k) − b(k) − H)².
+  - k is the value with the smallest e(k), the smaller k on a tie. The source's forecast is F(k) − b(k).
+- **Blend:** the two sources' forecasts, weighted by 1 ÷ e, give the centre μ.
+- **Spread σ:** the root mean square of (blend − H) over the same 90 days, using the same k, b and weights, and at least 0.5°F.
+
+### The chance (q)
+- The official high H is a whole degree and can't be below M.
+- P(H = h) is proportional to Φ((h + 0.5 − μ) ÷ σ) − Φ((h − 0.5 − μ) ÷ σ), for h from M up, scaled so the total is 1.
+- q = the sum of P(H = h) over every h for which YES wins.
+
+### Rule 6a: follow every flagged bet (attempt 11)
+- At each snapshot, for each market with a usable quote (bid above 0, ask below 1, ask above bid, spread at most 10 cents):
+  - Buy YES at the ask if q − ask − fee ≥ 0.05.
+  - Otherwise buy NO at (1 − bid) if (1 − q) − (1 − bid) − fee ≥ 0.05.
+- At most one side per market per snapshot. A market can be bet again at a later snapshot, as someone following the scanner would. Hold to settlement.
+
+### Rule 6b: the builder's own way (attempt 12)
+- As 6a, but only at 12:00 and 15:00, and only bets that cost 20 to 50 cents.
+- From the builder's posts in the Discord: "I do slightly better after 11 am in a cities local time" and "20-50c range is my sweet spot."
+
+### Fees and profit
+- As in Studies 2 and 3. Taker fee per contract: 0.07 × price × (1 − price). A win pays 1 − cost − fee, and a loss costs cost + fee.
+
+### Pass (each rule separately, all must hold)
+1. **Enough bets:** at least 300 bets on at least 60 different event days.
+2. **Average profit above zero, with a t-stat of at least:**
+   - 3.12 for 6a (attempt 11)
+   - 3.14 for 6b (attempt 12)
+
+   The t-stat is computed on daily averages, one number per event day across all cities and snapshots.
+3. **Both halves:** average profit above zero in the first half of the event days and in the second half.
+4. **Worse costs:** average profit still above zero when every cost is 1 cent worse.
+5. **Without the best city:** average profit still above zero after removing the single most profitable city.
+
+### What a result means
+- **PASS:** the rule goes to a forward watch on events after November 29, 2026. It is not a reason to trade yet, or to pay for the tool.
+- **FAIL:** the rule is rejected. It is not re-run with other snapshot times, windows, k values, edges or price ranges on this data.
+
+### Reported alongside, not part of the verdict
+- How often each band of q came true, the same for the mid price, and the Brier score of each, at each snapshot.
+- The average miss against the official high at each snapshot: HRRR alone (the larger of M and X), NBM alone (the larger of M and X), and the blend.
+- Bets by snapshot, side, city, cost band, and edge band: 5–10, 10–20 and 20+ cents. The edge bands stand in for the scanner's S, A and B grades, whose cutoffs it doesn't publish.
+- The longest losing run, and the worst drop in cumulative profit, in contracts.
+
+### Checks
+- **Before the run, on made-up data:**
+  - Hand-built cases for the HRRR run and its fallbacks, the end of the climate day in winter and summer, the NBM run choice and its interpolation, the k search, bias, weights, the spread floor, each strike type and the fee.
+  - The chances across one event's brackets add up to 1, with no weight below M.
+  - A market priced at the model's own chances: takers should lose about the fee, and nothing should pass.
+  - A market priced from a worse forecast: rule 6a should find the gap.
+- **Look-ahead checks on the real data:**
+  - Every HRRR run used was made at least 2 hours before its snapshot, and every NBM run issued at least 2 hours before.
+  - No reading after the cutoff, and no window day on or after the event day.
+  - Each candle ends at its snapshot.
+- **After the run:** every bet rebuilt by a separately written second program and compared.
+
+### Expected result, stated up front (a theory)
+- Rule 6a fails. In Studies 2 and 3 the 10:00 and 15:00 prices beat NBM and a model built from the readings, and traders and bots watch HRRR too.
+- Rule 6b fails. The builder's own Polymarket bets lost the most in this price range.
+
+### Not modelled
+- The scanner's exact formulas, its grade cutoffs, and any change made to it during 2026.
+- The NWS point forecast itself (NBM stands in for it), and GFS and ECMWF, which the website mentions.
+- Daily low markets, and Polymarket.
+- How much size the quote could fill. It uses 1 contract.
+
 ## Counting
 - Attempts in the prediction lab start at 1 with Study 1. Every later rule raises the bar: required t-stat = the normal quantile at 1 - 0.01 / attempts.
 - Every run is logged in `predict/JOURNAL.md`. Entries are never edited or deleted.

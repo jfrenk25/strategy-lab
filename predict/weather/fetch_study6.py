@@ -167,7 +167,14 @@ def _points(msg):
 
 
 def fetch_field(task):
-    """One (init, f): the 2 m temperature in F at every station's grid point, or 'missing'."""
+    """One (init, f): the 2 m temperature in F at every station's grid point, 'missing', or 'error'."""
+    try:
+        return _fetch_field(task)
+    except Exception as e:  # recorded and retried by the caller
+        return {"init": task[0], "f": task[1], "error": repr(e)[:300]}
+
+
+def _fetch_field(task):
     import pygrib
     init, f = task
     path = hrrr_path(init, f)
@@ -303,37 +310,54 @@ def plan(days, stz: dict, back: int, only=None):
 
 
 def read_done(out_path: str):
-    """(init, f) pairs already in the month's file, and those recorded as missing."""
+    """(init, f) pairs already in the month's file (values or MISSING; ERROR rows are fetched again),
+    and those recorded as missing."""
     done, missing = set(), set()
     if os.path.exists(out_path):
         with open(out_path) as f:
             for row in csv.reader(f):
-                done.add((int(row[1]), int(row[2])))
-                if row[0] == "MISSING":
-                    missing.add((int(row[1]), int(row[2])))
+                key = (int(row[1]), int(row[2]))
+                if row[0] in ("MISSING", "ERROR"):
+                    missing.add(key)
+                if row[0] != "ERROR":
+                    done.add(key)
     return done, missing
 
 
 def run_tasks(tasks, coords, workers, out_path):
-    """Every station's value for every field (the file keeps all 24 stations, whatever the time zone)."""
+    """Every station's value for every field (the file keeps all 24 stations, whatever the time zone).
+    Fields that fail with an error get one more try at the end; if that fails too, an ERROR row."""
     ctx = mp.get_context("spawn")
     n, nmiss, t0 = 0, 0, time.time()
     with open(out_path, "a", newline="") as f, ProcessPoolExecutor(max_workers=workers, mp_context=ctx,
                                                                    initializer=_worker_init, initargs=(coords,)) as ex:
         w = csv.writer(f)
-        futs = [ex.submit(fetch_field, t) for t in tasks]
-        for fu in as_completed(futs):
-            res = fu.result()
-            n += 1
-            if res.get("missing"):
-                nmiss += 1
-                w.writerow(["MISSING", res["init"], res["f"], ""])
-            else:
-                for st, v in sorted(res["t"].items()):
-                    w.writerow([st, res["init"], res["f"], v])
-            if n % 250 == 0:
-                f.flush()
-                print(f"  {n}/{len(tasks)} fields in {time.time() - t0:.0f}s", flush=True)
+        for attempt in (1, 2):
+            retry = []
+            futs = [ex.submit(fetch_field, t) for t in tasks]
+            for fu in as_completed(futs):
+                res = fu.result()
+                n += 1
+                if "error" in res:
+                    if attempt == 1:
+                        retry.append((res["init"], res["f"]))
+                    else:
+                        w.writerow(["ERROR", res["init"], res["f"], res["error"]])
+                        print("  ERROR", res["init"], res["f"], res["error"], flush=True)
+                elif res.get("missing"):
+                    nmiss += 1
+                    w.writerow(["MISSING", res["init"], res["f"], ""])
+                else:
+                    for st, v in sorted(res["t"].items()):
+                        w.writerow([st, res["init"], res["f"], v])
+                if n % 250 == 0:
+                    f.flush()
+                    print(f"  {n}/{len(tasks)} fields in {time.time() - t0:.0f}s", flush=True)
+            if not retry:
+                break
+            print(f"  {len(retry)} fields failed with an error; trying them once more", flush=True)
+            time.sleep(30)
+            tasks = retry
     print(f"  {n} fields in {time.time() - t0:.0f}s, {nmiss} missing", flush=True)
 
 
@@ -472,7 +496,7 @@ def stage_combine():
             rows = {}
             with open(os.path.join(RAW, name)) as f:
                 for row in csv.reader(f):
-                    if row[0] == "MISSING":
+                    if row[0] in ("MISSING", "ERROR"):
                         missing.add((int(row[1]), int(row[2])))
                     else:
                         rows[(row[0], int(row[1]), int(row[2]))] = row[3]

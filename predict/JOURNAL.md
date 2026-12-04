@@ -213,3 +213,12 @@ Append-only. Every rule tested is logged here with its verdict.
   - The far-strike result from 4b didn't carry over to the range markets on the same days.
   - 5b (new days, both market types) is still registered. It runs once it has 300 bets on 60 days.
 - **Count:** 9 attempts used. 5b is attempt 10 (bar 3.09). A rule after that needs 3.12.
+
+### 2026-12-04 · Study 6 registered (attempts 11 and 12)
+- **What:** the Weather Edge Finder scanner, rebuilt from its user guide (version 3) and its builder's Discord posts, written in `RULES.md` before any HRRR forecast, NBM 3-hourly temperature, or 09:00 or 12:00 price from the study period was downloaded.
+- **Why:** Jeff is deciding whether to pay $99.99 a month for it. Its builder's public Polymarket record (June 16 to July 15, 2026) was −$336 on $5,481 staked.
+- **6a (bar 3.12):** every bet the rebuilt scanner flags at 09:00, 12:00 and 15:00 local.
+- **6b (bar 3.14):** the builder's stated way: 12:00 and 15:00 only, bets costing 20 to 50 cents.
+- **Format probe first** (GitHub job 47415479538), June 1, 2023 only:
+  - HRRR's 2 m temperature is one 1.2 MB field per hour, and the nearest grid points to Midway and LAX are 1.6 km away.
+  - Iowa State's NBM bulletins come 4 times a day (01, 07, 13 and 19 UTC), with temperatures every 3 hours starting 5 hours after the run. So the NBM leg can be up to about 9 hours old at some snapshots.
