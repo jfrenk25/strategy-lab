@@ -33,8 +33,15 @@ Find out whether any mechanical trading idea survives the checks in `LAB_RULES.m
 - V1, Volrix's own trades with its fills taken as given: 19 HOLD UP on all five checks, 49 PARTLY, 37 DO NOT HOLD. All 19 are Indian index options, 17 of them selling premium on or just before expiry day. Their weak spot is fills: several clear only Rs28 to Rs93 a trade after brokerage.
 - V2, 15 Volrix price rules on the lab's markets 2010 to 2026: 0 pass. The long-only ones match buy and hold per unit of risk with smaller falls (exposure, not timing).
 - V3, the index moves behind Volrix's top "buy today, sell tomorrow" option trades, on 2010 to 2021 index futures: 0 of 2 pass. Momentum did not carry overnight; the green-day filter did not beat the plain overnight hold (study 14 stays the only pass).
-- Open: whether Jeff can trade Indian index options from the US at all (NSE IX in GIFT City has a CFTC Part 30 exemption and SEC class relief for index options; brokers and liquidity not checked), and whether to test the US version of the expiry-day strangles (SPX 0DTE), which needs intraday option prices the lab does not have.
+- Open: whether Jeff can trade Indian index options from the US at all (NSE IX in GIFT City has a CFTC Part 30 exemption and SEC class relief for index options; brokers and liquidity not checked). The US version of the expiry-day sellers (SPX 0DTE) was tested as Study 17 below.
 - Attempts now 119 (V2's fifteen rules).
+
+## Study 17: Volrix's two best expiry-day sellers on S&P 500 same-day options (2026-12-04)
+- Rule A (14:30 strangle 0.25% out, both bought back at twice the credit) and rule B (12:30 straddle, 1.8 times stop per leg), from Volrix's two best Indian expiry-day sellers, run on SPXW options that expire the same day in QuantConnect's cloud (Jeff's free account): May 16, 2022 to September 4, 2026 (QuantConnect's data ends there), fills at real bid and ask, IB fees. Rules: "Study 17" in `LAB_RULES.md`. Results: `volrix/results/study17_spx0dte.json`; journal entry of 2026-12-04.
+- Both FAIL. A: +$33 a day for one set of contracts, t 1.76 (1.96 needed), profit factor 1.19, +$35.5k in all, nearly all of it before mid-2024; 2026 to September -$10.9k. B: +$40 a day, t 1.62, profit factor 1.17, +$43.2k, every year up, but -$5 a day with costs doubled. Worst days: April 8 and 9, 2025 (-$4.9k and -$12.2k).
+- Defined-risk versions (what options prop firms usually require), seen to January 2024 only: AW t 1.01, BW lost $10.5k.
+- QuantConnect's free plan can run intraday SPX option tests: about 6 minutes for four years of minute data, at most 10,000 orders a backtest, no Object Store; results come out through the log.
+- Study 17 has its own bar (two rules); the attempt count stays 119.
 
 ## Done
 - Lab built and run on two seed ideas (both rejected). See `JOURNAL.md`.

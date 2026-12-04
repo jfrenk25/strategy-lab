@@ -12,3 +12,8 @@ read in Jeff's Chrome (no sign-in needed), packed into two files and copied into
 
 They are Volrix's published data, so they are not committed here. Part V1 needs them (`--raw DIR`); parts V2 and V3 use only lab data.
 The strategy code itself sits behind a free Volrix sign-in and was not read.
+
+## Study 17 (SPX same-day options)
+Rules: `lab/LAB_RULES.md`, section "Study 17". Code: `spx0dte_qc.py`, which runs only in QuantConnect's cloud (the lab has no option prices).
+QuantConnect printed the results to its terminal and log; they were copied by hand into `results/study17_spx0dte.json`.
+`study17_judge.py` applies the five registered checks to that file and checks that the numbers add up.

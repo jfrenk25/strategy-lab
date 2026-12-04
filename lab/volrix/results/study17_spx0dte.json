@@ -1,0 +1,63 @@
+{
+  "study": "Study 17: Volrix's two best expiry-day sellers on S&P 500 same-day options",
+  "rules": "LAB_RULES.md, section 'Study 17' (commit 5bc45cd, before any run)",
+  "code": "lab/volrix/spx0dte_qc.py (commits 5bc45cd, 7e8dcf0, cb05008, b66e1ff); the QuantConnect main.py was the same text",
+  "platform": "QuantConnect cloud, Jeff's free account, project 'Energetic Tan Goshawk' (40447681), LEAN 2.5.0.0.18310",
+  "unit": "US dollars per traded day for one set of contracts (one SPXW contract per leg, multiplier 100), after bid/ask fills and QuantConnect's Interactive Brokers fees",
+  "read_from": "QuantConnect Cloud Terminal and the backtest's Logs tab, copied by hand from screenshots on 2026-12-04",
+  "runs": [
+    {
+      "name": "declared five-day code check",
+      "algorithm_id": "ae8ce7904f96663e75a285868b325f4e",
+      "books": ["A", "B", "AW", "BW"],
+      "first_day": "2022-05-16",
+      "last_day": "2022-05-20",
+      "outcome": "traded as written after two fixes (exchange clock is Chicago time; Object Store writes refused on the free plan). Seen: -$10,615 across the four books over the five days."
+    },
+    {
+      "name": "Fat Black Horse",
+      "algorithm_id": "8f80193e4452c23712f8b1a0932f4cdd",
+      "books": ["A", "B", "AW", "BW"],
+      "first_day": "2022-05-16",
+      "stopped": "2024-01-22 13:29 New York: QuantConnect's free plan allows 10,000 orders per backtest",
+      "seconds": 232.82,
+      "data_points": 8752486,
+      "status": "partial; A and B superseded by the run below, AW and BW reported only",
+      "res": {
+        "A": {"n": 419, "mean": 62.81, "t": 2.079, "pf": 1.363, "mean_dbl": 34.99, "half1": 24970.0, "half2": 1349.0, "total": 26319.0, "worst": -4459.0, "worst_day": "2022-11-02"},
+        "B": {"n": 419, "mean": 15.67, "t": 0.481, "pf": 1.07, "mean_dbl": -37.2, "half1": 8165.0, "half2": -1601.0, "total": 6564.0, "worst": -3444.0, "worst_day": "2022-06-15"},
+        "AW": {"n": 404, "mean": 21.07, "t": 1.011, "pf": 1.134, "mean_dbl": -20.42, "half1": 11641.0, "half2": -3128.0, "total": 8513.0, "worst": -1228.0, "worst_day": "2023-05-03"},
+        "BW": {"n": 419, "mean": -25.16, "t": -1.022, "pf": 0.874, "mean_dbl": -94.13, "half1": -3100.0, "half2": -7444.0, "total": -10544.0, "worst": -1988.0, "worst_day": "2022-11-02"}
+      },
+      "years": {
+        "A": {"2022": 21543.0, "2023": 4198.0, "2024": 578.0},
+        "B": {"2022": 3453.0, "2023": 5613.0, "2024": -2502.0},
+        "AW": {"2022": 8026.0, "2023": 154.0, "2024": 333.0},
+        "BW": {"2022": -4855.0, "2023": -3222.0, "2024": -2467.0}
+      },
+      "notes": {"skipped_early_close": 3, "skipped_no_contract": 0, "skipped_strike": 0, "unfilled": 0}
+    },
+    {
+      "name": "Emotional Black Frog",
+      "algorithm_id": "426ca9da030cec30526803befaa7961d",
+      "books": ["A", "B"],
+      "first_day": "2022-05-16",
+      "last_day": "2026-09-04",
+      "end_note": "the run ended normally at 2026-09-05 01:00 algorithm time; QuantConnect's minute data stopped on 2026-09-04, not on the registered 2026-12-01",
+      "seconds": 368.54,
+      "data_points": 22203615,
+      "qc_portfolio": {"net_profit": 78642.0, "fees": 8568.0, "orders": 8568, "end_equity": 10078642.0, "start_equity": 10000000.0},
+      "status": "the judged run",
+      "res": {
+        "A": {"n": 1071, "mean": 33.13, "t": 1.759, "pf": 1.192, "mean_dbl": 11.71, "half1": 34186.0, "half2": 1300.0, "total": 35486.0, "worst": -4924.0, "worst_day": "2025-04-08", "maxdd": 18998.0, "win": 0.656, "avg_credit": 431.41, "stopped": 0.298},
+        "B": {"n": 1071, "mean": 40.3, "t": 1.618, "pf": 1.168, "mean_dbl": -5.3, "half1": 20516.0, "half2": 22640.0, "total": 43156.0, "worst": -12174.0, "worst_day": "2025-04-09", "maxdd": 16195.0, "win": 0.537, "avg_credit": 1963.6, "stopped": 0.811}
+      },
+      "years": {
+        "A": {"2022": 21543.0, "2023": 4198.0, "2024": 13253.0, "2025": 7367.0, "2026": -10875.0},
+        "B": {"2022": 3453.0, "2023": 5613.0, "2024": 18933.0, "2025": 3317.0, "2026": 11840.0}
+      },
+      "notes": {"skipped_early_close": 9, "skipped_no_contract": 0, "skipped_strike": 0, "unfilled": 0}
+    }
+  ],
+  "not_kept": "The per-day ledger was written to the backtest log (LEDGER lines) but could not be copied out of QuantConnect's results panel; it stays in Jeff's QuantConnect project."
+}
