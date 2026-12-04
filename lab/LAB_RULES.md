@@ -1212,3 +1212,45 @@ Volrix's best-returning strategies (#1, #3, #24, #28 and #26) buy an index optio
   5. Not just the market drifting. V3a: its total beats 95% of 1,000 copies with the same number of trades, the same sides and the same exit rule, each entered at a random hourly close from 11:00 to 16:00 on a random day. V3b: its nights pay more per unit of risk than the plain overnight hold from 16:00 to 10:00 on every night (mean over variance higher in at least 95% of 1,000 resamples of days).
 - Also reported, without changing a verdict: each year; each market; 0.3 and 0.7 ATR for V3a and V3a with no stop; V3b without the volume part; both on the Nasdaq future from April 21, 2021 on (`NAS100_fut_1h.csv.gz`, not adjusted, nights across a roll left out).
 - What a result means: a pass is a candidate on years it had not seen, like Study 14's overnight hold. A future is not the option Volrix bought: the option adds leverage and convexity and pays time decay, and none of that is tested here.
+
+## Study 17: Volrix's two best expiry-day sellers on S&P 500 same-day options (written December 3, 2026, before this code was run on any option prices)
+Jeff asked on December 3, 2026 to test whether the strongest Volrix group (Indian index options sold on expiry day) makes money on the S&P 500, where options expire every day and he can trade them. Code: `lab/volrix/spx0dte_qc.py`, run in QuantConnect's cloud on Jeff's free account (the lab has no option prices).
+
+### Where the rules come from
+- Volrix "NIFTY Expiry-Day 14:00 Strangle (50-Point OTM, Combined Stop at 2x Premium, 15:25 Exit)", day t-stat 6.29 on Volrix's own trades (Volrix study, part V1).
+- Volrix "SENSEX Expiry-Day Late-Entry Straddle (12:00)", 80% stop per leg, the survivor's stop moved to cost, 15:20 exit, day t-stat 4.02.
+
+### Translation to the US session (New York time)
+- India trades 09:15 to 15:30, the US cash market 09:30 to 16:00. Times keep their distance from the close: 14:00 becomes 14:30, 12:00 becomes 12:30, 15:25 becomes 15:55, 15:20 becomes 15:50.
+- "50 points out of the money" on NIFTY was 0.2% to 0.5% of the index over 2019 to 2026. Registered as 0.25%: the call at the first strike at or above the index times 1.0025, the put at the first strike at or below the index times 0.9975.
+- The options are SPXW contracts that expire the same day (one contract per leg, multiplier 100).
+
+### The two rules
+- Rule A, late strangle: at 14:30 sell the call and the put above. When the pair's mid price reaches twice the credit received, buy both back. Otherwise buy both back at 15:55.
+- Rule B, midday straddle: at 12:30 sell the call and the put at the strike nearest the index. Each leg's stop is 1.8 times its own sale price (mid). When one leg stops, the other leg's stop moves to its own sale price. Anything left is bought back at 15:50.
+
+### Data and fills
+- QuantConnect's SPX index minute bars and SPXW option minute bars, May 16, 2022 (the first week with a contract expiring every trading day) to December 1, 2026 or the last day QuantConnect has. Days that close early, and days with no SPXW contract expiring that day, are skipped.
+- A rule decides at a minute's close and its order fills at the next minute: market orders, filled at the ask when buying and the bid when selling. Stops are read on the minute's mid (average of bid and ask). Fees: QuantConnect's Interactive Brokers model.
+- Unit: the dollar P&L of each traded day for one set of contracts, after spreads and fees.
+
+### Pass (each rule on its own, all must hold)
+1. At least 100 days traded.
+2. Average day above zero, t-stat of 1.96 or more (two rules).
+3. Profit factor of 1.15 or more (by day).
+4. Average above zero with costs doubled (the fee and the distance from mid paid at every fill, counted twice).
+5. Profitable in both halves of the period (split at the middle date) and in at least 3 of the 5 calendar years 2022 to 2026.
+
+### Also reported, without changing a verdict
+- Each year, the worst day, the average credit, the share of days stopped.
+- Defined-risk versions, which futures prop firms that allow options usually require: A with a long call and put 0.50% further out; B with long wings 0.75% from the strike (an iron butterfly). Same times, stops on the short legs as above, the wings bought and sold with them.
+
+### What has been seen
+- Volrix's results on Indian options (Volrix study). No SPX option price has been read by the lab.
+- The code is checked once on the first five trading days of the period before the full run, to see that it trades as written. Those five days are part of the judged period.
+- From general knowledge: same-day S&P 500 options grew to about half of all S&P 500 option volume by 2024; whether selling them pays after costs is disputed.
+
+### What a result means
+- A pass says the idea earned money on years and a market Volrix never tested, at real bid and ask prices. It is not proof: the bar allows about one false pass in twenty, and the period is four and a half years.
+- Naked short S&P 500 options need a large margin account. FTMO and The5ers offer no options; some futures prop firms allow options on index futures, usually only with defined risk.
+- This study runs once.
