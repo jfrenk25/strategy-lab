@@ -242,3 +242,22 @@ Append-only. Every rule tested is logged here with its verdict.
 - **Sanity (inputs only):** at the snapshot, HRRR runs 0.1 to 0.3°F off the airport reading on average (1.7 to 2.0°F typical miss), and NBM about the same. Some stations have steady offsets, for example Las Vegas +4.5°F and San Francisco −4.1°F at noon. The per-city bias is meant to take these out.
 - **Made-up data:** 250 checks pass, including the two amendment cases.
 - **Next:** the one run of `study6.py`, then `study6_verify.py`.
+
+### 2026-12-04 · Study 6 result: 6a and 6b both FAIL
+- **The run:** one run of `study6.py`. `study6_verify.py` rebuilt every bet: MATCH (47,255 and 9,361 bets, totals equal; the largest chance gap was 2e-14).
+- **Funnel:** 55,528 markets × 3 snapshots = 166,584 → 160,239 with a candle → 87,537 with a usable quote → 87,412 with fresh readings, both forecasts and a 60-day window.
+- **6a, every flagged bet (attempt 11): FAIL.**
+  - 47,255 bets on 698 days: −1.39¢ per contract, t = −2.94 (bar 3.12). Average cost 33¢; −$658 on $16,249 staked, one contract each (−4.0%).
+  - It lost in both halves (−0.6¢ and −1.6¢), with costs 1¢ worse (−2.4¢), and without the best city (Atlanta, −1.5¢).
+  - It lost at every snapshot (9:00 −2.0¢, 12:00 −0.7¢, 15:00 −1.3¢), on both sides (NO −2.0¢, YES −0.8¢), and in every edge band, including edges of 20¢ or more (−0.4¢).
+- **6b, the builder's way (attempt 12): FAIL.**
+  - 9,361 bets on 694 days: −0.70¢ per contract, t = −0.53 (bar 3.14). −$65 on $3,308 staked (−2.0%).
+  - It lost in both halves, with costs 1¢ worse (−1.7¢), and without the best city (Chicago Midway, −0.9¢).
+- **Why (reported alongside, not part of the verdict):**
+  - The rebuilt forecast is good. Its average miss on the official high was 1.5°F at 9:00, 1.2°F at 12:00 and 0.8°F at 15:00, better than HRRR alone (2.2, 1.9, 1.2) or NBM alone (1.7, 1.6, 1.4).
+  - The prices were better still. Brier score, model vs mid price: 0.148 vs 0.128 at 9:00, 0.150 vs 0.129 at 12:00, 0.153 vs 0.103 at 15:00.
+  - The model was too sure on long shots. Brackets it put under 10% came true 5% of the time; the mid price's under-10% brackets came true 2.4 to 3.4%.
+  - Fitted pace sensitivity was mostly 0.25 to 0.75. HRRR's average weight was 0.54, and the average spread 1.5°F.
+- **Against the expected result written beforehand:** both failures as expected.
+- **Files:** `study6_markets.csv` and `study6_inputs.csv` are committed gzipped.
+- **Count:** 12 attempts used. The next rule's bar is 3.17.
