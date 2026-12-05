@@ -50,6 +50,13 @@ Find out whether any mechanical trading idea survives the checks in `LAB_RULES.m
 - pandas 3 reads CSV times in microseconds: never divide `asi8` by a nanosecond constant without `as_unit("ns")` first.
 - Study 18 has its own bar; the attempt count stays 119.
 
+## Study 19: the quantleak.zip formula list, 78 entries (2026-12-05)
+- Source: @Maidaboii on X linked quantleak.zip/strategies, 78 textbook formulas each with an "Ask Claude to ..." line; the page claims no backtests. Jeff asked for every entry to be compared with the lab and executed one by one, following the Claude lines exactly. Rules: "Study 19" in `LAB_RULES.md`. Plan: `quantleak/entries.md`. Write-up: `quantleak/RESULT.md`.
+- Part A: all 78 Claude lines done (`quantleak/instructions_out.txt`). Part B: 14 new triggers (`ql_*`), 2,400 ideas, 23 passed the screen, 0 confirmed. Part C: Sell in May, volatility targeting and currency carry all FAIL (t 0.28, 0.92, 0.19). Part D: COT waits on a cutoff from Jeff.
+- Against the lab: 10 entries had been tested and failed before; 34 cannot be tested here (single stocks, fundamentals, options, bonds, VIX futures, order books); 11 are sizing methods, a diagnostic or a warning; 4 are price checks with no gap after costs.
+- Worth keeping: volatility targeting halved the S&P futures drawdown (-19.5% against -34.2%) with no alpha. Theory, not tested: that may matter under a prop drawdown limit even without an edge.
+- The indicator class is now answered for every common textbook indicator on these markets. Do not add more of them.
+
 ## Done
 - Lab built and run on two seed ideas (both rejected). See `JOURNAL.md`.
 - 96 ideas tested before the lab existed. None passed.

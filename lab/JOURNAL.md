@@ -3977,3 +3977,16 @@ Attempt counter starts at 96.
 - Passed the screen: 23. Confirmed on unseen years: 0. Candidates: 0.
 - Totals under version 4: 25440 of 25440 catalogue ideas screened, 343 survivors (498 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
 - Every screened idea is in `lab/screen/log.csv`.
+
+### 2026-12-05 · Study 19 · quantleak.zip formula list (78 entries, via @Maidaboii on X) · parts A, C and D
+- Rules: "Study 19" in `LAB_RULES.md`, pushed in commit a7ab104 before any run. Entry plan: `quantleak/entries.md`. Write-up: `quantleak/RESULT.md`.
+- Part A: all 78 "Ask Claude" lines done as written, in order (`quantleak/instructions.py`, output `quantleak/instructions_out.txt`, plot `quantleak/keltner_spx.png`). Calculations only: no verdict, no attempt counted. Made-up inputs are marked; refusals kept (k for 18, weights for 45, cutoff for 76, the spread formulas for 77 and 78 quoted from the papers).
+- Part B: the 14 triggers, in the screen batch entry above: 2,400 ideas, 23 passed the screen, 0 confirmed (best confirm t 1.80 against 3.72). Median profit factor per trigger 0.90 to 0.98.
+- Part C, run once (`quantleak/studies.py`, output `quantleak/studies_result.txt`):
+  - C1 Sell in May, S&P 500 July 2010 to October 2026 (195 months): in season +1.23% a month, out +1.06%, difference +0.17 points, Welch t 0.28 (needed 2.58); futures part +0.52, CFD part -0.56. FAIL. Nasdaq -0.35 (t -0.48), Dow +0.26 (t 0.45), DAX 2021-2026 +1.19 (t 1.09). Switch rule +192% against +682% buy and hold.
+  - C2 volatility targeting, S&P 500 futures June 2010 to April 2021 (2,685 days): alpha +2.77% a year, beta 0.79, Newey-West t 0.92; Sharpe 0.91 against 0.88; average weight 1.28; max drawdown -19.5% against -34.2%; 2010-2015 alpha -1.50%, 2016-2021 +6.39%. FAIL. Nasdaq 2010-2026: alpha +3.04% (t 1.66), drawdown -22.1% against -35.4%.
+  - C3 currency carry, five CME currency futures June 2010 to April 2021: rank book +0.019% a month (+0.23% a year), t 0.19; both halves about zero; costs 0.31% in all. FAIL. Time-series version +0.029% a month, t 0.25.
+  - `quantleak/rebuild.py`, written separately (zoneinfo hour selection, scipy and statsmodels statistics, a vectorised carry book), matched every headline number.
+  - Carry inputs: most roll readings track the rate gaps of their years (Australian dollar +4.6% a year in 2010, euro and yen about -2.6% in 2019), but a few single rolls look wrong (yen +5.8%, pound -5.3%). They were used as registered.
+- Part D: COT extreme (76) not run. Its own line says the cutoff is Jeff's to choose. Gold COT history for 2023-11 to 2026-12 is saved in `quantleak/cot_gold.json` (CFTC API); a test would need a written cutoff and a longer history, as a new registration.
+- By the rules: nothing is re-run with other settings. Each part has its own bar; the attempt count stays 119.
