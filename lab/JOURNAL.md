@@ -3833,3 +3833,147 @@ Attempt counter starts at 96.
 - Checks after the run: `intraday/ema_jma_verify.py` rebuilt the 4-hour bars row by row from the raw files with zoneinfo and ran the script's logic bar by bar in Pine's order. 556 of 556 long trades on gold, Nasdaq 100, EURUSD and Bitcoin match (times, prices, R). The guard recomputed with a direct slide for every copy: 35.6%, the same.
 - Correction, written after the run: the run counted zero nights for every trade. pandas 3 reads times in microseconds and `night_index` assumed nanoseconds. Only the reported financing figures used it (`avg_nights` and `avg_day_r_after_financing` in the results file); no check did, and the quarantine was never reached. Fixed in the code, with a check that would have caught it. The corrected figures are above; the results file stays as the run wrote it.
 - By the rules: rejected on these bars. It is not re-run with other lengths, timeframes, markets, a short side or filters. The quarantine bars were not read. Study 18 has its own bar; the attempt count stays 119.
+
+### 2026-12-05 · screen survivor 476 · `ql_ema_cross_fast50_slow200.follow.with_trend.asia.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 185368b80a). No stated reason.
+- Screen years: 260 trades, profit factor 1.30, t-stat 1.93
+- Confirm years: 211 trades, profit factor 1.21, +31.0R, t-stat 1.27 (needed 3.71); markets 11 of 15; double-cost profit factor 1.14; beats 90% of random entries
+- Failed: beats 95% of random entries; t-stat >= 3.71 (bar for survivor 476)
+
+### 2026-12-05 · screen survivor 477 · `ql_ema_cross_fast50_slow200.follow.against_trend.london.stop2_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 515a53590e). No stated reason.
+- Screen years: 150 trades, profit factor 1.46, t-stat 2.15
+- Confirm years: 97 trades, profit factor 0.90, -7.5R, t-stat -0.48 (needed 3.71); markets 6 of 15; double-cost profit factor 0.80; beats 48% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.71 (bar for survivor 477)
+
+### 2026-12-05 · screen survivor 478 · `ql_keltner_m2_n20.follow.high_vol.asia.stop3_rr1.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id a0372b99e6). No stated reason.
+- Screen years: 1042 trades, profit factor 1.14, t-stat 2.04
+- Confirm years: 744 trades, profit factor 1.02, +9.1R, t-stat 0.27 (needed 3.71); markets 7 of 15; double-cost profit factor 0.96; beats 90% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.71 (bar for survivor 478)
+
+### 2026-12-05 · screen survivor 479 · `ql_mfi_hi80_lo20_n14.follow.low_vol.ny.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id f27ce4dac1). No stated reason.
+- Screen years: 1045 trades, profit factor 1.13, t-stat 1.75
+- Confirm years: 836 trades, profit factor 1.00, +1.2R, t-stat 0.03 (needed 3.71); markets 8 of 15; double-cost profit factor 0.93; beats 54% of random entries
+- Failed: profit factor >= 1.15; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.71 (bar for survivor 479)
+
+### 2026-12-05 · screen survivor 480 · `ql_mfi_hi80_lo20_n14.follow.none.asia.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 6f74b98db8). No stated reason.
+- Screen years: 2235 trades, profit factor 1.11, t-stat 2.19
+- Confirm years: 1499 trades, profit factor 0.99, -7.6R, t-stat -0.13 (needed 3.71); markets 9 of 15; double-cost profit factor 0.93; beats 55% of random entries
+- Failed: profit factor >= 1.15; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.71 (bar for survivor 480)
+
+### 2026-12-05 · screen survivor 481 · `ql_mfi_hi80_lo20_n14.follow.with_trend.asia.stop2_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 75274d9017). No stated reason.
+- Screen years: 1535 trades, profit factor 1.13, t-stat 2.19
+- Confirm years: 1007 trades, profit factor 1.05, +37.6R, t-stat 0.72 (needed 3.71); markets 7 of 15; double-cost profit factor 0.96; beats 90% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.71 (bar for survivor 481)
+
+### 2026-12-05 · screen survivor 482 · `ql_mfi_hi80_lo20_n14.follow.low_vol.asia.stop3_rr1.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 84cd0b17ab). No stated reason.
+- Screen years: 1185 trades, profit factor 1.11, t-stat 1.74
+- Confirm years: 868 trades, profit factor 1.04, +19.2R, t-stat 0.53 (needed 3.71); markets 8 of 15; double-cost profit factor 0.95; beats 87% of random entries
+- Failed: profit factor >= 1.15; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.71 (bar for survivor 482)
+
+### 2026-12-05 · screen survivor 483 · `ql_mfi_hi80_lo20_n14.follow.with_trend.asia.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id b508531488). No stated reason.
+- Screen years: 1373 trades, profit factor 1.21, t-stat 3.27
+- Confirm years: 907 trades, profit factor 1.06, +41.4R, t-stat 0.85 (needed 3.71); markets 9 of 15; double-cost profit factor 1.00; beats 74% of random entries
+- Failed: profit factor >= 1.15; beats 95% of random entries; t-stat >= 3.71 (bar for survivor 483)
+
+### 2026-12-05 · screen survivor 484 · `ql_mfi_hi80_lo20_n14.follow.low_vol.asia.stop2_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id c0967e6ab9). No stated reason.
+- Screen years: 1198 trades, profit factor 1.13, t-stat 1.88
+- Confirm years: 876 trades, profit factor 0.99, -4.4R, t-stat -0.09 (needed 3.71); markets 7 of 15; double-cost profit factor 0.89; beats 71% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.71 (bar for survivor 484)
+
+### 2026-12-05 · screen survivor 485 · `ql_mfi_hi80_lo20_n14.follow.low_vol.asia.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 4af134d812). No stated reason.
+- Screen years: 1131 trades, profit factor 1.15, t-stat 2.10
+- Confirm years: 833 trades, profit factor 0.96, -26.9R, t-stat -0.59 (needed 3.71); markets 8 of 15; double-cost profit factor 0.89; beats 30% of random entries
+- Failed: profit factor >= 1.15; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.71 (bar for survivor 485)
+
+### 2026-12-05 · screen survivor 486 · `ql_mfi_hi80_lo20_n14.follow.with_trend.asia.stop3_rr1.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id c8b41bedbe). No stated reason.
+- Screen years: 1498 trades, profit factor 1.16, t-stat 2.87
+- Confirm years: 986 trades, profit factor 1.04, +24.3R, t-stat 0.62 (needed 3.71); markets 8 of 15; double-cost profit factor 0.97; beats 85% of random entries
+- Failed: profit factor >= 1.15; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.71 (bar for survivor 486)
+
+### 2026-12-05 · screen survivor 487 · `ql_psar_cap0.2_start0.02_step0.02.follow.high_vol.ny.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 04b0efdaaf). No stated reason.
+- Screen years: 2891 trades, profit factor 1.11, t-stat 2.41
+- Confirm years: 2106 trades, profit factor 0.87, -177.8R, t-stat -2.85 (needed 3.71); markets 3 of 15; double-cost profit factor 0.82; beats 5% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.71 (bar for survivor 487)
+
+### 2026-12-05 · screen survivor 488 · `ql_renko_k3_n14.follow.with_trend.any.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id fb869ddd6d). No stated reason.
+- Screen years: 1063 trades, profit factor 1.20, t-stat 2.73
+- Confirm years: 762 trades, profit factor 1.08, +44.2R, t-stat 0.98 (needed 3.71); markets 8 of 15; double-cost profit factor 1.02; beats 91% of random entries
+- Failed: profit factor >= 1.15; beats 95% of random entries; t-stat >= 3.71 (bar for survivor 488)
+
+### 2026-12-05 · screen survivor 489 · `ql_renko_k3_n14.follow.high_vol.ny.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 4b43ab77b8). No stated reason.
+- Screen years: 363 trades, profit factor 1.22, t-stat 1.73
+- Confirm years: 238 trades, profit factor 1.14, +23.6R, t-stat 0.91 (needed 3.71); markets 10 of 15; double-cost profit factor 1.09; beats 93% of random entries
+- Failed: profit factor >= 1.15; beats 95% of random entries; t-stat >= 3.71 (bar for survivor 489)
+
+### 2026-12-05 · screen survivor 490 · `ql_renko_k3_n14.follow.with_trend.ny.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 9f3c6f4226). No stated reason.
+- Screen years: 389 trades, profit factor 1.36, t-stat 2.77
+- Confirm years: 249 trades, profit factor 1.09, +16.8R, t-stat 0.64 (needed 3.71); markets 9 of 15; double-cost profit factor 1.03; beats 81% of random entries
+- Failed: profit factor >= 1.15; beats 95% of random entries; t-stat >= 3.71 (bar for survivor 490)
+
+### 2026-12-05 · screen survivor 491 · `ql_renko_k3_n14.fade.high_vol.london.stop3_rr1.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 7fc93ccf43). No stated reason.
+- Screen years: 278 trades, profit factor 1.24, t-stat 1.74
+- Confirm years: 188 trades, profit factor 0.85, -18.3R, t-stat -0.99 (needed 3.71); markets 6 of 15; double-cost profit factor 0.80; beats 24% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.71 (bar for survivor 491)
+
+### 2026-12-05 · screen survivor 492 · `ql_renko_k3_n14.follow.with_trend.london.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 57b3423fa2). No stated reason.
+- Screen years: 262 trades, profit factor 1.29, t-stat 1.89
+- Confirm years: 209 trades, profit factor 1.00, +0.4R, t-stat 0.02 (needed 3.71); markets 10 of 15; double-cost profit factor 0.94; beats 51% of random entries
+- Failed: profit factor >= 1.15; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.71 (bar for survivor 492)
+
+### 2026-12-05 · screen survivor 493 · `ql_renko_k3_n14.follow.none.ny.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id f8930f407c). No stated reason.
+- Screen years: 644 trades, profit factor 1.17, t-stat 1.79
+- Confirm years: 424 trades, profit factor 1.21, +62.2R, t-stat 1.80 (needed 3.72); markets 10 of 15; double-cost profit factor 1.14; beats 99% of random entries
+- Failed: t-stat >= 3.72 (bar for survivor 493)
+
+### 2026-12-05 · screen survivor 494 · `ql_rsi14_hi70_lo30_n14.follow.low_vol.ny.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 48f9496ead). No stated reason.
+- Screen years: 1331 trades, profit factor 1.14, t-stat 2.16
+- Confirm years: 938 trades, profit factor 1.04, +26.1R, t-stat 0.53 (needed 3.72); markets 8 of 15; double-cost profit factor 0.97; beats 64% of random entries
+- Failed: profit factor >= 1.15; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.72 (bar for survivor 494)
+
+### 2026-12-05 · screen survivor 495 · `ql_sma_cross_fast50_slow200.follow.against_trend.london.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 05e8401c8c). No stated reason.
+- Screen years: 197 trades, profit factor 1.31, t-stat 1.75
+- Confirm years: 136 trades, profit factor 1.40, +35.2R, t-stat 1.78 (needed 3.72); markets 10 of 15; double-cost profit factor 1.30; beats 98% of random entries
+- Failed: t-stat >= 3.72 (bar for survivor 495)
+
+### 2026-12-05 · screen survivor 496 · `ql_sma_cross_fast50_slow200.follow.none.london.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 9b0bfffc10). No stated reason.
+- Screen years: 455 trades, profit factor 1.20, t-stat 1.75
+- Confirm years: 309 trades, profit factor 0.99, -1.5R, t-stat -0.05 (needed 3.72); markets 8 of 15; double-cost profit factor 0.93; beats 58% of random entries
+- Failed: profit factor >= 1.15; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.72 (bar for survivor 496)
+
+### 2026-12-05 · screen survivor 497 · `ql_sma_cross_fast50_slow200.fade.with_trend.ny.stop2_rr1.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id ea7b2fd94a). No stated reason.
+- Screen years: 259 trades, profit factor 1.23, t-stat 1.65
+- Confirm years: 178 trades, profit factor 0.80, -24.6R, t-stat -1.51 (needed 3.72); markets 7 of 15; double-cost profit factor 0.72; beats 22% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.72 (bar for survivor 497)
+
+### 2026-12-05 · screen survivor 498 · `ql_sma_cross_fast50_slow200.fade.with_trend.ny.stop3_rr1.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 29a497893e). No stated reason.
+- Screen years: 256 trades, profit factor 1.25, t-stat 1.77
+- Confirm years: 177 trades, profit factor 0.90, -10.8R, t-stat -0.65 (needed 3.72); markets 5 of 15; double-cost profit factor 0.84; beats 39% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.72 (bar for survivor 498)
+
+### 2026-12-05 · screen batch · 2400 ideas
+- New triggers registered: ql_adx_donchian, ql_bollinger, ql_cci, ql_ema_cross, ql_heikin_ashi, ql_ichimoku, ql_keltner, ql_macd, ql_mfi, ql_psar, ql_renko, ql_rsi14, ql_sma_cross, ql_williams_r.
+- Passed the screen: 23. Confirmed on unseen years: 0. Candidates: 0.
+- Totals under version 4: 25440 of 25440 catalogue ideas screened, 343 survivors (498 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
+- Every screened idea is in `lab/screen/log.csv`.

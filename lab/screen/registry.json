@@ -1456,5 +1456,222 @@
   ],
   "timed": false,
   "universe": "fifteen"
+ },
+ {
+  "name": "ql_adx_donchian",
+  "hash": "76ce3ef3c6ab",
+  "added": "2026-12-05",
+  "source": "quantleak.zip/strategies entries 24 (Donchian breakout) and 27 (ADX trend filter), citing Wikipedia; 20-bar channel, ADX(14) at or above 25",
+  "summary": "+1 on the first close above the high of the previous 20 bars while ADX(14) is at or above 25; -1 on the first close below their low under the same gate.",
+  "variants": [
+   {
+    "n": 20,
+    "adx": 14,
+    "level": 25
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
+ },
+ {
+  "name": "ql_bollinger",
+  "hash": "723eb24b79c7",
+  "added": "2026-12-05",
+  "source": "quantleak.zip/strategies entry 31 (Bollinger bands), citing Wikipedia 'Bollinger Bands'; SMA 20, 2 standard deviations",
+  "summary": "+1 on the first close above SMA(20) plus 2 standard deviations of the last 20 closes; -1 on the first close below SMA(20) minus 2 standard deviations.",
+  "variants": [
+   {
+    "n": 20,
+    "k": 2
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
+ },
+ {
+  "name": "ql_cci",
+  "hash": "fcb7bdbaf503",
+  "added": "2026-12-05",
+  "source": "quantleak.zip/strategies entry 33 (Commodity channel index), citing Wikipedia; n = 20, Lambert's 0.015, level 100",
+  "summary": "+1 on the first bar where CCI(20) is above +100; -1 on the first bar where it is below -100.",
+  "variants": [
+   {
+    "n": 20,
+    "level": 100
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
+ },
+ {
+  "name": "ql_ema_cross",
+  "hash": "c43473da775d",
+  "added": "2026-12-05",
+  "source": "quantleak.zip/strategies entry 22 (Exponential-average cross), citing Wikipedia 'Exponential smoothing'; 50 and 200 bars as in entry 21",
+  "summary": "+1 when the 50-bar EMA of closes crosses above the 200-bar EMA; -1 when it crosses below.",
+  "variants": [
+   {
+    "fast": 50,
+    "slow": 200
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
+ },
+ {
+  "name": "ql_heikin_ashi",
+  "hash": "bb9365628b92",
+  "added": "2026-12-05",
+  "source": "quantleak.zip/strategies entry 07 (Heikin-Ashi trend), citing Wikipedia 'Candlestick chart'",
+  "summary": "+1 on the first bar whose Heikin-Ashi close is above its Heikin-Ashi open after one that was not; -1 on the first bar whose HA close is below its HA open after one that was not.",
+  "variants": [
+   {}
+  ],
+  "timed": false,
+  "universe": "fifteen"
+ },
+ {
+  "name": "ql_ichimoku",
+  "hash": "1ff2b33b0353",
+  "added": "2026-12-05",
+  "source": "quantleak.zip/strategies entry 01 (Ichimoku cloud), citing Wikipedia 'Ichimoku Kinko Hyo'; Hosoda's defaults 9, 26, 52",
+  "summary": "+1 on the first bar where the close is above both cloud spans (plotted 26 bars ahead) and Tenkan (9) is above Kijun (26); -1 on the first bar where the close is below both spans and Tenkan is below Kijun.",
+  "variants": [
+   {
+    "t": 9,
+    "k": 26,
+    "s": 52
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
+ },
+ {
+  "name": "ql_keltner",
+  "hash": "14a1e46a285f",
+  "added": "2026-12-05",
+  "source": "quantleak.zip/strategies entry 28 (Keltner breakout), citing Wikipedia 'Keltner channel'; EMA 20, 2 x ATR(20)",
+  "summary": "+1 on the first close above EMA(20) plus 2 average true ranges (20 bars, Wilder); -1 on the first close below EMA(20) minus 2 ATR.",
+  "variants": [
+   {
+    "n": 20,
+    "m": 2
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
+ },
+ {
+  "name": "ql_macd",
+  "hash": "5da776c007e6",
+  "added": "2026-12-05",
+  "source": "quantleak.zip/strategies entry 23 (MACD cross), citing Wikipedia 'MACD'; 12, 26, 9",
+  "summary": "+1 when MACD (EMA 12 minus EMA 26) crosses above its 9-bar EMA signal line; -1 when it crosses below.",
+  "variants": [
+   {
+    "fast": 12,
+    "slow": 26,
+    "sig": 9
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
+ },
+ {
+  "name": "ql_mfi",
+  "hash": "94239a33fd09",
+  "added": "2026-12-05",
+  "source": "quantleak.zip/strategies entry 04 (Money flow index), citing Wikipedia 'Money flow index'; n = 14, bands 80 and 20 from the cited source",
+  "summary": "+1 on the first bar where the 14-bar money flow index is at or above 80; -1 on the first bar where it is at or below 20.",
+  "variants": [
+   {
+    "n": 14,
+    "hi": 80,
+    "lo": 20
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
+ },
+ {
+  "name": "ql_psar",
+  "hash": "e121eabdff27",
+  "added": "2026-12-05",
+  "source": "quantleak.zip/strategies entry 26 (Parabolic SAR), citing Wikipedia 'Parabolic SAR'; Wilder's 0.02 step, 0.20 cap",
+  "summary": "+1 on the bar whose high trades through a falling Parabolic SAR (flip to long); -1 on the bar whose low trades through a rising SAR (flip to short).",
+  "variants": [
+   {
+    "start": 0.02,
+    "step": 0.02,
+    "cap": 0.2
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
+ },
+ {
+  "name": "ql_renko",
+  "hash": "08fb6275e5c9",
+  "added": "2026-12-05",
+  "source": "quantleak.zip/strategies entry 08 (Renko bricks), citing Wikipedia 'Renko chart'; box = k x ATR(14) is our stated choice",
+  "summary": "+1 on the bar where a two-box reversal prints the first up brick after down bricks (box k x 14-bar ATR, close-based bricks); -1 on the bar where the first down brick prints after up bricks.",
+  "variants": [
+   {
+    "n": 14,
+    "k": 1
+   },
+   {
+    "n": 14,
+    "k": 3
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
+ },
+ {
+  "name": "ql_rsi14",
+  "hash": "b28b8cfd4e47",
+  "added": "2026-12-05",
+  "source": "quantleak.zip/strategies entry 30 (RSI extremes), citing Wikipedia 'Relative strength index'; Wilder RSI(14), bands 70 and 30",
+  "summary": "+1 on the first bar where Wilder's RSI(14) is at or above 70; -1 on the first bar where it is at or below 30.",
+  "variants": [
+   {
+    "n": 14,
+    "hi": 70,
+    "lo": 30
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
+ },
+ {
+  "name": "ql_sma_cross",
+  "hash": "b71c7fab43cc",
+  "added": "2026-12-05",
+  "source": "quantleak.zip/strategies entry 21 (Moving-average cross), citing Wikipedia 'Moving average'; 50 and 200 bars",
+  "summary": "+1 when the 50-bar simple average of closes crosses above the 200-bar one; -1 when it crosses below.",
+  "variants": [
+   {
+    "fast": 50,
+    "slow": 200
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
+ },
+ {
+  "name": "ql_williams_r",
+  "hash": "ffd86d8ca33f",
+  "added": "2026-12-05",
+  "source": "quantleak.zip/strategies entries 02 (Williams %R) and 32 (stochastic %K), citing Wikipedia; n = 14, bands -20 and -80",
+  "summary": "+1 on the first bar where Williams %R(14) is at or above -20 (close near the top of its 14-bar range); -1 on the first bar where it is at or below -80.",
+  "variants": [
+   {
+    "n": 14,
+    "band": 20
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
  }
 ]
