@@ -1322,3 +1322,57 @@ If all seven hold: one run on the quarantine bars, from April 21, 2026 to the en
 - This study runs once.
 - Markets move together and trades overlap. Both make the t-stat a little lenient.
 - Not modelled in the verdict: overnight financing and weekend gaps in the spread.
+
+## Study 19: the quantleak.zip formula list, 78 entries (written December 5, 2026, before any new rule was run on lab data)
+Jeff sent an X post by @Maidaboii (December 4, 2026, "no more paying for trading strategies") that links quantleak.zip/strategies, "Every free trading strategy formula on the internet (78)". He asked for every entry to be reviewed, compared with the lab and executed one by one, following each entry's "Ask Claude to ..." line exactly. The entry-by-entry plan is in `lab/quantleak/entries.md`. Code and results go in `lab/quantleak/`.
+
+### Where the rules come from
+- The page lists 78 textbook formulas (14 trend, 13 mean reversion, 16 factor, 14 options, 12 portfolio, 4 execution, 2 crypto, 3 calendar), each with a public source (mostly Wikipedia, some papers) and one "Ask Claude to ..." line. It says: "No backtest results are claimed here" and "A formula is a definition, not a forecast."
+- The page was read in full on December 5, 2026 in Jeff's Chrome (the details are hidden from plain page fetches).
+
+### What has been seen
+- The page. The lab's earlier results for the classes listed in `entries.md`.
+- On lab data, for the new rules below: only a code check. Each new trigger was run on 20,000 gold 1-hour bars from April 21, 2021 and its events compared with the `ta` Python library's version of the same indicator (event counts and agreement only; no return, trade or profit figure was computed). Parabolic SAR agreed on 69% of events because `ta` checks the flip before applying Wilder's rule that the SAR may not enter the two previous bars' range; the lab's code applies the rule first, as Wilder wrote it. Renko agreed 100% once both used the same ATR start.
+- No statistic of the three studies below (C1 to C3) has been computed. General knowledge only: US stocks rose a great deal over 2010 to 2026, the dollar rose in 2014 and 2015, the yen fell from 2021 to 2024.
+
+### Part A: the "Ask Claude" lines (all 78)
+- Each line is done as written, in entry order, with the lab's own prices where the line allows ("a series", "one futures series", "a table you provide"). Where the lab has no data (options, single stocks, bonds), the inputs are made up and labelled as such, or read from a public page and cited.
+- Where a line says to refuse something (to pick k, a cutoff or z-score weights, or to invent a spread formula), the refusal is kept.
+- These are calculations. They get no verdict and add no attempt.
+
+### Part B: fourteen new screen triggers
+- Files `triggers/ql_*.py`: `ql_ichimoku` (01), `ql_williams_r` (02 and 32, the same number), `ql_mfi` (04), `ql_heikin_ashi` (07), `ql_renko` (08, two box sizes), `ql_sma_cross` (21, 50 and 200 bars), `ql_ema_cross` (22), `ql_macd` (23), `ql_psar` (26), `ql_adx_donchian` (24 with 27's gate), `ql_keltner` (28), `ql_rsi14` (30), `ql_bollinger` (31), `ql_cci` (33). Each file states its formula, source and our choices.
+- Judged by "Screen and confirm" unchanged: screen years April 21, 2021 to April 20, 2024; one confirm run per survivor on April 21, 2024 to April 20, 2026 against the rising survivor bar. Nothing new is added to those rules.
+- Left out as repeats of registered triggers or ideas: 03 (`obv_divergence`), 06 (`pivot_support_resistance`), 24 alone (built-in `breakout`), 25 (`supertrend_flip`). Left out with no trigger: 05 Fibonacci (the page itself says the swing choice changes every level; no single definition, as on November 24, 2026).
+- These triggers belong to a class the lab's notes call dead. They are added because Jeff asked for every entry to be run.
+
+### Part C: three one-time studies
+Daily close for every market below: the close of the 1-hour bar that starts at 15:00 New York time (ends 16:00). A day without that bar is skipped. Costs: each change in position weight pays twice the per-side cost in `costs.py` (the position-mode rule).
+
+C1, Sell in May (entry 70).
+- S&P 500: ratio-adjusted futures (`data_fut/SPX500_fut_1h_long_adj.csv.gz`) to March 2021, then the CFD (`data_new/SPX500_1h.csv.gz`) from May 2021. April 2021 (the join) and November 2026 (incomplete) are dropped. Monthly return: last daily close of the month to the last daily close of the next month. Months July 2010 to October 2026.
+- In season: November to April. Out of season: May to October (the page's switch dates).
+- Pass (all must hold): mean in-season month minus mean out-of-season month above zero, Welch t-stat 2.58 or more; the difference above zero in both data parts (futures months and CFD months).
+- Also reported: the same for Nasdaq 100 and Dow (futures, then CFD) and the DAX (CFD only, May 2021 on); the switch rule (index in season, cash out of season) against buy and hold, net of two trades a year.
+
+C2, volatility targeting (entry 51, Moreira and Muir).
+- S&P 500 ratio-adjusted futures, daily returns June 2010 to April 20, 2021. Futures returns are excess returns, so no financing is added.
+- Weight for the next day, set at the close: w = min(2, 0.15 / s), where s is the standard deviation of the last 21 daily returns times the square root of 252. Target 15% a year and cap 2 are our choices, fixed now. The unmanaged book holds w = 1.
+- Test (theirs): regress the managed daily return on the unmanaged one; alpha with a Newey-West t-stat (10 lags).
+- Pass (all must hold): alpha above zero with t 2.58 or more after costs; managed Sharpe ratio above unmanaged; alpha above zero at double cost; alpha above zero in 2010 to 2015 and in 2016 to 2021.
+- Also reported: the same on Nasdaq 100 futures June 2010 to November 2026 (the Databento file from April 2021, returns across a contract change dropped); average weight, largest drawdown and Sharpe of both books.
+
+C3, currency carry (entry 47, Koijen, Moskowitz, Pedersen and Vrugt).
+- Five CME currency futures, all quoted in dollars per unit of foreign currency: euro, pound, Australian dollar, yen, Canadian dollar (`data_fut/<M>_fut_1h_long.csv.gz` and `_long_adj.csv.gz`), June 2010 to April 20, 2021.
+- Carry, the paper's C = (S - F) / F with the expiring contract standing in for S: at each roll, C = (old contract / new contract) - 1, both closes from the last hour both traded (the import tool's own roll factor, recovered as the change in adjusted / as-traded price). Positive C pays a holder of the foreign currency. It is known at the roll and used from the next daily close until that currency's next roll.
+- Rule (the page's: rank by carry, long high, short low): each day, rank the five by their latest carry; long the two highest, short the two lowest, the middle one flat. Leg size 1 / (standard deviation of its last 60 daily returns), scaled so the absolute weights add to 1; sizes are reset on the first daily close of each month and whenever the longs or shorts change.
+- Daily P&L from ratio-adjusted futures returns. Costs on weight changes only, at the FX rate in `costs.py` (as for a CFD, which has no roll).
+- Pass (all must hold): monthly book return above zero with a t-stat of 2.58 or more (months July 2010 to March 2021); above zero in July 2010 to December 2015 and in January 2016 to March 2021; above zero at double cost.
+- Also reported: each currency's average carry; a time-series version (each currency long if its carry is above zero, short if below, same sizing).
+
+### Part D: not registered
+- 76, COT extreme: needs CFTC positioning data the lab does not hold, and the entry's own line says Claude must not pick the cutoff percentile. It runs only after Jeff writes a cutoff down, as a new registration.
+
+### What a result means
+- Part B: as for any trigger. Part C: PASS means one more look on bars not yet read for that rule (C1 and C2: none left for the S&P before 2010 in the lab, so a pass goes to Jeff as a finding, not to the book; C3: the lab's FX CFD bars from April 2021, with rates read from central banks, as a new registration). FAIL: not re-run with other settings.
+- Each part runs once. The 2010 to 2021 futures stay unseen for every other rule.
