@@ -1,0 +1,22 @@
+=== C1 Sell in May: monthly returns, in season Nov-Apr vs out of season May-Oct
+SPX500: 195 months (95 in, 100 out); in +1.23%/mo, out +1.06%/mo, diff +0.17 pts, Welch t 0.28; futures part diff +0.52 (129 mo), CFD part diff -0.56 (66 mo); switch +192% vs buy and hold +682%
+NAS100: 195 months (95 in, 100 out); in +1.36%/mo, out +1.72%/mo, diff -0.35 pts, Welch t -0.48; futures part diff -0.11 (129 mo), CFD part diff -0.90 (66 mo); switch +221% vs buy and hold +1460%
+USA30: 195 months (95 in, 100 out); in +1.14%/mo, out +0.88%/mo, diff +0.26 pts, Welch t 0.45; futures part diff +0.63 (129 mo), CFD part diff -0.52 (66 mo); switch +168% vs buy and hold +503%
+DEU30: 66 months (30 in, 36 out); in +1.55%/mo, out +0.36%/mo, diff +1.19 pts, Welch t 1.09; CFD part diff +1.19 (66 mo); switch +53% vs buy and hold +70%
+C1 verdict (S&P 500): FAIL  [diff>0 True, t>=2.58 False, futures part>0 True, CFD part>0 False]
+
+=== C2 volatility targeting: w = min(2, 15% / 21-day vol), S&P 500 futures June 2010 to April 20, 2021
+S&P 500: 2685 days; alpha +2.77%/yr, beta 0.79, Newey-West t 0.92; Sharpe managed 0.91 vs unmanaged 0.88; average weight 1.28; max drawdown -19.5% vs -34.2%
+  double cost alpha +2.67%/yr (t 0.88); 2010-2015 alpha -1.50% (t -0.62); 2016-2021 alpha +6.39% (t 1.33)
+C2 verdict (S&P 500): FAIL
+Nasdaq 100 (also reported, June 2010 to Nov 2026): 4060 days; alpha +3.04%/yr, NW t 1.66; Sharpe 0.95 vs 0.86; avg weight 0.99; max drawdown -22.1% vs -35.4%
+
+=== C3 currency carry: five CME currency futures, June 2010 to April 20, 2021
+  euro               rolls  44, average carry -1.24%/yr (min -3.25, max +1.09)
+  pound              rolls  44, average carry -0.58%/yr (min -5.31, max +0.79)
+  Australian dollar  rolls  44, average carry +1.35%/yr (min -1.24, max +5.31)
+  yen                rolls  44, average carry -1.12%/yr (min -3.54, max +5.77)
+  Canadian dollar    rolls  44, average carry +0.12%/yr (min -0.95, max +1.91)
+Rank book (long top 2, short bottom 2): 129 months, average +0.019%/mo (+0.23%/yr), t 0.19; 2010-2015 +0.020%/mo (t 0.13), 2016-2021 +0.019%/mo (t 0.14); double cost +0.017%/mo; costs 0.31% in all; Sharpe 0.06
+C3 verdict: FAIL
+Time-series version (also reported): average +0.029%/mo, t 0.25, Sharpe 0.07
