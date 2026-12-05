@@ -1254,3 +1254,71 @@ Jeff asked on December 3, 2026 to test whether the strongest Volrix group (India
 - A pass says the idea earned money on years and a market Volrix never tested, at real bid and ask prices. It is not proof: the bar allows about one false pass in twenty, and the period is four and a half years.
 - Naked short S&P 500 options need a large margin account. FTMO and The5ers offer no options; some futures prop firms allow options on index futures, usually only with defined risk.
 - This study runs once.
+
+## Study 18: the "EMA 8-13-21 + JMA 55" crossover indicator on 4-hour bars (written December 4, 2026, before this rule was run on any lab data)
+One rule from one outside source, at its default settings, on the lab's fifteen markets. Code: `lab/intraday/ema_jma.py`. Data: the lab's 1-hour files, built into 4-hour bars.
+
+### Where the rule comes from
+- An X post by @barbaros1543 ("Osman_16") on December 4, 2026, linking a free open-source TradingView indicator, "EMA 8-13-21 + JMA 55 KESİŞİM AL/SAT" by osmnbayram (Osman Bayram), published the same day (tradingview.com/script/MbJmnHQ9). It is tagged for Turkish stocks (#BIST). Jeff asked for it to be screened on December 4, 2026.
+- The post and the script page give no backtest, win rate or profit figure. Both say it is not investment advice. The page's sample chart is a Turkish stock on 4-hour bars.
+- The script is 125 lines of Pine Script v6 and was read in full. The lab's code is written from the rules below, not copied.
+
+### What has been seen
+- The script's code and description, and the sample chart on its page.
+- On lab data: nothing for this rule. Before these rules were written, the session read only the first and last rows of four 1-hour files (each ends on November 20, 2026 at 05:00 UTC).
+- Related lab results: every moving-average trend rule tested so far has failed. Volrix study part V2: EWMAC 16/64, the golden cross, the 250-day average, daily Supertrend and others, all REJECT on the timing baseline. The MA slope + ATR trail study (Trading Lab, November 25, 2026): FAIL on its timing guard (it beat 63% of slid copies), and its mirror sell side lost. The EMA13 touch study (November 25, 2026): FAIL, costs larger than the edge. Main track: `valeyre_ema_trend` REJECT. The prior is that this rule fails too.
+
+### The rule (the script's defaults)
+Every decision is made at the close of a 4-hour bar.
+- Lines: the EMA of the close over 8, 13 and 21 bars (TradingView's `ta.ema`: weight 2 / (N + 1), seeded with the simple average of the first N closes), and the script's Jurik-style average of the close over 55 bars, phase 50, power 1:
+  - beta = 0.45 x 54 / (0.45 x 54 + 2), alpha = beta (power 1), phase ratio = 50 / 100 + 1.5 = 2.0. Four running values start at 0 on the first bar.
+  - On each bar: j0 = (1 - alpha) close + alpha j0; j1 = (close - j0)(1 - beta) + beta j1; j2 = (j0 + 2.0 j1 - JMA)(1 - alpha)^2 + alpha^2 j2; JMA = JMA + j2.
+- Buy condition ("AL"): EMA8 above EMA13, EMA13 above EMA21, and EMA8 above the JMA. The buy edge is the first bar on which all three hold after a bar on which they did not.
+- Sell condition ("SAT"): EMA8, EMA13 or EMA21 crosses below the JMA on this bar (below it now, at or above it on the bar before).
+- State, as the script keeps it, starting at none: if the buy edge fires and the state is not "bought", a buy signal, and the state becomes "bought". Otherwise, if the sell condition holds and the state is not "sold", a sell signal, and the state becomes "sold". So signals alternate.
+- Trade: long from the open of the bar after a buy signal to the open of the bar after the next sell signal. No stop, no target, no cooldown: the script has none.
+- Long only. The script is made for Turkish stocks and its sell label means sell. The mirror short is reported only.
+
+### Where the lab's version differs from the script on a TradingView chart
+Fixed before any result was computed.
+- Markets: the lab's fifteen. The lab holds no Turkish stocks.
+- 4-hour bars are built from the 1-hour files in New York time, starting at 17:00, 21:00, 1:00, 5:00, 9:00 and 13:00, as in study 6. A block with at least one hourly bar is a bar. TradingView's own 4-hour bars can start at other hours (crypto at midnight UTC).
+- The averages start on the first bar from April 21, 2021. On TradingView they start at the first bar of the chart's history. A market's signals count after its first 300 bars. Tested on made-up prices, a JMA started late is then within 0.00002% of price of one started 2,500 bars earlier.
+- Fills at the next bar's open, as everywhere in the lab. The script's labels show the signal bar's close.
+- Costs from `costs.py` (rules version 4): the per-side cost on entry and on exit. There is no stop, so no stop slippage. The double-cost check doubles it.
+- A trade still open on the last bar before April 21, 2026 is closed at that bar's close and counted. The number of such trades is reported.
+
+### Counting
+- Each trade's result is in R after costs. 1R is the 14-bar average true range (TradingView's `ta.atr`, Wilder's) of the 4-hour bars at the signal bar.
+- One number per day: the average R of the trades entered that day (New York date of the entry), across markets. Statistics are on those daily numbers unless stated.
+- Period: signals after each market's first 300 bars from April 21, 2021, to the last bar before April 21, 2026. Bars from April 21, 2026 on are the quarantine and are not read.
+
+### Pass (all must hold)
+1. At least 150 entry days.
+2. Average above zero, with a t-stat of 2.58 or more.
+3. Profit factor of 1.15 or more (by trade).
+4. Average above zero at double cost.
+5. Average trade above zero on at least 8 of the 15 markets.
+6. A positive total in at least 4 of the 6 calendar years 2021 to 2026.
+7. Timing guard. For each market, take the 4-hour bars on which the rule was long and the market's open-to-open move over each, in units of that market's own standard deviation of 4-hour moves over the period. Slide every market's holding pattern forward by the same share of its own bar count, at least 120 bars (20 days of six bars) and wrapping at the end, 1,000 times. The real total must beat 95% of the slid copies. Costs are the same for every copy and are left out. This asks whether the rule's timing adds anything beyond being long markets that rose.
+
+If all seven hold: one run on the quarantine bars, from April 21, 2026 to the end of the files. It needs 20 or more trades and a profit factor above 1.0. Then the forward watch.
+
+### Also reported, without changing the verdict
+- The mirror short (short at a sell signal, cover at the open after the next buy signal) and both sides together, with the same checks.
+- The same long rule on 1-hour bars and on daily bars (days from 17:00 New York with at least six hourly bars), with the same counting and checks (the slide is at least 20 days of bars). Daily signals then count from about mid-2022.
+- Each market alone: trades, average R, the rule's total in % of price and the market's own change over the period.
+- Each year, win rate, bars held, time in the market, and the average after an assumed 0.02% of price a night in financing.
+
+### Checks before the run
+- Hand-built bars: the buy edge fires once, on the bar the condition completes; a sell from any of the three averages; the state machine as the script writes it, including a bar with both a buy edge and a sell condition; fills at the next open; a trade closed at the end; the cost and R arithmetic.
+- The fast averages against bar-by-bar copies of the script's formulas; the 4-hour blocks across daylight-saving changes; the fast slide against a direct one.
+- A look-ahead check: trades from a cut-off copy of made-up data must match the full run up to the cut.
+- Made-up prices with no edge: the average should be near zero and the guard should rarely pass. Made-up prices that only drift up: the long rule should make money and the guard should still rarely pass. Made-up prices with planted trends: the guard should pass.
+
+### What a result means
+- PASS: one quarantine run, then the forward watch. A pass is not proof. A challenge test would be a separate study.
+- FAIL: the rule is rejected on these bars. It is not re-run with other lengths, timeframes, markets, a short side or filters.
+- This study runs once.
+- Markets move together and trades overlap. Both make the t-stat a little lenient.
+- Not modelled in the verdict: overnight financing and weekend gaps in the spread.
