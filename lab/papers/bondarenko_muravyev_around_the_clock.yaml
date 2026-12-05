@@ -1,0 +1,37 @@
+id: bondarenko_muravyev_around_the_clock
+title: "Market Return Around the Clock: A Puzzle"
+authors: "Oleg Bondarenko, Dmitriy Muravyev"
+published: "2020-06-01"      # working paper; the exact date was not on the page read, so this is approximate
+url: "https://alphaarchitect.com/market-return-around-the-clock/"
+found: "2026-12-05"
+status: cant_test
+market: "E-mini S&P 500 futures"
+timeframe: "Intraday: one four-hour hold each night, 23:30 to 03:30 New York time"
+data_needed:
+  - "S&P 500 futures prices at 23:30 and 03:30 New York time (the paper uses tick data)"
+  - "for the timed version: the VIX and a measure of Asian-session volatility"
+testable_here: false
+why_not: "The window starts and ends on the half hour, so it needs bars shorter than 1 hour, and the hold ends at a set clock time, which the lab's engines do not do. The timed version also needs the VIX. Read only through a summary page, not the paper."
+missing_data:
+  - intraday_bars_under_1h
+  - vix
+formulas:
+  - name: "EU-open return"
+    definition: "R = P(03:30) / P(23:30 the evening before) - 1"
+    variables: "P: the futures price, New York time. The four hours cover the Asian close and the European open."
+rules:
+  entry_long: "Buy the future shortly before 23:30 New York time."
+  entry_short: "None."
+  exit: "Sell at 03:30 New York time."
+  holding_period: "Four hours"
+reported_results:
+  sample_period: "2004 to 2018"
+  markets: "E-mini S&P 500 futures"
+  headline: "As the summary page states them: the window earned 7.6% a year with a Sharpe ratio of 1.67 (t 6.4), all of the market's average return; the other 20 hours earned about -0.8% a year. Trading it is said to be profitable after conservative costs, with room for about $50 million a year; trading only when the VIX and Asian volatility rose gave a Sharpe ratio of 1.2 after costs."
+  costs_included: "Yes, by the summary's account; the cost figure was not on the page read"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "7.6% a year is about 0.03% a night, below the lab's round-trip cost for nothing but the cheapest index contract (0.01%), so costs decide it. A related paper (Boyarchenko, Larsen and Whelan, Review of Financial Studies 2023) puts the drift in the single hour from 2:00 to 3:00, and its authors wrote in July 2026 that it has been flat since 2021, which is where the lab's data begins (logged on 2026-11-26 as nyfed_disappearing_overnight_drift). The authors' explanation is that uncertainty built up in the Asian session resolves when Europe opens. Not read: the paper itself, its cost assumptions, its year, the timing rule's thresholds."

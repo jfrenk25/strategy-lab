@@ -1673,5 +1673,33 @@
   ],
   "timed": false,
   "universe": "fifteen"
+ },
+ {
+  "name": "alpha053",
+  "hash": "6008623c6041",
+  "added": "2026-12-05",
+  "source": "Z. Kakushadze, \"101 Formulaic Alphas\" (2016), arXiv:1601.00991, Appendix A.1, Alpha#53",
+  "summary": "+1 when the bar closes unusually much nearer its low than the bar nine bars back did (by the Alpha#53 score), -1 for the opposite extreme.",
+  "variants": [
+   {
+    "q": 0.95
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
+ },
+ {
+  "name": "double_inside",
+  "hash": "b20d838db553",
+  "added": "2026-12-05",
+  "source": "T. Crabel, \"Day Trading with Short Term Price Patterns and Opening Range Breakout\" (1990), Double Inside Day, via time-price-research-astrofin.blogspot.com/search/label/Toby%20Crabel",
+  "summary": "+1 at the first close above the outer bar of a double inside bar (two bars in a row each inside the one before) within a few bars, -1 at the first close below it.",
+  "variants": [
+   {
+    "wait": 3
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
  }
 ]

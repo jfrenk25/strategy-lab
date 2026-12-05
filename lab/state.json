@@ -1,6 +1,6 @@
 {
  "rules_version": 4,
- "attempts": 119,
+ "attempts": 120,
  "tested": {
   "channel_bounce.py": "1834e8cac3ca",
   "donchian_breakout.py": "844011b198a5",
@@ -9,7 +9,8 @@
   "rsi2_reversion.py": "25170c877cf8",
   "ts_momentum.py": "76890517d13f",
   "valeyre_ema_trend.py": "b93f3f773364",
-  "xs_contrarian.py": "4153d88dc463"
+  "xs_contrarian.py": "4153d88dc463",
+  "spy_earnings_month.py": "3d2a3a297ca4"
  },
  "tested_v3": {
   "donchian_breakout.py": "844011b198a5",

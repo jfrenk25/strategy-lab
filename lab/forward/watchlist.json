@@ -1172,5 +1172,57 @@
    "need_t": 3.69
   },
   "verdict": null
+ },
+ {
+  "id": "f8930f407c",
+  "name": "ql_renko_k3_n14.follow.none.ny.stop3_rr2.5",
+  "spec": {
+   "trigger": "plugin:ql_renko",
+   "params": {
+    "n": 14,
+    "k": 3
+   },
+   "direction": "follow",
+   "regime": "none",
+   "session": "ny",
+   "exit": 3,
+   "universe": "fifteen"
+  },
+  "why": "near miss",
+  "registered": "2026-12-05",
+  "start": "2026-12-06",
+  "confirm": {
+   "trades": 424,
+   "pf": 1.213,
+   "t": 1.8,
+   "need_t": 3.72
+  },
+  "verdict": null
+ },
+ {
+  "id": "05e8401c8c",
+  "name": "ql_sma_cross_fast50_slow200.follow.against_trend.london.stop3_rr2.5",
+  "spec": {
+   "trigger": "plugin:ql_sma_cross",
+   "params": {
+    "fast": 50,
+    "slow": 200
+   },
+   "direction": "follow",
+   "regime": "against_trend",
+   "session": "london",
+   "exit": 3,
+   "universe": "fifteen"
+  },
+  "why": "near miss",
+  "registered": "2026-12-05",
+  "start": "2026-12-06",
+  "confirm": {
+   "trades": 136,
+   "pf": 1.398,
+   "t": 1.78,
+   "need_t": 3.72
+  },
+  "verdict": null
  }
 ]

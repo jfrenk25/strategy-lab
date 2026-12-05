@@ -1,0 +1,41 @@
+id: quantpedia_sunspots_wheat
+title: "Sunspots as a Natural Signal for Trading Wheat Futures?"
+authors: "Sona Beluska (Quantpedia)"
+published: "2025-07-29"      # date of the blog post
+url: "https://quantpedia.com/sunspots-as-a-natural-signal-for-trading-wheat-futures/"
+found: "2026-12-05"
+status: cant_test
+market: "Wheat futures (continuous, back-adjusted); wheat spot prices as a long-history check"
+timeframe: "Quarterly decisions, each slice held 12 months"
+data_needed:
+  - "the monthly mean sunspot number (SILSO)"
+  - "wheat futures prices from 1979"
+testable_here: false
+why_not: "The lab has no wheat prices and no sunspot counts, and a rule with 12-month holds needs decades of history."
+missing_data:
+  - wheat_futures
+  - sunspot_data
+  - longer_history
+formulas:
+  - name: "Short signal"
+    definition: "short if S(m-1) > T"
+    variables: "S(m-1): the mean sunspot number of the month before the decision (one month's lag for publication). T: 50 in the best version; 30, 80, 100 and 150 also tried."
+  - name: "Tranches"
+    definition: "portfolio = average of 4 slices, one opened at each quarter end"
+    variables: "Each slice is a quarter of the capital and is held 12 months; 8 and 12 slices (24 and 36 months) were also tried."
+rules:
+  entry_long: "A mirror version (long when sunspots are below a threshold) lost money on futures."
+  entry_short: "At a quarter end (31 March, 30 June, 30 September, 31 December), open a short slice in wheat futures if last month's sunspot number is above 50."
+  exit: "Close each slice 12 months after it was opened."
+  holding_period: "12 months per slice"
+reported_results:
+  sample_period: "Futures 1982 to 2025; spot 1842 to 2025"
+  markets: "Wheat futures"
+  headline: "Best short version (threshold 50, 4 slices): 5.27% a year, volatility 14.83%, largest fall -45.46%, against barely 2% a year for always being short; its Sharpe ratio is said to be more than four times the benchmark's."
+  costs_included: "Trading costs not stated"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Five thresholds and three holding lengths were tried on about four solar cycles, so the sample holds very few independent cases. Most of the short side's return is the futures roll, which the always-short benchmark also earns. The post does not say whether a slice with no signal sits in cash."

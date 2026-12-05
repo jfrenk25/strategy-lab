@@ -1,0 +1,67 @@
+{
+ "name": "spy_earnings_month",
+ "mode": "position",
+ "markets": [
+  "SPX500"
+ ],
+ "days": 442,
+ "sharpe": 0.6331434354652814,
+ "total": 0.23360699429737553,
+ "maxdd": -0.13850173466455076,
+ "t": 1.0963684576658943,
+ "need_t": 3.3414789560386255,
+ "attempts": 120,
+ "dbl_total": 0.23120699429737562,
+ "beats_shifted": 25.1,
+ "blocks_profitable": [
+  3,
+  3
+ ],
+ "markets_profitable": [
+  1,
+  1
+ ],
+ "by_block": {
+  "2023": 0.0174,
+  "2024": 0.002,
+  "2025": 0.2143
+ },
+ "by_market": {
+  "SPX500": 0.2336
+ },
+ "picks": [
+  [
+   2023,
+   {
+    "composite": 2
+   }
+  ],
+  [
+   2024,
+   {
+    "composite": 2
+   }
+  ],
+  [
+   2025,
+   {
+    "composite": 2
+   }
+  ]
+ ],
+ "checks": {
+  "Sharpe >= 0.8": false,
+  "days in the market >= 500": false,
+  "profitable in 60% of test years": true,
+  "half the markets contribute a profit": true,
+  "still profitable at double costs": true,
+  "beats 95% of time-shifted copies of itself": false,
+  "t-stat >= 3.34 (bar for attempt 120)": false
+ },
+ "verdict": "REJECT",
+ "file": "spy_earnings_month.py",
+ "hash": "3d2a3a297ca4",
+ "date": "2026-12-05",
+ "rules_version": 4,
+ "rerun_of_version_3": false
+}

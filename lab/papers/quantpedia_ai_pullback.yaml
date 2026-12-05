@@ -1,0 +1,44 @@
+id: quantpedia_ai_pullback
+title: "Testing an AI-Assisted Research Workflow for Multi-Asset Pullback Strategy Discovery"
+authors: "Sona Beluska (Quantpedia)"
+published: "2026-06-19"      # date of the blog post
+url: "https://quantpedia.com/testing-an-ai-assisted-research-workflow-for-multi-asset-pullback-strategy-discovery/"
+found: "2026-12-05"
+status: cant_test
+market: "Six funds: SPY (US stocks), EEM (emerging-market stocks), IEF (Treasuries), FXE (euro), GLD (gold), DBC (commodity basket); long only"
+timeframe: "Daily bars; a position is held for one day"
+data_needed:
+  - "daily closes of the six funds from 2006"
+  - "200 days of history for the average"
+testable_here: false
+why_not: "The rule is a basket of six funds and the lab holds stand-ins for only three of them (S&P 500, gold, euro). It has no Treasury, emerging-market or commodity-basket prices, and the post's own robustness measure is the worst fund of the six."
+missing_data:
+  - etf_prices
+  - bond_prices
+  - longer_history
+formulas:
+  - name: "Trend condition"
+    definition: "C(t) > SMA200(t)"
+    variables: "C: the daily close. SMA200: the average of the last 200 closes."
+  - name: "Pullback condition"
+    definition: "r(t) < 0, r(t-1) < 0, ..., r(t-N+1) < 0"
+    variables: "r: the daily return. N = 3 in the recommended version; N = 2 scored best in the sweep."
+  - name: "Weights"
+    definition: "w = 1 / (number of funds with a signal today), no leverage"
+    variables: "An optional version scales each fund to 10% yearly volatility (21-day realised) with total exposure capped at 100%."
+rules:
+  entry_long: "At the close of a day on which a fund is above its 200-day average and has fallen N days in a row, buy it."
+  entry_short: "None."
+  exit: "Sell at the next day's close."
+  holding_period: "One day (2, 3, 5 and 7 days were also tried)"
+reported_results:
+  sample_period: "February 2006 to December 2025"
+  markets: "The six funds"
+  headline: "Recommended version (200-day average, 3 down days): largest fall -13.69% against -33.28% for holding all six, in the market about 21% of days, 58.5% winning trades, return within 0.45 points a year of holding all six. 2-day version: Sharpe 0.95, 8.96% a year, largest fall -25.11%. Full-sample Sharpe and return of the recommended version are in a table image and were not read."
+  costs_included: "Not stated"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "The rule was found by a sweep of 600 backtests (five averages, four pullback lengths, five holding times) run with AI tools on the whole sample; the post is about the workflow and reports no out-of-sample test. The text states the entry with 2 down days in one place and recommends 3 in another. A short dip above a long average is a class that has failed here twice on the S&P 500 (`rsi2_reversion`, Connors' Double 7's write-up). The three lab markets were not used to stand in for the basket."

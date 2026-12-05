@@ -3990,3 +3990,23 @@ Attempt counter starts at 96.
   - Carry inputs: most roll readings track the rate gaps of their years (Australian dollar +4.6% a year in 2010, euro and yen about -2.6% in 2019), but a few single rolls look wrong (yen +5.8%, pound -5.3%). They were used as registered.
 - Part D: COT extreme (76) not run. Its own line says the cutoff is Jeff's to choose. Gold COT history for 2023-11 to 2026-12 is saved in `quantleak/cot_gold.json` (CFTC API); a test would need a written cutoff and a longer history, as a new registration.
 - By the rules: nothing is re-run with other settings. Each part has its own bar; the attempt count stays 119.
+
+### 2026-12-05 · attempt 120 · `spy_earnings_month` · REJECT
+- Source: C. Dujava, "Earnings-Calendar Seasonality in SPY: Which Month of the Quarter to Own", Quantpedia, 4 December 2026, quantpedia.com/earnings-calendar-seasonality-in-spy-which-month-of-the-quarter-to-own/ (composites 1 to 4)
+- Reason claimed: The post's explanation: most earnings news arrives in the first two months of a quarter, good news tends to come early, and investors over-read second-month reports that repeat the same quarter (it cites Guo and Wachter on correlation neglect).
+- Who loses: The post names nobody on the other side. Implied: investors who hold through the third month and who buy the second month after a weak first one. It does not show that they lose.
+- Mode: position (daily weights across 1 markets)
+- Out-of-sample: 442 days in the market, Sharpe 0.63, total +23.4%, max drawdown -13.9%, t-stat 1.10 (needed 3.34)
+- Profitable test years 3 of 3; markets contributing 1 of 1; double-cost total +23.1%; beats 25% of time-shifted copies
+- Failed: Sharpe >= 0.8; days in the market >= 500; beats 95% of time-shifted copies of itself; t-stat >= 3.34 (bar for attempt 120)
+
+### 2026-12-05 · screen batch · 320 ideas
+- New triggers registered: alpha053, double_inside.
+- Passed the screen: 0. Confirmed on unseen years: 0. Candidates: 0.
+- Totals under version 4: 25760 of 25760 catalogue ideas screened, 343 survivors (498 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
+- Every screened idea is in `lab/screen/log.csv`.
+
+### 2026-12-05 · forward watch · 2 ideas registered
+- `ql_sma_cross_fast50_slow200.follow.against_trend.london.stop3_rr2.5`
+- `ql_renko_k3_n14.follow.none.ny.stop3_rr2.5`
+- Forward trades count from 2026-12-06 00:00 UTC. Verdict at 200 trades. Rules: "Forward watch" in `LAB_RULES.md`.

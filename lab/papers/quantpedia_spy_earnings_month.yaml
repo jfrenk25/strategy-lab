@@ -1,0 +1,80 @@
+id: quantpedia_spy_earnings_month
+title: 'Earnings-Calendar Seasonality in SPY: Which Month of the Quarter to Own'
+authors: Cyril Dujava (Quantpedia)
+published: '2026-12-04'
+url: https://quantpedia.com/earnings-calendar-seasonality-in-spy-which-month-of-the-quarter-to-own/
+found: '2026-12-05'
+status: tested
+market: SPY (the S&P 500 fund, total return), long or in cash
+timeframe: 'Monthly: one decision at each month-end close, held for one calendar month'
+data_needed:
+- month-end closes of the S&P 500 (the post uses SPY total returns)
+- three months of history before the first decision
+testable_here: true
+why_not: ''
+missing_data: []
+formulas:
+- name: Month slots
+  definition: M1 = Jan, Apr, Jul, Oct; M2 = Feb, May, Aug, Nov; M3 = Mar, Jun, Sep, Dec
+  variables: The first, second and third month of each calendar quarter.
+- name: Monthly return
+  definition: R(m) = P(m) / P(m-1) - 1
+  variables: 'P(m): the last close of month m. A signal is positive when R > 0; a zero or missing return triggers
+    nothing.'
+- name: Composite 1
+  definition: hold M1 if R(M1 of the quarter before) > 0; hold M2 if R(M1 of this quarter) > 0; never hold M3
+  variables: ''
+- name: Composite 2
+  definition: hold every M1; hold M2 if R(M1 of this quarter) > 0; never hold M3
+  variables: ''
+- name: Composites 3 and 4
+  definition: 'composite 1 (or 2) plus: hold December if R(November) > 0'
+  variables: ''
+rules:
+  entry_long: At a month-end close, buy the S&P 500 for the coming month if the chosen composite says to hold that
+    month.
+  entry_short: None. The rule is long or in cash.
+  exit: At the next month-end close, unless the composite also holds the following month.
+  holding_period: One calendar month at a time
+reported_results:
+  sample_period: February 1993 to October 2026 (405 months)
+  markets: SPY; cash at 0% or at the 1-month Treasury rate
+  headline: 'Buy and hold: 10.75% a year, volatility 14.71%, largest fall -50.78%. Composite 1: 6.17% a year, largest
+    fall -17.26%, in the market 43.5% of months (7.60% and -11.42% with cash earning the 1-month rate). Composite
+    2: 8.25%, -28.39%, 55.1%. Composite 3: 6.70%, -15.11%, 49.6%. Composite 4: 8.79%, -28.39%, 61.2%. Average month
+    by slot: M1 +1.45% (t 3.8), M2 +0.92% (t 2.6), M3 +0.47% (t 1.3).'
+  costs_included: No. The post says its returns are before costs.
+idea: spy_earnings_month
+lab_markets:
+- SPX500
+lab_result:
+  date: '2026-12-05'
+  attempt: 120
+  lab_verdict: REJECT
+  markets:
+  - SPX500
+  headline: 442 days, Sharpe 0.63, t-stat 1.10 (needed 3.34)
+  unit: return
+  failed_checks:
+  - Sharpe >= 0.8
+  - days in the market >= 500
+  - beats 95% of time-shifted copies of itself
+  - t-stat >= 3.34 (bar for attempt 120)
+  before_publication:
+    years: 3
+    total: 0.2337
+    profitable_years: 3
+  after_publication:
+    years: 0
+    total: 0.0
+    profitable_years: 0
+verdict: failed
+may_stop_working: ''
+notes: 'The post says the composites are built from the best of 24 one-month rules tried on the same 33 years and
+  that it has no out-of-sample test. Every composite earns less than buy and hold; the claim is a smaller fall,
+  not a higher return. No counterparty is named. The post leans on Guo and Wachter (2025), ''Correlation neglect
+  in asset prices'' (SSRN 5268329), which was not read. Lab choices: price returns instead of total returns (the
+  lab''s S&P 500 bars carry no dividends), cash at 0%, the lab''s 22:00 UTC day roll, and a month end taken from
+  the calendar (one day late when the last weekday is a holiday). The idea''s grid is the four composites; nothing
+  else is varied. The lab''s history gives about 55 monthly decisions, so the test has little power either way.
+  E4 and E5 of the post''s single rules were not spelled out in the text read; they are not used by any composite.'
