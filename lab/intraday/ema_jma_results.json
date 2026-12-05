@@ -1,0 +1,944 @@
+{
+ "study": 18,
+ "rule": "EMA 8-13-21 + JMA 55 crossover, long only, 4-hour bars, script defaults",
+ "verdict": "FAIL",
+ "judged": {
+  "stats": {
+   "trades": 1993,
+   "entry_days": 985,
+   "avg_day_r": 0.20964137163865096,
+   "t": 1.8495035520414427,
+   "pf": 1.214650483999195,
+   "win_rate": 0.3647767185148018,
+   "avg_trade_r": 0.26800860106387214,
+   "avg_day_r_double_cost": 0.16247043395432423,
+   "avg_day_r_before_costs": 0.25681230932297777,
+   "avg_day_r_after_financing": 0.20945781025468116,
+   "total_r": 206.4967510640712,
+   "largest_fall_r": -56.37334703531594,
+   "avg_bars_held": 28.34069242348219,
+   "median_bars_held": 24.0,
+   "avg_trade_pct": 0.1382667337786935,
+   "avg_nights": 0.0035122930255895636,
+   "closed_at_end": 3
+  },
+  "years": {
+   "2021": {
+    "entry_days": 106,
+    "total_r": -38.05746586423232,
+    "avg_day_r": -0.35903269683238037
+   },
+   "2022": {
+    "entry_days": 200,
+    "total_r": -0.8521346237158465,
+    "avg_day_r": -0.004260673118579233
+   },
+   "2023": {
+    "entry_days": 205,
+    "total_r": 84.9439135561031,
+    "avg_day_r": 0.4143605539322102
+   },
+   "2024": {
+    "entry_days": 212,
+    "total_r": 115.25471498539284,
+    "avg_day_r": 0.5436543159688342
+   },
+   "2025": {
+    "entry_days": 201,
+    "total_r": 29.38660051613246,
+    "avg_day_r": 0.14620199261757444
+   },
+   "2026": {
+    "entry_days": 61,
+    "total_r": 15.821122494391044,
+    "avg_day_r": 0.25936266384247614
+   }
+  },
+  "markets": {
+   "BTCUSD": {
+    "trades": 176,
+    "avg_trade_r": 0.594035215664862,
+    "total_pct": 67.12744151688852,
+    "market_change_pct": 108.5365535100867,
+    "time_in_market": 0.45556910950548934,
+    "counting_from": "2021-06-09"
+   },
+   "ETHUSD": {
+    "trades": 179,
+    "avg_trade_r": 0.20634218103127355,
+    "total_pct": -7.292805695672336,
+    "market_change_pct": -9.581327372764791,
+    "time_in_market": 0.4657971286478371,
+    "counting_from": "2021-06-09"
+   },
+   "XAUUSD": {
+    "trades": 125,
+    "avg_trade_r": 0.9961813588694449,
+    "total_pct": 65.64655564045742,
+    "market_change_pct": 173.5799220140175,
+    "time_in_market": 0.5011435490380735,
+    "counting_from": "2021-06-30"
+   },
+   "USA30": {
+    "trades": 129,
+    "avg_trade_r": 0.2178882459402886,
+    "total_pct": 14.756390065064585,
+    "market_change_pct": 44.32116440929366,
+    "time_in_market": 0.4812964213369345,
+    "counting_from": "2021-06-30"
+   },
+   "DEU30": {
+    "trades": 131,
+    "avg_trade_r": 0.12363957608349349,
+    "total_pct": 17.48870160925283,
+    "market_change_pct": 56.017334519328884,
+    "time_in_market": 0.4967100845978246,
+    "counting_from": "2021-06-29"
+   },
+   "NAS100": {
+    "trades": 121,
+    "avg_trade_r": 0.6470646863379796,
+    "total_pct": 49.174677106758104,
+    "market_change_pct": 82.5561905291817,
+    "time_in_market": 0.48696826468602294,
+    "counting_from": "2021-06-30"
+   },
+   "SPX500": {
+    "trades": 129,
+    "avg_trade_r": 0.5077519229549299,
+    "total_pct": 37.64982376736417,
+    "market_change_pct": 65.72011688141173,
+    "time_in_market": 0.49716369529983795,
+    "counting_from": "2021-06-30"
+   },
+   "USOIL": {
+    "trades": 130,
+    "avg_trade_r": -0.003181999415001842,
+    "total_pct": 12.489565120249818,
+    "market_change_pct": 17.184312872256523,
+    "time_in_market": 0.48855989232839836,
+    "counting_from": "2021-06-30"
+   },
+   "EURUSD": {
+    "trades": 134,
+    "avg_trade_r": -0.4256549112691041,
+    "total_pct": -14.662117795214657,
+    "market_change_pct": -0.9373292421504087,
+    "time_in_market": 0.4318484929314484,
+    "counting_from": "2021-06-29"
+   },
+   "GBPUSD": {
+    "trades": 117,
+    "avg_trade_r": -0.01801918473561439,
+    "total_pct": -0.8327260624951393,
+    "market_change_pct": -2.179020958798128,
+    "time_in_market": 0.446919178447586,
+    "counting_from": "2021-06-29"
+   },
+   "USDJPY": {
+    "trades": 127,
+    "avg_trade_r": 0.4630318457755338,
+    "total_pct": 14.321516087666458,
+    "market_change_pct": 43.71703353870928,
+    "time_in_market": 0.5025340090690851,
+    "counting_from": "2021-06-29"
+   },
+   "AUDUSD": {
+    "trades": 124,
+    "avg_trade_r": -0.36981170098558835,
+    "total_pct": -13.946845868080421,
+    "market_change_pct": -4.482023968042615,
+    "time_in_market": 0.46412376633769004,
+    "counting_from": "2021-06-29"
+   },
+   "USDCAD": {
+    "trades": 122,
+    "avg_trade_r": 0.1532598182177173,
+    "total_pct": -1.5870939908023012,
+    "market_change_pct": 10.029596058159896,
+    "time_in_market": 0.46065617497999467,
+    "counting_from": "2021-06-29"
+   },
+   "EURJPY": {
+    "trades": 121,
+    "avg_trade_r": 0.5295165316418526,
+    "total_pct": 22.07915853543816,
+    "market_change_pct": 42.409257244585106,
+    "time_in_market": 0.5009335822886103,
+    "counting_from": "2021-06-29"
+   },
+   "GBPJPY": {
+    "trades": 128,
+    "avg_trade_r": 0.3427804797207663,
+    "total_pct": 13.153360384060916,
+    "market_change_pct": 40.61708767591119,
+    "time_in_market": 0.4950653507602027,
+    "counting_from": "2021-06-29"
+   }
+  },
+  "guard_pct": 35.6,
+  "guard_real": 621.179717847436,
+  "guard_copies_median": 714.3903314768304,
+  "checks": {
+   "at least 150 entry days": true,
+   "average above zero with t-stat >= 2.58": false,
+   "profit factor >= 1.15": true,
+   "average above zero at double cost": true,
+   "average trade above zero on >= 8 of 15 markets (11)": true,
+   "positive total in >= 4 of the 6 years 2021-2026 (4)": true,
+   "timing guard: beats >= 95% of slid copies (35.6%)": false
+  },
+  "verdict": "FAIL"
+ },
+ "reported_only": {
+  "short_4h": {
+   "stats": {
+    "trades": 1995,
+    "entry_days": 986,
+    "avg_day_r": -0.3444943818626312,
+    "t": -3.2798660974506717,
+    "pf": 0.8001433532819302,
+    "win_rate": 0.30275689223057645,
+    "avg_trade_r": -0.29767069246037864,
+    "avg_day_r_double_cost": -0.3913965078547809,
+    "avg_day_r_before_costs": -0.2975922558704816,
+    "avg_day_r_after_financing": -0.344938802916866,
+    "total_r": -339.67146051655436,
+    "largest_fall_r": -380.66392457599665,
+    "avg_bars_held": 30.846115288220552,
+    "median_bars_held": 24.0,
+    "avg_trade_pct": -0.22118058016224384,
+    "avg_nights": 0.011528822055137845,
+    "closed_at_end": 12
+   },
+   "years": {
+    "2021": {
+     "entry_days": 107,
+     "total_r": -46.56518259202679,
+     "avg_day_r": -0.4351886223553905
+    },
+    "2022": {
+     "entry_days": 191,
+     "total_r": 35.808072092435594,
+     "avg_day_r": 0.1874768172378827
+    },
+    "2023": {
+     "entry_days": 211,
+     "total_r": -113.61075847614748,
+     "avg_day_r": -0.5384396136310308
+    },
+    "2024": {
+     "entry_days": 208,
+     "total_r": -66.93996248366204,
+     "avg_day_r": -0.3218267427099137
+    },
+    "2025": {
+     "entry_days": 206,
+     "total_r": -111.33886391614014,
+     "avg_day_r": -0.5404799219230104
+    },
+    "2026": {
+     "entry_days": 63,
+     "total_r": -37.02476514101351,
+     "avg_day_r": -0.5876946847779922
+    }
+   },
+   "markets": {
+    "BTCUSD": {
+     "trades": 176,
+     "avg_trade_r": -0.19159180218358107,
+     "total_pct": -65.53132347115442,
+     "market_change_pct": 108.5365535100867,
+     "time_in_market": 0.5442432204185043,
+     "counting_from": "2021-06-09"
+    },
+    "ETHUSD": {
+     "trades": 179,
+     "avg_trade_r": -0.26333641850739414,
+     "total_pct": -115.42202866377296,
+     "market_change_pct": -9.581327372764791,
+     "time_in_market": 0.5315754902880736,
+     "counting_from": "2021-06-09"
+    },
+    "XAUUSD": {
+     "trades": 125,
+     "avg_trade_r": -0.5171053848313799,
+     "total_pct": -40.00938206506481,
+     "market_change_pct": 173.5799220140175,
+     "time_in_market": 0.4972420287905287,
+     "counting_from": "2021-06-30"
+    },
+    "USA30": {
+     "trades": 129,
+     "avg_trade_r": -0.3748052588783002,
+     "total_pct": -25.38589581753493,
+     "market_change_pct": 44.32116440929366,
+     "time_in_market": 0.5146522619851451,
+     "counting_from": "2021-06-30"
+    },
+    "DEU30": {
+     "trades": 132,
+     "avg_trade_r": -0.45833313046152535,
+     "total_pct": -34.668439992682046,
+     "market_change_pct": 56.017334519328884,
+     "time_in_market": 0.49939572982409025,
+     "counting_from": "2021-06-29"
+    },
+    "NAS100": {
+     "trades": 120,
+     "avg_trade_r": -0.25322473575072774,
+     "total_pct": -18.317780040542015,
+     "market_change_pct": 82.5561905291817,
+     "time_in_market": 0.5064145847400405,
+     "counting_from": "2021-06-30"
+    },
+    "SPX500": {
+     "trades": 129,
+     "avg_trade_r": -0.27158880123183476,
+     "total_pct": -17.624276619908493,
+     "market_change_pct": 65.72011688141173,
+     "time_in_market": 0.49783900594273367,
+     "counting_from": "2021-06-30"
+    },
+    "USOIL": {
+     "trades": 130,
+     "avg_trade_r": -0.16295314211632742,
+     "total_pct": -24.563528120910128,
+     "market_change_pct": 17.184312872256523,
+     "time_in_market": 0.5103633916554509,
+     "counting_from": "2021-06-30"
+    },
+    "EURUSD": {
+     "trades": 135,
+     "avg_trade_r": -0.3955604526344597,
+     "total_pct": -15.306537770815748,
+     "market_change_pct": -0.9373292421504087,
+     "time_in_market": 0.5674846625766872,
+     "counting_from": "2021-06-29"
+    },
+    "GBPUSD": {
+     "trades": 117,
+     "avg_trade_r": 0.1745887563037009,
+     "total_pct": 0.03537448666879272,
+     "market_change_pct": -2.179020958798128,
+     "time_in_market": 0.5498799679914644,
+     "counting_from": "2021-06-29"
+    },
+    "USDJPY": {
+     "trades": 127,
+     "avg_trade_r": -0.577785822277383,
+     "total_pct": -23.80603028369582,
+     "market_change_pct": 43.71703353870928,
+     "time_in_market": 0.49653240864230463,
+     "counting_from": "2021-06-29"
+    },
+    "AUDUSD": {
+     "trades": 124,
+     "avg_trade_r": -0.1359220490585396,
+     "total_pct": -11.179763183467966,
+     "market_change_pct": -4.482023968042615,
+     "time_in_market": 0.5328087489997333,
+     "counting_from": "2021-06-29"
+    },
+    "USDCAD": {
+     "trades": 123,
+     "avg_trade_r": -0.3344216642630516,
+     "total_pct": -12.602879910934725,
+     "market_change_pct": 10.029596058159896,
+     "time_in_market": 0.5369431848492932,
+     "counting_from": "2021-06-29"
+    },
+    "EURJPY": {
+     "trades": 121,
+     "avg_trade_r": -0.3597971095716907,
+     "total_pct": -14.35623744858377,
+     "market_change_pct": 42.409257244585106,
+     "time_in_market": 0.4975993598292878,
+     "counting_from": "2021-06-29"
+    },
+    "GBPJPY": {
+     "trades": 128,
+     "avg_trade_r": -0.3517622923744129,
+     "total_pct": -22.51652852127738,
+     "market_change_pct": 40.61708767591119,
+     "time_in_market": 0.5022672712723393,
+     "counting_from": "2021-06-29"
+    }
+   },
+   "guard_pct": 36.3,
+   "guard_real": -850.4904013900593,
+   "guard_copies_median": -758.4980142882486,
+   "checks": {
+    "at least 150 entry days": true,
+    "average above zero with t-stat >= 2.58": false,
+    "profit factor >= 1.15": false,
+    "average above zero at double cost": false,
+    "average trade above zero on >= 8 of 15 markets (1)": false,
+    "positive total in >= 4 of the 6 years 2021-2026 (1)": false,
+    "timing guard: beats >= 95% of slid copies (36.3%)": false
+   },
+   "verdict": "FAIL"
+  },
+  "both_sides_4h": {
+   "stats": {
+    "trades": 3988,
+    "entry_days": 1341,
+    "avg_day_r": -0.02822208048885428,
+    "t": -0.3473097109164079,
+    "pf": 0.989063391293319,
+    "win_rate": 0.33375125376128384,
+    "avg_trade_r": -0.014972891057712668,
+    "avg_day_r_double_cost": -0.07569389749713393,
+    "avg_day_r_before_costs": 0.019249736519425343,
+    "avg_day_r_after_financing": -0.028501830302173126,
+    "total_r": -37.84580993555359,
+    "largest_fall_r": -126.94893061902656,
+    "avg_bars_held": 29.594032096288867,
+    "median_bars_held": 24.0,
+    "avg_trade_pct": -0.04154705541693589,
+    "avg_nights": 0.007522567703109328,
+    "closed_at_end": 15
+   },
+   "years": {
+    "2021": {
+     "entry_days": 148,
+     "total_r": -37.242051741595844,
+     "avg_day_r": -0.25163548474051245
+    },
+    "2022": {
+     "entry_days": 270,
+     "total_r": 38.69585852374147,
+     "avg_day_r": 0.14331799453237581
+    },
+    "2023": {
+     "entry_days": 281,
+     "total_r": 0.9458795117883483,
+     "avg_day_r": 0.003366119259033268
+    },
+    "2024": {
+     "entry_days": 284,
+     "total_r": 45.0019379753165,
+     "avg_day_r": 0.15845752808210037
+    },
+    "2025": {
+     "entry_days": 274,
+     "total_r": -57.44024411129602,
+     "avg_day_r": -0.2096359274134891
+    },
+    "2026": {
+     "entry_days": 84,
+     "total_r": -27.807190093508062,
+     "avg_day_r": -0.3310379773036674
+    }
+   },
+   "markets": {
+    "BTCUSD": {
+     "trades": 352,
+     "avg_trade_r": 0.20122170674064044,
+     "total_pct": 1.5961180457340962,
+     "market_change_pct": 108.5365535100867,
+     "time_in_market": 0.9998123299239936,
+     "counting_from": "2021-06-09"
+    },
+    "ETHUSD": {
+     "trades": 358,
+     "avg_trade_r": -0.02849711873806029,
+     "total_pct": -122.7148343594453,
+     "market_change_pct": -9.581327372764791,
+     "time_in_market": 0.9973726189359107,
+     "counting_from": "2021-06-09"
+    },
+    "XAUUSD": {
+     "trades": 250,
+     "avg_trade_r": 0.23953798701903262,
+     "total_pct": 25.63717357539262,
+     "market_change_pct": 173.5799220140175,
+     "time_in_market": 0.9983855778286022,
+     "counting_from": "2021-06-30"
+    },
+    "USA30": {
+     "trades": 258,
+     "avg_trade_r": -0.07845850646900573,
+     "total_pct": -10.629505752470342,
+     "market_change_pct": 44.32116440929366,
+     "time_in_market": 0.9959486833220796,
+     "counting_from": "2021-06-30"
+    },
+    "DEU30": {
+     "trades": 263,
+     "avg_trade_r": -0.16845318917864524,
+     "total_pct": -17.179738383429218,
+     "market_change_pct": 56.017334519328884,
+     "time_in_market": 0.9961058144219148,
+     "counting_from": "2021-06-29"
+    },
+    "NAS100": {
+     "trades": 241,
+     "avg_trade_r": 0.19878779567140337,
+     "total_pct": 30.85689706621609,
+     "market_change_pct": 82.5561905291817,
+     "time_in_market": 0.9933828494260635,
+     "counting_from": "2021-06-30"
+    },
+    "SPX500": {
+     "trades": 258,
+     "avg_trade_r": 0.1180815608615475,
+     "total_pct": 20.02554714745568,
+     "market_change_pct": 65.72011688141173,
+     "time_in_market": 0.9950027012425716,
+     "counting_from": "2021-06-30"
+    },
+    "USOIL": {
+     "trades": 260,
+     "avg_trade_r": -0.08306757076566461,
+     "total_pct": -12.073963000660298,
+     "market_change_pct": 17.184312872256523,
+     "time_in_market": 0.9989232839838492,
+     "counting_from": "2021-06-30"
+    },
+    "EURUSD": {
+     "trades": 269,
+     "avg_trade_r": -0.41055174429632724,
+     "total_pct": -29.968655566030407,
+     "market_change_pct": -0.9373292421504087,
+     "time_in_market": 0.9993331555081355,
+     "counting_from": "2021-06-29"
+    },
+    "GBPUSD": {
+     "trades": 234,
+     "avg_trade_r": 0.0782847857840433,
+     "total_pct": -0.7973515758263442,
+     "market_change_pct": -2.179020958798128,
+     "time_in_market": 0.9967991464390504,
+     "counting_from": "2021-06-29"
+    },
+    "USDJPY": {
+     "trades": 254,
+     "avg_trade_r": -0.05737698825092459,
+     "total_pct": -9.484514196029359,
+     "market_change_pct": 43.71703353870928,
+     "time_in_market": 0.9990664177113897,
+     "counting_from": "2021-06-29"
+    },
+    "AUDUSD": {
+     "trades": 248,
+     "avg_trade_r": -0.252866875022064,
+     "total_pct": -25.12660905154839,
+     "market_change_pct": -4.482023968042615,
+     "time_in_market": 0.9969325153374233,
+     "counting_from": "2021-06-29"
+    },
+    "USDCAD": {
+     "trades": 245,
+     "avg_trade_r": -0.0915761913542605,
+     "total_pct": -14.189973901737027,
+     "market_change_pct": 10.029596058159896,
+     "time_in_market": 0.9975993598292878,
+     "counting_from": "2021-06-29"
+    },
+    "EURJPY": {
+     "trades": 242,
+     "avg_trade_r": 0.08485971103508103,
+     "total_pct": 7.7229210868543925,
+     "market_change_pct": 42.409257244585106,
+     "time_in_market": 0.9985329421178981,
+     "counting_from": "2021-06-29"
+    },
+    "GBPJPY": {
+     "trades": 256,
+     "avg_trade_r": -0.004490906326823307,
+     "total_pct": -9.363168137216462,
+     "market_change_pct": 40.61708767591119,
+     "time_in_market": 0.997332622032542,
+     "counting_from": "2021-06-29"
+    }
+   },
+   "guard_pct": 35.699999999999996,
+   "guard_real": -229.31068354262302,
+   "guard_copies_median": -44.95376349186743,
+   "checks": {
+    "at least 150 entry days": true,
+    "average above zero with t-stat >= 2.58": false,
+    "profit factor >= 1.15": false,
+    "average above zero at double cost": false,
+    "average trade above zero on >= 8 of 15 markets (6)": false,
+    "positive total in >= 4 of the 6 years 2021-2026 (3)": false,
+    "timing guard: beats >= 95% of slid copies (35.7%)": false
+   },
+   "verdict": "FAIL"
+  },
+  "long_1h": {
+   "stats": {
+    "trades": 7747,
+    "entry_days": 1579,
+    "avg_day_r": -0.009985237152476073,
+    "t": -0.15058766938296186,
+    "pf": 1.0706584527262166,
+    "win_rate": 0.3574286820704789,
+    "avg_trade_r": 0.0967151578742493,
+    "avg_day_r_double_cost": -0.125306412917799,
+    "avg_day_r_before_costs": 0.10533593861284683,
+    "avg_day_r_after_financing": -0.010146429087498056,
+    "total_r": -15.766689463759718,
+    "largest_fall_r": -130.8322578714333,
+    "avg_bars_held": 28.80444042855299,
+    "median_bars_held": 25.0,
+    "avg_trade_pct": 0.010479370802828495,
+    "avg_nights": 0.0021943978314186135,
+    "closed_at_end": 10
+   },
+   "years": {
+    "2021": {
+     "entry_days": 213,
+     "total_r": -15.410599002651466,
+     "avg_day_r": -0.07235023005939656
+    },
+    "2022": {
+     "entry_days": 314,
+     "total_r": -93.5895744147904,
+     "avg_day_r": -0.2980559694738548
+    },
+    "2023": {
+     "entry_days": 321,
+     "total_r": 74.38030385330705,
+     "avg_day_r": 0.23171434222214035
+    },
+    "2024": {
+     "entry_days": 324,
+     "total_r": 34.9357116187847,
+     "avg_day_r": 0.10782627042834785
+    },
+    "2025": {
+     "entry_days": 315,
+     "total_r": -12.318146316264787,
+     "avg_day_r": -0.0391052264008406
+    },
+    "2026": {
+     "entry_days": 92,
+     "total_r": -3.764385202144814,
+     "avg_day_r": -0.0409172304580958
+    }
+   },
+   "markets": {
+    "BTCUSD": {
+     "trades": 692,
+     "avg_trade_r": 0.08906848827009704,
+     "total_pct": -33.28197929599389,
+     "market_change_pct": 31.264234605510488,
+     "time_in_market": 0.45206140552465873,
+     "counting_from": "2021-05-03"
+    },
+    "ETHUSD": {
+     "trades": 715,
+     "avg_trade_r": 0.051850195332369335,
+     "total_pct": -30.142546978217883,
+     "market_change_pct": -26.813029010994573,
+     "time_in_market": 0.4580364940019304,
+     "counting_from": "2021-05-03"
+    },
+    "XAUUSD": {
+     "trades": 464,
+     "avg_trade_r": 0.6205786764002199,
+     "total_pct": 67.56060108978497,
+     "market_change_pct": 163.0310281018282,
+     "time_in_market": 0.48074623295862234,
+     "counting_from": "2021-05-10"
+    },
+    "USA30": {
+     "trades": 480,
+     "avg_trade_r": -0.04491877163550283,
+     "total_pct": -6.4155796288439255,
+     "market_change_pct": 41.98128195810198,
+     "time_in_market": 0.45695681973954766,
+     "counting_from": "2021-05-10"
+    },
+    "DEU30": {
+     "trades": 464,
+     "avg_trade_r": 0.28424540231424017,
+     "total_pct": 28.259203875706213,
+     "market_change_pct": 58.62141294937406,
+     "time_in_market": 0.4771382647652269,
+     "counting_from": "2021-05-10"
+    },
+    "NAS100": {
+     "trades": 468,
+     "avg_trade_r": 0.09116546116921762,
+     "total_pct": 10.082944643011865,
+     "market_change_pct": 93.81782187639341,
+     "time_in_market": 0.46154373457636416,
+     "counting_from": "2021-05-10"
+    },
+    "SPX500": {
+     "trades": 482,
+     "avg_trade_r": -0.012519438000535104,
+     "total_pct": 7.0458897942591845,
+     "market_change_pct": 67.83768433307658,
+     "time_in_market": 0.46583276216586705,
+     "counting_from": "2021-05-10"
+    },
+    "USOIL": {
+     "trades": 463,
+     "avg_trade_r": 0.055411057287349866,
+     "total_pct": 28.35642497655063,
+     "market_change_pct": 31.44848836145091,
+     "time_in_market": 0.4733782443661731,
+     "counting_from": "2021-05-10"
+    },
+    "EURUSD": {
+     "trades": 482,
+     "avg_trade_r": -0.003046488840971971,
+     "total_pct": -0.381695596675484,
+     "market_change_pct": -2.3395738544541578,
+     "time_in_market": 0.4469704329803426,
+     "counting_from": "2021-05-07"
+    },
+    "GBPUSD": {
+     "trades": 501,
+     "avg_trade_r": -0.20701606605294762,
+     "total_pct": -6.559476548346316,
+     "market_change_pct": -2.6603742365272742,
+     "time_in_market": 0.4522282679103511,
+     "counting_from": "2021-05-07"
+    },
+    "USDJPY": {
+     "trades": 479,
+     "avg_trade_r": 0.6296405615947813,
+     "total_pct": 34.1274466596603,
+     "market_change_pct": 45.455461138378126,
+     "time_in_market": 0.4928104151823305,
+     "counting_from": "2021-05-07"
+    },
+    "AUDUSD": {
+     "trades": 510,
+     "avg_trade_r": -0.23100198457510765,
+     "total_pct": -23.1077954479173,
+     "market_change_pct": -7.7115067929188985,
+     "time_in_market": 0.45514315325819404,
+     "counting_from": "2021-05-07"
+    },
+    "USDCAD": {
+     "trades": 518,
+     "avg_trade_r": -0.11834383948109183,
+     "total_pct": -9.567168570805256,
+     "market_change_pct": 12.022463607478029,
+     "time_in_market": 0.4669473684210526,
+     "counting_from": "2021-05-07"
+    },
+    "EURJPY": {
+     "trades": 516,
+     "avg_trade_r": 0.08309875734576627,
+     "total_pct": 1.2710444940274055,
+     "market_change_pct": 42.053698813101434,
+     "time_in_market": 0.48173338515351727,
+     "counting_from": "2021-05-07"
+    },
+    "GBPJPY": {
+     "trades": 513,
+     "avg_trade_r": 0.2530216102083449,
+     "total_pct": 13.936372143311887,
+     "market_change_pct": 41.58602380748482,
+     "time_in_market": 0.4845364163347259,
+     "counting_from": "2021-05-07"
+    }
+   },
+   "guard_pct": 45.800000000000004,
+   "guard_real": 1302.1207612811327,
+   "guard_copies_median": 1374.7244953951883,
+   "checks": {
+    "at least 150 entry days": true,
+    "average above zero with t-stat >= 2.58": false,
+    "profit factor >= 1.15": false,
+    "average above zero at double cost": false,
+    "average trade above zero on >= 8 of 15 markets (9)": true,
+    "positive total in >= 4 of the 6 years 2021-2026 (2)": false,
+    "timing guard: beats >= 95% of slid copies (45.8%)": false
+   },
+   "verdict": "FAIL"
+  },
+  "long_1d": {
+   "stats": {
+    "trades": 275,
+    "entry_days": 234,
+    "avg_day_r": 0.8868212390681083,
+    "t": 3.3030049524560137,
+    "pf": 2.048733899099745,
+    "win_rate": 0.44363636363636366,
+    "avg_trade_r": 0.9715353242568645,
+    "avg_day_r_double_cost": 0.869012918486353,
+    "avg_day_r_before_costs": 0.9046295596498636,
+    "avg_day_r_after_financing": 0.8860650403574436,
+    "total_r": 207.51616994193733,
+    "largest_fall_r": -18.596634255675085,
+    "avg_bars_held": 29.167272727272728,
+    "median_bars_held": 25.0,
+    "avg_trade_pct": 1.8942393237927913,
+    "avg_nights": 0.04363636363636364,
+    "closed_at_end": 13
+   },
+   "years": {
+    "2022": {
+     "entry_days": 26,
+     "total_r": 14.083920464805722,
+     "avg_day_r": 0.5416892486463739
+    },
+    "2023": {
+     "entry_days": 62,
+     "total_r": 65.2843456061008,
+     "avg_day_r": 1.0529733162274322
+    },
+    "2024": {
+     "entry_days": 62,
+     "total_r": 59.435779214711275,
+     "avg_day_r": 0.9586416002372786
+    },
+    "2025": {
+     "entry_days": 62,
+     "total_r": 67.94030379315122,
+     "avg_day_r": 1.095811351502439
+    },
+    "2026": {
+     "entry_days": 22,
+     "total_r": 0.7718208631683569,
+     "avg_day_r": 0.03508276650765258
+    }
+   },
+   "markets": {
+    "BTCUSD": {
+     "trades": 21,
+     "avg_trade_r": 1.9805901323450503,
+     "total_pct": 126.56547060216703,
+     "market_change_pct": 80.60152704506338,
+     "time_in_market": 0.43709043250327656,
+     "counting_from": "2022-02-14"
+    },
+    "ETHUSD": {
+     "trades": 21,
+     "avg_trade_r": 1.6092937608399513,
+     "total_pct": 130.34912058733607,
+     "market_change_pct": -19.78566869582523,
+     "time_in_market": 0.4239842726081258,
+     "counting_from": "2022-02-14"
+    },
+    "XAUUSD": {
+     "trades": 15,
+     "avg_trade_r": 3.76519911186558,
+     "total_pct": 77.64885058980595,
+     "market_change_pct": 159.61981253463878,
+     "time_in_market": 0.5656565656565656,
+     "counting_from": "2022-06-16"
+    },
+    "USA30": {
+     "trades": 21,
+     "avg_trade_r": 0.38347118399690366,
+     "total_pct": 15.618874535506205,
+     "market_change_pct": 64.67926087251831,
+     "time_in_market": 0.5606060606060606,
+     "counting_from": "2022-06-16"
+    },
+    "DEU30": {
+     "trades": 23,
+     "avg_trade_r": 0.846364369763521,
+     "total_pct": 26.670162094017254,
+     "market_change_pct": 87.99787014248261,
+     "time_in_market": 0.5227502527805864,
+     "counting_from": "2022-06-16"
+    },
+    "NAS100": {
+     "trades": 17,
+     "avg_trade_r": 1.4358493422833696,
+     "total_pct": 49.19231417246066,
+     "market_change_pct": 137.8380172464,
+     "time_in_market": 0.498989898989899,
+     "counting_from": "2022-06-16"
+    },
+    "SPX500": {
+     "trades": 19,
+     "avg_trade_r": 1.2809617655585555,
+     "total_pct": 41.621601100815916,
+     "market_change_pct": 93.31766072445302,
+     "time_in_market": 0.601010101010101,
+     "counting_from": "2022-06-16"
+    },
+    "USOIL": {
+     "trades": 14,
+     "avg_trade_r": 0.06622032343399045,
+     "total_pct": -2.109393900687173,
+     "market_change_pct": -25.091185145110916,
+     "time_in_market": 0.40606060606060607,
+     "counting_from": "2022-06-16"
+    },
+    "EURUSD": {
+     "trades": 14,
+     "avg_trade_r": 1.4863614330918042,
+     "total_pct": 18.892484312346266,
+     "market_change_pct": 13.18943001997237,
+     "time_in_market": 0.47052947052947053,
+     "counting_from": "2022-06-14"
+    },
+    "GBPUSD": {
+     "trades": 17,
+     "avg_trade_r": 0.4787641432015724,
+     "total_pct": 9.724656861772468,
+     "market_change_pct": 12.806575854077384,
+     "time_in_market": 0.4805194805194805,
+     "counting_from": "2022-06-14"
+    },
+    "USDJPY": {
+     "trades": 17,
+     "avg_trade_r": 0.6925271328492318,
+     "total_pct": 13.509102686114687,
+     "market_change_pct": 17.20261032614312,
+     "time_in_market": 0.5454545454545454,
+     "counting_from": "2022-06-14"
+    },
+    "AUDUSD": {
+     "trades": 17,
+     "avg_trade_r": -0.11684691105889439,
+     "total_pct": -1.4940812730138298,
+     "market_change_pct": 4.465988325545522,
+     "time_in_market": 0.5104895104895105,
+     "counting_from": "2022-06-14"
+    },
+    "USDCAD": {
+     "trades": 19,
+     "avg_trade_r": 0.25494657224619155,
+     "total_pct": 1.663223685362996,
+     "market_change_pct": 5.3496957153007285,
+     "time_in_market": 0.5134865134865135,
+     "counting_from": "2022-06-14"
+    },
+    "EURJPY": {
+     "trades": 17,
+     "avg_trade_r": 0.8361449838595485,
+     "total_pct": 11.452136512752132,
+     "market_change_pct": 32.69602943365732,
+     "time_in_market": 0.5104895104895105,
+     "counting_from": "2022-06-14"
+    },
+    "GBPJPY": {
+     "trades": 23,
+     "avg_trade_r": 0.013892591666505217,
+     "total_pct": 1.6112914762610022,
+     "market_change_pct": 32.285645694447005,
+     "time_in_market": 0.5494505494505495,
+     "counting_from": "2022-06-14"
+    }
+   },
+   "guard_pct": 70.89999999999999,
+   "guard_real": 362.69852430953534,
+   "guard_copies_median": 315.3469454959446,
+   "checks": {
+    "at least 150 entry days": true,
+    "average above zero with t-stat >= 2.58": true,
+    "profit factor >= 1.15": true,
+    "average above zero at double cost": true,
+    "average trade above zero on >= 8 of 15 markets (14)": true,
+    "positive total in >= 4 of the 6 years 2021-2026 (5)": true,
+    "timing guard: beats >= 95% of slid copies (70.9%)": false
+   },
+   "verdict": "FAIL"
+  }
+ },
+ "run_on": "2026-12-04",
+ "data_last_bar": "2026-04-20 23:00:00+00:00"
+}

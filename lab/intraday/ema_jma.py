@@ -133,7 +133,7 @@ def signals(close):
 def night_index(t):
     """Number of the New York trading day (17:00 to 17:00) that holds time t."""
     x = pd.DatetimeIndex(t).tz_convert(NY).tz_localize(None) - pd.Timedelta(hours=17)
-    return (x.floor("D").asi8 // 86_400_000_000_000).astype(np.int64)
+    return (x.floor("D").as_unit("ns").asi8 // 86_400_000_000_000).astype(np.int64)      # as_unit: pandas 3 reads times in microseconds
 
 
 def trades(b, bs, ss, m, side, start=WARMUP):
@@ -273,7 +273,7 @@ def quarantine(markets):
     rows = []
     for m in markets:
         b = make_bars(load_hourly(m, until=None), "4h"); bs, ss = signals(b["close"])
-        start = int(np.searchsorted(pd.DatetimeIndex(b["t_open"]).asi8, CUT.value))
+        start = int(np.searchsorted(pd.DatetimeIndex(b["t_open"]).as_unit("ns").asi8, CUT.as_unit("ns").value))
         rows.append(trades(b, bs, ss, m, 1, start=start))
     tr = pd.concat([t for t in rows if len(t)], ignore_index=True)
     st = stats(tr)
@@ -374,6 +374,8 @@ def check():
     assert s["entry"].tolist() == [o[8], o[23]] and s["exit"].tolist() == [o[19], o[31]]
     assert abs(s.iloc[1].r - ((o[23] - o[31] - cost * (o[23] + o[31])) / A[22])) < 1e-12
     assert np.isnan(s.iloc[0].r)                                                   # no ATR yet at bar 7: a real run starts after 300 bars
+    assert night_index(pd.DatetimeIndex(["2024-01-05 21:00", "2024-01-08 21:00"], tz="UTC").as_unit("us")).tolist()[1] - \
+        night_index(pd.DatetimeIndex(["2024-01-05 21:00"], tz="UTC").as_unit("s")).tolist()[0] == 3     # Friday 16:00 to Monday 16:00 New York
     bs2 = np.zeros(n, bool); bs2[n - 1] = True
     assert len(trades(b, bs2, np.zeros(n, bool), "XAUUSD", 1, start=0)) == 0        # a signal on the last bar cannot be filled
 

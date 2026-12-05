@@ -43,6 +43,13 @@ Find out whether any mechanical trading idea survives the checks in `LAB_RULES.m
 - QuantConnect's free plan can run intraday SPX option tests: about 6 minutes for four years of minute data, at most 10,000 orders a backtest, no Object Store; results come out through the log.
 - Study 17 has its own bar (two rules); the attempt count stays 119.
 
+## Study 18: "EMA 8-13-21 + JMA 55" crossover from a TradingView script (2026-12-04)
+- Source: @barbaros1543 on X linked a free TradingView indicator for Turkish stocks (osmnbayram, script MbJmnHQ9, published that day, no backtest). Buy when EMA 8 > EMA 13 > EMA 21 and EMA 8 is above the script's 55-bar Jurik-style average; sell when any of the three EMAs crosses under it. Rules: "Study 18" in `LAB_RULES.md`. Code: `intraday/ema_jma.py`, checked after the run by `intraday/ema_jma_verify.py`. Journal entry of 2026-12-04.
+- FAIL. Long only, 4-hour bars, fifteen markets, June 2021 to April 20, 2026: +0.21R a day, t 1.85 (2.58 needed), profit factor 1.22, and the timing guard beat only 36% of slid copies. It made about half of what rising markets made while holding them about half the time. The mirror short lost (t -3.3); both sides together about zero. Daily bars looked strong on the surface (t 3.3, profit factor 2.05) and also failed the guard (71%). An assumed 0.02% a night of financing takes the 4-hour result below zero.
+- Moving-average trend rules tested so far: Volrix V2 (fifteen rules), MA slope + ATR trail, EMA13 touch, `valeyre_ema_trend` and this one. All failed, the same way: long-only gains match the exposure to markets that rose, and the short side loses. A new long-only moving-average crossover is answered already unless it brings information beyond the price trend.
+- pandas 3 reads CSV times in microseconds: never divide `asi8` by a nanosecond constant without `as_unit("ns")` first.
+- Study 18 has its own bar; the attempt count stays 119.
+
 ## Done
 - Lab built and run on two seed ideas (both rejected). See `JOURNAL.md`.
 - 96 ideas tested before the lab existed. None passed.
