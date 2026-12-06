@@ -1,0 +1,38 @@
+id: quantpedia_thanksgiving_christmas
+title: "Thanksgiving and Christmas Trading Strategies"
+authors: "Quantpedia (blog post; no author name was read)"
+published: "2025-10-30"      # date in the page's metadata
+url: "https://quantpedia.com/thanksgiving-and-christmas-trading-strategies/"
+found: "2026-12-06"
+status: cant_test
+market: "Amazon shares (AMZN) around Thanksgiving; the gold fund GLD around Christmas. DIA, XLY and XLP are studied but get no rule."
+timeframe: "Daily data; one trade a year per rule, held about 7 to 8 trading days"
+data_needed:
+  - "daily prices of Amazon shares"
+  - "daily prices of the gold fund GLD (or gold) over about 20 Christmases"
+  - "the US holiday dates"
+testable_here: false
+why_not: "The Thanksgiving rule trades one stock, which the lab does not hold. The Christmas rule trades gold once a year: the lab's history from April 2021 holds five Christmases and three test years, so three trades, which no check can judge."
+missing_data:
+  - daily_stock_prices
+  - longer_history
+formulas:
+  - name: "Day count"
+    definition: "D = the holiday; D-k and D+k = k trading days before and after it"
+    variables: "The post averages each day's return from D-10 to D+10 across the years and reads the rules off that picture."
+rules:
+  entry_long: "Rule 1: buy AMZN five trading days before Thanksgiving Day. Rule 2: buy GLD two days before Christmas (23 December)."
+  entry_short: "None."
+  exit: "Rule 1: sell three trading days after Thanksgiving. Rule 2: sell five trading days after Christmas, about the first trading day of the new year."
+  holding_period: "About 8 trading days (rule 1) and 7 (rule 2)"
+reported_results:
+  sample_period: "18 November 2004 to 31 December 2024"
+  markets: "AMZN and GLD (data from EODHD)"
+  headline: "AMZN at Thanksgiving: 5.18% a year, volatility 9.30%, largest fall 15.88%, Sharpe 0.56. GLD at Christmas: 2.48% a year, volatility 2.51%, largest fall 4.34%, Sharpe 0.99."
+  costs_included: "Not mentioned"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Read through the page-reading helper on 2026-12-06. Both windows were chosen after looking at the average return by day in the same 20 years, with no held-back part, so about 20 trades each carry the whole result. The post does not say whether returns are close to close or give a time of day. The lab's gold bars could run the Christmas rule, but three trades in the test years cannot pass or fail anything, and a monthly rule already showed this limit on 2026-12-05 (`spy_earnings_month`). The gold rule's 2.48% a year is about 0.35% a trade before costs, against the lab's gold round trip of 0.012%, so costs are not the problem; the sample is."

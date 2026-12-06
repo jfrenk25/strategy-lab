@@ -1,0 +1,38 @@
+id: ssrn_7688304
+title: "The Asymmetry of Basis Momentum in Commodity Futures"
+authors: "Dennis Jung, Bjoern Uhl"
+published: "2026-11-13"      # the version the summary cites
+url: "https://alphaarchitect.com/commodity-basis-momentum-positive-signals/"
+found: "2026-12-06"
+status: cant_test
+market: "43 commodity futures (the 24 S&P GSCI markets for part of the analysis)"
+timeframe: "Monthly signal and, by implication, monthly rebalance"
+data_needed:
+  - "monthly returns of the nearest and the next contract for 43 commodity futures"
+  - "history from 1990 for the backtest (1960 for the regressions)"
+testable_here: false
+why_not: "The signal compares a commodity's nearest contract with the next one out over 12 months. The lab has one price series each for gold and oil only, no second contract and no history before 2021."
+missing_data:
+  - futures_curves
+  - futures_universe
+  - longer_history
+formulas:
+  - name: "Basis momentum"
+    definition: "BM(i,t) = R1(i, t-12..t) - R2(i, t-12..t), divided by market i's monthly volatility"
+    variables: "R1: the 12-month return of the nearest contract. R2: the 12-month return of the next contract. The scaling by each market's own volatility is described in words on the page; the exact formula was not shown. The signal is from Boons and Porras Prado (Journal of Finance, 2019)."
+rules:
+  entry_long: "Hold a commodity long, sized by its signal, when its basis momentum is positive."
+  entry_short: "None in the version the paper prefers. The older two-sided version also shorts a negative signal, which the paper finds earns nothing."
+  exit: "Leave when the signal is no longer positive at the next monthly reading."
+  holding_period: "One month at a time"
+reported_results:
+  sample_period: "Backtest February 1990 to June 2024; regressions 1960 to 2024"
+  markets: "43 commodity futures"
+  headline: "Positive-only Sharpe 0.85 before costs and 0.71 after (two-sided 0.63 and 0.35; holding everything 0.43). Extra return over the two-sided and long-only versions 0.33% a month, t 3.3. Since 2010 the extra return is 0.17% a month and not significant."
+  costs_included: "Yes for the after-cost figures: 10 basis points per unit traded and both legs of every roll"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Read through the page-reading helper on 2026-12-06 from an Alpha Architect summary; the SSRN paper itself was not opened (SSRN pages refuse automated reading). The summary flags that the authors chose to split the signal at zero after seeing the data, that the gain of 0.22 in Sharpe over the two-sided rule is not statistically significant, and that the effect is weak after 2010 (t 0.8 with the base volatility window). Stated reason: the theory of storage, where a nearest contract that outruns the next signals scarcity. Nobody is named on the losing side. Weights and rebalance day are not given in the summary."

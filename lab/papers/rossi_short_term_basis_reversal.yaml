@@ -1,0 +1,40 @@
+id: rossi_short_term_basis_reversal
+title: "Short-Term Basis Reversal (as presented in the post 'When Futures Overreact: A Weekly Edge Across the Futures Curve')"
+authors: "Rossi, Zhang and Zhu (the paper); Quant Returns newsletter (the post that was read)"
+published: "2025-07-25"      # date of the post; the paper's own date was not read
+url: "https://quantreturns.substack.com/p/when-futures-overreact-a-weekly-edge"
+found: "2026-12-06"
+status: cant_test
+market: "A broad set of futures: stock indices, metals, energy, grains and livestock in the post; commodities only in the paper. The contract list is not given."
+timeframe: "Weekly signal, weekly rebalance on Fridays, one-week hold"
+data_needed:
+  - "weekly prices of the first and the second nearby contract for each future"
+  - "a few dozen futures markets from 2007"
+testable_here: false
+why_not: "The signal is the gap between the nearest and the second-nearest futures contract. The lab holds one price series per market and no second contract, and its fifteen markets are too few to rank."
+missing_data:
+  - futures_curves
+  - futures_universe
+formulas:
+  - name: "Spread return"
+    definition: "S(i,t) = r1(i,t) - r2(i,t)"
+    variables: "r1: last week's return of market i's nearest contract. r2: the same week's return of its second-nearest contract. The post shows the formula as a picture; this is its wording put into symbols."
+  - name: "Reversal"
+    definition: "S(i,t+1) = a + b * S(i,t), with b expected below zero"
+    variables: "The post's regression, also shown only as a picture."
+rules:
+  entry_long: "Each Friday rank every market by S. Buy the 4 markets with the most negative S (the front contract lagged)."
+  entry_short: "Sell short the 4 markets with the most positive S (the front contract ran ahead)."
+  exit: "Close at the next Friday's ranking."
+  holding_period: "One week, equal weights"
+reported_results:
+  sample_period: "2007 to 2025 (the post's own backtest)"
+  markets: "The post's own futures set, not listed"
+  headline: "9.68% a year, Sharpe 0.92, volatility 10.6%, largest fall about 17%, beta about zero. A three-group split (low minus high) earns about 10% a year, t-stat 3.91."
+  costs_included: "Not mentioned"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Read through the page-reading helper on 2026-12-06 from a newsletter post, not from the paper, which the post names without a link. The numbers are the newsletter's and not the paper's. The post is unclear on what is traded: it says 4 long and 4 short and also '8 contracts' per leg, and it does not say whether a position is the front contract alone or the front against the second. Its formulas, equity curve and table are pictures the helper could not read. Stated reason: the front contract reacts first and overshoots, the second lags, and the gap closes. Nobody is named on the losing side. Costs matter here: eight positions turned over every week."

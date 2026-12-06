@@ -1701,5 +1701,59 @@
   ],
   "timed": false,
   "universe": "fifteen"
+ },
+ {
+  "name": "bw_mfi_state",
+  "hash": "9ebe6c1419a9",
+  "added": "2026-12-06",
+  "source": "B. Williams, \"Trading Chaos\", Market Facilitation Index, via https://en.wikipedia.org/wiki/Market_facilitation_index and https://www.luxalgo.com/library/concept/bill-williams-market-facilitation-index.md",
+  "summary": "state 1: range per unit of volume and volume both rose from the last bar, point with the bar; state 2: range per volume rose and volume fell, point with the bar; state 3: range per volume fell and volume rose, then +1 at the first close above that bar's high within 3 bars, -1 below its low.",
+  "variants": [
+   {
+    "state": 1
+   },
+   {
+    "state": 2
+   },
+   {
+    "state": 3
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
+ },
+ {
+  "name": "crabel_nbar_nr",
+  "hash": "23311d2e08f0",
+  "added": "2026-12-06",
+  "source": "T. Crabel, \"Day Trading with Short Term Price Patterns and Opening Range Breakout\" (1990), 2-Bar NR, via https://oxfordstrat.com/trading-strategies/narrow-range/",
+  "summary": "The n bars before this one had, taken together, a narrower range than any n-bar stretch in the look bars before them: +1 if this bar closes above its open by more than twice the 10-bar average of min(high-open, open-low), -1 if it closes that far below.",
+  "variants": [
+   {
+    "n": 2,
+    "look": 20
+   },
+   {
+    "n": 3,
+    "look": 20
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
+ },
+ {
+  "name": "pivot_trap_reversal",
+  "hash": "8f36328aa05c",
+  "added": "2026-12-06",
+  "source": "Oxford Strat, \"Reversal Patterns: Part 1\", https://oxfordstrat.com/trading-strategies/reversal-patterns-1/, after T. Crabel (1990) and R. Wyckoff",
+  "summary": "-1 when, within `trap` bars of the first trade above the latest swing high (size `size`), a bar closes below the two closes before it, below the swing high, below its open and its mid-point, with a wider range than the bar before; +1 for the mirror image at a swing low.",
+  "variants": [
+   {
+    "size": 5,
+    "trap": 5
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
  }
 ]

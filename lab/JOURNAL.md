@@ -4010,3 +4010,15 @@ Attempt counter starts at 96.
 - `ql_sma_cross_fast50_slow200.follow.against_trend.london.stop3_rr2.5`
 - `ql_renko_k3_n14.follow.none.ny.stop3_rr2.5`
 - Forward trades count from 2026-12-06 00:00 UTC. Verdict at 200 trades. Rules: "Forward watch" in `LAB_RULES.md`.
+
+### 2026-12-06 · screen survivor 499 · `pivot_trap_reversal_size5_trap5.fade.with_trend.ny.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 48986c4a75). No stated reason.
+- Screen years: 1289 trades, profit factor 1.11, t-stat 1.78
+- Confirm years: 887 trades, profit factor 0.81, -132.9R, t-stat -2.88 (needed 3.72); markets 2 of 15; double-cost profit factor 0.76; beats 0% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.72 (bar for survivor 499)
+
+### 2026-12-06 · screen batch · 960 ideas
+- New triggers registered: bw_mfi_state, crabel_nbar_nr, pivot_trap_reversal.
+- Passed the screen: 1. Confirmed on unseen years: 0. Candidates: 0.
+- Totals under version 4: 26720 of 26720 catalogue ideas screened, 344 survivors (499 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
+- Every screened idea is in `lab/screen/log.csv`.
