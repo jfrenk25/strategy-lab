@@ -1,0 +1,40 @@
+id: oxfordstrat_volume_filters_1
+title: "Volume Filters (Part 1): Entry & Exit"
+authors: "Oxford Strat R&D page, combining R. Donchian's price channels with the volume confirmation of R. D. Edwards and J. Magee, 'Technical Analysis of Stock Trends'"
+published: "2017-07-31"      # the page is undated; this is the last day of its test sample
+url: "https://oxfordstrat.com/trading-strategies/volume-filters-1/"
+found: "2026-12-07"
+status: extracted
+market: "42 US futures: commodities, currencies, interest rates and equity indexes"
+timeframe: "Daily bars; a trend-following hold of weeks to months"
+data_needed:
+  - "daily open, high, low, close and volume"
+testable_here: true
+why_not: ""
+missing_data: []
+formulas:
+  - name: "Price channels"
+    definition: "EntryUp = highest high of the last N bars; EntryDn = lowest low of the last N bars; ExitUp and ExitDn the same over M bars"
+    variables: "N: Entry_Look_Back, swept from 5 to 200 (the tables use 50, 100, 150 and 200). M = N times Exit_Index / 100, with Exit_Index 50 in the tables."
+  - name: "Signed volume"
+    definition: "UpVolume = Volume if Close > Open; DnVolume = -Volume if Close < Open"
+    variables: "The page does not say what a bar with Close equal to Open counts as."
+  - name: "Volume channels"
+    definition: "UpVolCh = highest UpVolume of the last N bars; DnVolCh = lowest DnVolume of the last N bars (and the same over M bars for exits)"
+    variables: "N and M as above."
+rules:
+  entry_long: "High[i] > EntryUp[i-1] and UpVolume[i] > UpVolCh[i-1]: buy at the next open."
+  entry_short: "Low[i] < EntryDn[i-1] and DnVolume[i] < DnVolCh[i-1]: sell at the next open."
+  exit: "Long: Low[i] < ExitDn[i-1] and DnVolume[i] < the exit DnVolCh[i-1], sell at the next open. Short: the mirror image (the page prints 'sell' here, most likely a slip for 'buy'). A stop 6 times the 20-day ATR from the entry is used for sizing."
+  holding_period: "Until the opposite, shorter channel breaks on record volume"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "1980-01-01 to 2017-07-31"
+  markets: "42 US futures"
+  headline: "With the volume filter: profit factor 1.47, 1.26, 1.24 and 1.07 for N = 200, 150, 100 and 50 (Sharpe 0.81 to 0.43). Without it: 1.45, 1.25, 1.22 and 1.05 (Sharpe 0.95 to 0.49). The page rates the idea C and says the volume filters do not improve a plain price breakout."
+  costs_included: "100 USD per round turn in the tables"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: pending
+may_stop_working: ""
+notes: "Read on 2026-12-07 through the page-reading helper, in its own words; the two books were not opened. NOT coded, for three reasons. The exit is a channel exit, which the lab's signal engine does not have. A 200-day channel on daily bars needs most of a year of warm-up and trades a few times a year per market, so the lab's three test years could not reach 150 trades. And the class is closed here: channel breakouts (`donchian_breakout`) and two trend rules in position mode have failed, and STATE.md says not to test another trend rule on these markets. The lab's volume is a CFD's and is nearly flat through the day, so a record-volume test on it would not mean what the page means. The source's own finding is that the filter adds nothing. Not written as a trigger: it is the built-in breakout and vol_spike on the same bar."

@@ -1755,5 +1755,33 @@
   ],
   "timed": false,
   "universe": "fifteen"
+ },
+ {
+  "name": "hill_three_bar_momentum",
+  "hash": "a7ecbddc466e",
+  "added": "2026-12-07",
+  "source": "J. R. Hill, \"Stock & Commodity Market Trend Trading by Advanced Technical Analysis\" (1977), via Oxford Strat, \"3-Bar Momentum Pattern\", https://oxfordstrat.com/trading-strategies/3-bar-momentum-pattern/",
+  "summary": "+1 when three up bars in a row have rising closes and lows, a true range that grew twice, and a last step in the close and in the high larger than the step before; -1 for the mirror image.",
+  "variants": [
+   {
+    "bars": 3
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
+ },
+ {
+  "name": "smash_hidden",
+  "hash": "8b67da59dee5",
+  "added": "2026-12-07",
+  "source": "L. Williams, hidden smash day, via Oxford Strat, \"Smash Day Pattern (Type A)\", https://oxfordstrat.com/trading-strategies/smash-day-pattern-a1/",
+  "summary": "+1 when the previous bar closed above the close before it but in the bottom quarter of its own range and this bar closes above its high; -1 when the previous bar closed lower but in its top quarter and this bar closes below its low.",
+  "variants": [
+   {
+    "edge": 0.25
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
  }
 ]

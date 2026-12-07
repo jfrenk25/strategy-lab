@@ -1,0 +1,40 @@
+id: oxfordstrat_3bar_momentum
+title: "3-Bar Momentum Pattern (Filter & Exit)"
+authors: "Oxford Strat R&D page, restating J. R. Hill, 'Stock & Commodity Market Trend Trading by Advanced Technical Analysis' (Commodity Research Institute, 1977)"
+published: "1977-01-01"      # the book's year; the day is a placeholder. The web page is undated; its test ends 2015-07-31
+url: "https://oxfordstrat.com/trading-strategies/3-bar-momentum-pattern/"
+found: "2026-12-07"
+status: extracted
+market: "42 US futures: commodities, currencies, interest rates and equity indexes"
+timeframe: "Daily bars; held for a set number of days (swept from 1 to 50, no default given)"
+data_needed:
+  - "daily open, high, low and close"
+testable_here: true
+why_not: ""
+missing_data: []
+formulas:
+  - name: "True range"
+    definition: "TR[i] = max(High[i], Close[i-1]) - min(Low[i], Close[i-1])"
+    variables: "i: the current bar; High, Low, Close: that bar's prices."
+  - name: "Bullish setup (all six must hold)"
+    definition: "A: TR[i] > TR[i-1] > TR[i-2]. B: Close > Open on bars i, i-1, i-2. C: Close[i] > Close[i-1] > Close[i-2]. D: Close[i] - Close[i-1] > Close[i-1] - Close[i-2]. E: High[i] - High[i-1] > High[i-1] - High[i-2]. F: Low[i] > Low[i-1] > Low[i-2]."
+    variables: "The bearish setup mirrors it: three down bars, falling closes and highs, and a larger last fall in the close and in the low."
+  - name: "Trend filter"
+    definition: "Longs only if High[i] > highest high of the L bars before; shorts only if Low[i] < lowest low of the L bars before"
+    variables: "L: Filter_Look_Back, swept from 2 to 100 in steps of 2, no default given. The page says that at L = 2 every setup is taken."
+rules:
+  entry_long: "After a bullish setup that passes the trend filter, buy at the next bar's open."
+  entry_short: "After a bearish setup that passes the trend filter, sell at the next bar's open."
+  exit: "Whichever comes first: the close of the n-th day (n = Time_Index); a stop one tick beyond the far end of the three-bar pattern; a stop 6 times the 20-day ATR from the entry."
+  holding_period: "1 to 50 days (swept)"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "1980-01-01 to 2015-07-31"
+  markets: "42 US futures"
+  headline: "No figures in the text (they are in charts the helper could not read). The page rates the idea C on its A to D scale and says the trend filter helps, longer holds do better, and the pattern has got worse since 2007."
+  costs_included: "One chart with no costs, one with 50 USD per round turn"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: pending
+may_stop_working: ""
+notes: "Read on 2026-12-07 through the page-reading helper, which gave the rules in its own words; the book was not opened and the setup diagrams were not seen. NOT coded: the exit is a set number of days and a stop behind the pattern, neither of which the lab's signal engine has (it exits at fixed ATR stops and targets), and the page gives no default for the holding time or the filter length, so there is no single rule to run as written. The page does not say what happens when both or neither filter condition holds. No reason and no loser are given. The three-bar event itself was written as a screen trigger on 1-hour bars (`hill_three_bar_momentum`); that is not a test of this rule on daily bars."

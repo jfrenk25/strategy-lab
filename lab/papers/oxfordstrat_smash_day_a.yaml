@@ -1,0 +1,41 @@
+id: oxfordstrat_smash_day_a
+title: "Smash Day Pattern (Type A): Filter & Exit"
+authors: "Oxford Strat R&D page, on Larry Williams' smash day patterns (the page cites no book)"
+published: "2011-12-31"      # the page is undated; this is the last day of its test sample
+url: "https://oxfordstrat.com/trading-strategies/smash-day-pattern-a1/"
+found: "2026-12-07"
+status: extracted
+market: "42 US futures: commodities, currencies, interest rates and equity indexes"
+timeframe: "Daily bars; held for a set number of days (swept from 1 to 40, no default given)"
+data_needed:
+  - "daily open, high, low and close"
+  - "prices inside the entry day, to fill a resting order at yesterday's high or low"
+testable_here: true
+why_not: ""
+missing_data: []
+formulas:
+  - name: "Long setup"
+    definition: "Close[i-1] > Close[i-2] and Close[i-1] <= Low[i-1] + 0.25 * (High[i-1] - Low[i-1])"
+    variables: "i: the current bar. Yesterday closed up on the day before, yet in the bottom quarter of its own range."
+  - name: "Short setup"
+    definition: "Close[i-1] < Close[i-2] and Close[i-1] >= High[i-1] - 0.25 * (High[i-1] - Low[i-1])"
+    variables: "Yesterday closed down, yet in the top quarter of its own range."
+  - name: "Trend filter"
+    definition: "Long: Close[i-1] > Close[i-T]. Short: Close[i-1] < Close[i-T]"
+    variables: "T: Trend_Index, swept from 2 to 80 in steps of 2, no default given."
+rules:
+  entry_long: "After a long setup that passes the filter, buy with a resting order one tick above yesterday's high."
+  entry_short: "After a short setup that passes the filter, sell with a resting order one tick below yesterday's low."
+  exit: "The close of the n-th day (n = Time_Index); a 'quick exit' stop one tick beyond the worse of the entry bar's and the previous bar's low (long) or high (short); a stop 6 times the 20-day ATR from the entry. The page does not say whether the quick exit is always on."
+  holding_period: "1 to 40 days (swept)"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "1980-01-01 to 2011-12-31"
+  markets: "42 US futures"
+  headline: "No figures in the text (they are in charts the helper could not read). The page rates the idea C on its A to D scale."
+  costs_included: "One chart with no costs, one with 50 USD per round turn"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: pending
+may_stop_working: ""
+notes: "Read on 2026-12-07 through the page-reading helper, in its own words; Williams' book was not opened. NOT coded: the entry is a resting order inside the day and the exits are a set number of days and a stop behind the entry bar, none of which the lab's signal engine has, and the page gives no default for the trend length or the holding time, so there is no single rule to run as written. The page gives no reason for the pattern and names no loser. Its types B and C (a close below the previous bar's low, then a break of that bar's high) were read the same day: B is rated B, C is rated D, and their event is the registered trigger `smash_day`. The type A event was written as a screen trigger on 1-hour bars (`smash_hidden`); that is not a test of this rule on daily bars."

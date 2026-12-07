@@ -4022,3 +4022,39 @@ Attempt counter starts at 96.
 - Passed the screen: 1. Confirmed on unseen years: 0. Candidates: 0.
 - Totals under version 4: 26720 of 26720 catalogue ideas screened, 344 survivors (499 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
 - Every screened idea is in `lab/screen/log.csv`.
+
+### 2026-12-07 · screen survivor 500 · `hill_three_bar_momentum_bars3.fade.with_trend.ny.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id fdf68c4072). No stated reason.
+- Screen years: 474 trades, profit factor 1.27, t-stat 2.41
+- Confirm years: 342 trades, profit factor 0.92, -21.5R, t-stat -0.74 (needed 3.72); markets 7 of 15; double-cost profit factor 0.86; beats 23% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.72 (bar for survivor 500)
+
+### 2026-12-07 · screen survivor 501 · `smash_hidden_edge0.25.follow.with_trend.any.stop3_rr1.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 4a996a1ed6). No stated reason.
+- Screen years: 497 trades, profit factor 1.16, t-stat 1.65
+- Confirm years: 385 trades, profit factor 0.86, -34.6R, t-stat -1.44 (needed 3.72); markets 6 of 15; double-cost profit factor 0.80; beats 16% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.72 (bar for survivor 501)
+
+### 2026-12-07 · screen survivor 502 · `smash_hidden_edge0.25.follow.high_vol.any.stop3_rr1.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 7c44c406a1). No stated reason.
+- Screen years: 449 trades, profit factor 1.20, t-stat 1.87
+- Confirm years: 349 trades, profit factor 0.75, -59.3R, t-stat -2.68 (needed 3.72); markets 5 of 15; double-cost profit factor 0.70; beats 3% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.72 (bar for survivor 502)
+
+### 2026-12-07 · screen survivor 503 · `smash_hidden_edge0.25.follow.none.london.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id fe82695102). No stated reason.
+- Screen years: 245 trades, profit factor 1.29, t-stat 1.84
+- Confirm years: 171 trades, profit factor 0.72, -39.0R, t-stat -1.99 (needed 3.72); markets 4 of 15; double-cost profit factor 0.67; beats 6% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.72 (bar for survivor 503)
+
+### 2026-12-07 · screen survivor 504 · `smash_hidden_edge0.25.follow.high_vol.any.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id fef5607a89). No stated reason.
+- Screen years: 441 trades, profit factor 1.20, t-stat 1.77
+- Confirm years: 344 trades, profit factor 0.69, -85.0R, t-stat -3.18 (needed 3.72); markets 2 of 15; double-cost profit factor 0.65; beats 1% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.72 (bar for survivor 504)
+
+### 2026-12-07 · screen batch · 320 ideas
+- New triggers registered: hill_three_bar_momentum, smash_hidden.
+- Passed the screen: 5. Confirmed on unseen years: 0. Candidates: 0.
+- Totals under version 4: 27040 of 27040 catalogue ideas screened, 349 survivors (504 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
+- Every screened idea is in `lab/screen/log.csv`.

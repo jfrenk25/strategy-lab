@@ -1,0 +1,38 @@
+id: oxfordstrat_friday_momentum
+title: "Short-Term Trading: Friday Momentum with Weekday Filter"
+authors: "Oxford Strat R&D page, on Joe Krutsinger's 'One Night Stand' system as reported in N. F. Freeburg, 'Formula Research' (September 1994)"
+published: "1994-09-01"      # the month of the cited newsletter; the day is a placeholder. The web page is undated; its test ends 2015-03-31
+url: "https://oxfordstrat.com/trading-strategies/short-term-trading-friday-momentum/"
+found: "2026-12-07"
+status: extracted
+market: "42 US futures: commodities, currencies, interest rates and equity indexes"
+timeframe: "Daily bars; entered on a Friday, closed at the next day's open (usually Monday)"
+data_needed:
+  - "daily open, high, low and close"
+  - "prices inside Friday, to fill a resting order at a level"
+testable_here: true
+why_not: ""
+missing_data: []
+formulas:
+  - name: "Trend"
+    definition: "FastMA = simple average of the last 10 closes; SlowMA = simple average of the last 40 closes"
+    variables: "The page sweeps the slow length from 20 to 80 and sets the fast length to a quarter of it; 10 and 40 are the values in its text."
+  - name: "Entry levels"
+    definition: "HH = highest high of the last 4 days; LL = lowest low of the last 8 days"
+    variables: "The page sweeps the long lookback from 1 to 30 and sets the short lookback to twice it; 4 and 8 are the values in its text."
+rules:
+  entry_long: "On a Friday with FastMA above SlowMA, buy with a resting order one tick above HH of the days before."
+  entry_short: "On a Friday with FastMA below SlowMA, sell with a resting order one tick below LL of the days before."
+  exit: "At the next trading day's open. A stop 6 times the 20-day ATR from the entry is used for sizing."
+  holding_period: "One weekend"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "1980-01-01 to 2015-03-31"
+  markets: "42 US futures"
+  headline: "No figures in the text. The page rates the idea D on its A to D scale and says that with realistic costs it stopped working in every market group after 1993. It also says placing the order one tick beyond the level, not at it, changes the result a lot."
+  costs_included: "Charts at 10 to 50 USD per round turn, and one with none"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: pending
+may_stop_working: ""
+notes: "Read on 2026-12-07 through the page-reading helper, in its own words; the newsletter was not opened. NOT coded: the entry is a resting order inside Friday and the exit is the next open, a clock exit the lab's signal engine does not have. The lab's history holds about 150 Fridays per market in its three test years, so even with an engine for it the count would be thin. The source's own verdict is that the edge has been gone for thirty years after costs, and a result that hangs on one tick is a cost result. No reason and no loser are given. Not written as a trigger: on 1-hour bars it is the built-in breakout on one weekday under the trend filter. The carry-over of Friday's direction into Monday is already screened as `friday_monday_sign`."
