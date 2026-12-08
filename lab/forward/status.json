@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-07",
- "watched": 47,
+ "updated": "2026-12-08",
+ "watched": 48,
  "verdict_trades": 200,
- "need_t": 3.07,
+ "need_t": 3.08,
  "data_ends": {
   "BTCUSD": "2026-11-20 05:00:00+00:00",
   "ETHUSD": "2026-11-19 23:00:00+00:00",
@@ -808,6 +808,23 @@
    "name": "ql_sma_cross_fast50_slow200.follow.against_trend.london.stop3_rr2.5",
    "why": "near miss",
    "start": "2026-12-06",
+   "status": "WATCHING",
+   "trades": 0,
+   "pf": null,
+   "totalR": 0.0,
+   "t": null,
+   "dbl_pf": null,
+   "markets_profitable": [
+    0,
+    0
+   ],
+   "by_market": {}
+  },
+  {
+   "id": "7a952d4607",
+   "name": "doji_break_body0.05.follow.high_vol.london.stop3_rr2.5",
+   "why": "near miss",
+   "start": "2026-12-09",
    "status": "WATCHING",
    "trades": 0,
    "pf": null,

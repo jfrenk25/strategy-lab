@@ -1783,5 +1783,50 @@
   ],
   "timed": false,
   "universe": "fifteen"
+ },
+ {
+  "name": "cs_spread_extreme",
+  "hash": "f878d9dc5fa9",
+  "added": "2026-12-08",
+  "source": "S. Corwin and P. Schultz, \"A Simple Way to Estimate Bid-Ask Spreads from Daily High and Low Prices\", Journal of Finance 67(2), 2012",
+  "summary": "+1 when the high-low spread estimate, averaged over n bars, first rises above the 95% quantile of its previous 500 bars; -1 when it first falls below the 5% quantile.",
+  "variants": [
+   {
+    "n": 24
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
+ },
+ {
+  "name": "darvas_box",
+  "hash": "9f2c88d5b964",
+  "added": "2026-12-08",
+  "source": "N. Darvas box method, via T. Bulkowski, \"Darvas Box\", https://thepatternsite.com/Darvas.html",
+  "summary": "+1 at a close above the top of a Darvas box (a new n-bar high that held for three bars, with a low that then held for three bars); -1 at a close below the box bottom.",
+  "variants": [
+   {
+    "n": 63
+   },
+   {
+    "n": 252
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
+ },
+ {
+  "name": "doji_break",
+  "hash": "de9070094b6e",
+  "added": "2026-12-08",
+  "source": "Oxford Strat, \"Doji Pattern - Trend\" and \"Doji Pattern - Reversal\", https://oxfordstrat.com/trading-strategies/doji-trend-1/",
+  "summary": "+1 when the previous bar's body is at most 5% of its range and this bar closes above its high; -1 when this bar closes below its low.",
+  "variants": [
+   {
+    "body": 0.05
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
  }
 ]

@@ -1,0 +1,38 @@
+id: bulkowski_darvas_box
+title: "Darvas Box"
+authors: "Thomas Bulkowski (thepatternsite.com), testing Nicolas Darvas' box method"
+published: "2010-10-01"      # the page is undated (copyright 2005 to 2025); this is the last day of its test sample
+url: "https://thepatternsite.com/Darvas.html"
+found: "2026-12-08"
+status: cant_test
+market: "104 exchange-traded funds and 557 US stocks"
+timeframe: "Daily and weekly bars; the best version holds for about 10 months"
+data_needed:
+  - "daily and weekly prices of US stocks and exchange-traded funds, March 2001 to October 2010"
+  - "a year of history before each signal, for the yearly high"
+testable_here: false
+why_not: "The rule is tested on single stocks and funds, on weekly bars with a yearly high, and the page says it does not work on daily bars. The lab holds neither stocks nor funds, and five and a half years of bars give too few weekly boxes."
+missing_data: [daily_stock_prices, etf_prices, longer_history]
+formulas:
+  - name: "Box top"
+    definition: "top = High[d] where High[d] is a new 52-week high and the next three bars all have High < High[d]"
+    variables: "d: the bar of the new high. A bar that reaches the top again restarts the count from itself. The page also tried 13-week and 26-week highs."
+  - name: "Box bottom"
+    definition: "bottom = Low[b], b >= d, such that three later bars all have Low > Low[b]"
+    variables: "The search starts at the top bar, after the top is fixed. A lower or equal low restarts the count. The page says in one place that the three bars need not be in a row and in another that they are consecutive."
+rules:
+  entry_long: "When a bar closes above the box top, buy at the next bar's open."
+  entry_short: "None: the method is long only."
+  exit: "When a bar closes below the box bottom, sell at the next bar's open, then look for a new yearly high. A new high that closes back below the top, or a new low that closes back above the bottom, starts a new top or bottom search while the old level stays in force (39% of cases)."
+  holding_period: "About 10 months on weekly bars in the best case"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "12 March 2001 to 1 October 2010"
+  markets: "104 exchange-traded funds and 557 stocks"
+  headline: "Weekly fund bars with the yearly high: 49% winners, +10.5% a trade, average drawdown 13.7%. Weekly stock bars: 42% winners, +6.9% a trade, average drawdown 18.6%. Daily bars: about +0.3% a trade on funds. Bulkowski calls the method unstable and says it does not work on daily data."
+  costs_included: "10 USD each way on 10,000 USD a trade; no slippage"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Read on 2026-12-08 through the page-reading helper, in its own words; Darvas' book was not opened. Found while looking for triggers and logged as a paper because it states a full rule. The page gives no reason for the method and names no loser. It is a long-only trend rule, a class that has failed twice here in position mode. The box became the screen trigger `darvas_box` on 1-hour bars (a 63 or 252 bar high, close above the top or below the bottom); that is not a test of this rule on weekly fund bars. Two unlabeled columns in the results table could not be read."

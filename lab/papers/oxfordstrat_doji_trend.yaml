@@ -1,0 +1,38 @@
+id: oxfordstrat_doji_trend
+title: "Doji Pattern - Trend (Setup & Filter)"
+authors: "Oxford Strat R&D page (it cites no book, only an encyclopedia entry on candlesticks)"
+published: "2012-11-12"
+url: "https://oxfordstrat.com/trading-strategies/doji-trend-1/"
+found: "2026-12-08"
+status: extracted
+market: "42 US futures: commodities, currencies, interest rates and equity indexes"
+timeframe: "Daily bars; held up to 20 days"
+data_needed:
+  - "daily open, high, low and close"
+  - "prices inside the entry day, to fill a resting order at the doji's high or low"
+testable_here: true
+why_not: ""
+missing_data: []
+formulas:
+  - name: "Doji"
+    definition: "abs(Close[i-1] - Open[i-1]) / (High[i-1] - Low[i-1]) <= Body_Index"
+    variables: "i: the current bar. Body_Index: the text says 0.05; the settings table sweeps 0 to 0.30 in steps of 0.01 and names no default."
+  - name: "Trend filter"
+    definition: "Long: Close[i-1] > Close[i-1-T]. Short: Close[i-1] < Close[i-1-T]"
+    variables: "T: Trend_Index, swept from 1 to 40, no default given. The sister page 'Doji Pattern - Reversal' turns both signs round."
+rules:
+  entry_long: "After a doji that passes the filter, buy with a resting order one tick above the doji's high."
+  entry_short: "After a doji that passes the filter, sell with a resting order one tick below the doji's low."
+  exit: "The close of the 20th day; a quick stop one tick beyond the worse of the entry bar's and the previous bar's low (long) or high (short); a stop 6 times the 20-day ATR from the entry."
+  holding_period: "Up to 20 days"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "1980-01-01 to 2011-12-31"
+  markets: "42 US futures"
+  headline: "No figures in the text (they are in charts the helper could not read). The page rates the with-trend version C on its A to D scale; the against-trend sister page is rated D."
+  costs_included: "One chart with no costs, one with 50 USD per round turn"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: pending
+may_stop_working: ""
+notes: "Read on 2026-12-08 through the page-reading helper, in its own words. NOT coded: the entry is a resting order inside the day and the exits are a 20-day time exit and a stop behind the entry bar, none of which the lab's signal engine has, and the page gives no default for the trend length and two values for the doji size, so there is no single rule to run as written. The page gives no reason for the pattern and names no loser. The against-trend page (https://oxfordstrat.com/trading-strategies/doji-countertrend-1/, published 2012-10-09) was read the same day and differs only in the filter's sign. The doji-and-break event was written as a screen trigger on 1-hour bars (`doji_break`); that is not a test of this rule on daily bars."

@@ -1224,5 +1224,30 @@
    "need_t": 3.72
   },
   "verdict": null
+ },
+ {
+  "id": "7a952d4607",
+  "name": "doji_break_body0.05.follow.high_vol.london.stop3_rr2.5",
+  "spec": {
+   "trigger": "plugin:doji_break",
+   "params": {
+    "body": 0.05
+   },
+   "direction": "follow",
+   "regime": "high_vol",
+   "session": "london",
+   "exit": 3,
+   "universe": "fifteen"
+  },
+  "why": "near miss",
+  "registered": "2026-12-08",
+  "start": "2026-12-09",
+  "confirm": {
+   "trades": 580,
+   "pf": 1.163,
+   "t": 1.64,
+   "need_t": 3.73
+  },
+  "verdict": null
  }
 ]

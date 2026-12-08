@@ -1,0 +1,41 @@
+id: oxfordstrat_modified_hikkake
+title: "Modified Hikkake Pattern (Filter & Exit)"
+authors: "Oxford Strat R&D page, on Dan Chesler's hikkake pattern (it links his article 'Trading False Moves with the Hikkake Pattern')"
+published: "2019-05-01"
+url: "https://oxfordstrat.com/trading-strategies/modified-hikkake-pattern/"
+found: "2026-12-08"
+status: extracted
+market: "42 US futures: commodities, currencies, interest rates and equity indexes"
+timeframe: "Daily bars; held for a set number of days (swept from 1 to 196, no default given)"
+data_needed:
+  - "daily open, high, low and close"
+  - "prices inside the entry day, to fill a resting order at the pattern's high or low"
+testable_here: true
+why_not: ""
+missing_data: []
+formulas:
+  - name: "Inside bar"
+    definition: "High[i-1] < High[i-2] and Low[i-1] > Low[i-2]"
+    variables: "i: the current bar."
+  - name: "Second bar"
+    definition: "Long setup: Close[i] < Close[i-1]. Short setup: Close[i] > Close[i-1]"
+    variables: "This is the modification: the regular hikkake asks for a lower high and a lower low (or the mirror) instead."
+  - name: "Trend filter"
+    definition: "Long: Close[i] >= Close[i-T]. Short: Close[i] <= Close[i-T]"
+    variables: "T: Trend_Index, swept from 0 (off) to 200 in steps of 5, no default given."
+rules:
+  entry_long: "Within three bars of a long setup, buy with a resting order one tick above the highest high of the pattern's bars."
+  entry_short: "Within three bars of a short setup, sell with a resting order one tick below the lowest low of the pattern's bars."
+  exit: "The close of the n-th day (n = Time_Index); a stop one tick beyond the pattern's lowest low (long) or highest high (short), counted from its first bar to the entry bar; a stop 6 times the 20-day ATR from the entry."
+  holding_period: "1 to 196 days (swept); the page prefers more than 10"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "1980-01-01 to 2019-03-31"
+  markets: "42 US futures"
+  headline: "With no trend filter and 50 USD a round turn, holding 5, 10, 15 and 20 days: profit factor 0.99, 1.02, 1.03 and 1.05 for the modified pattern and 0.93, 0.98, 0.99 and 1.00 for the regular one. Rated C. The page says the modification adds almost nothing."
+  costs_included: "50 USD per round turn in the tables; one chart with no costs"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: pending
+may_stop_working: ""
+notes: "Read on 2026-12-08 through the page-reading helper, in its own words; Chesler's article was not opened. NOT coded: the entry is a resting order inside the day and the exits are a set number of days and a stop behind the pattern, none of which the lab's signal engine has, and the page gives no default for the holding time or the trend length. It is unclear from the text whether the bar before the inside bar counts as part of the pattern for the entry level (the page's pictures were not read). The page gives no reason and names no loser. Its own tables put the profit factor between 0.99 and 1.05 after costs, so little would be expected of a test. No trigger was written: the regular pattern is the registered `hikkake`, and this version changes one condition of it."

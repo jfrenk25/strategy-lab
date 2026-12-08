@@ -4058,3 +4058,73 @@ Attempt counter starts at 96.
 - Passed the screen: 5. Confirmed on unseen years: 0. Candidates: 0.
 - Totals under version 4: 27040 of 27040 catalogue ideas screened, 349 survivors (504 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
 - Every screened idea is in `lab/screen/log.csv`.
+
+### 2026-12-08 · screen survivor 505 · `cs_spread_extreme_n24.follow.high_vol.any.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 28932b95b5). No stated reason.
+- Screen years: 1638 trades, profit factor 1.12, t-stat 2.02
+- Confirm years: 1111 trades, profit factor 0.97, -19.7R, t-stat -0.39 (needed 3.72); markets 6 of 15; double-cost profit factor 0.93; beats 18% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.72 (bar for survivor 505)
+
+### 2026-12-08 · screen survivor 506 · `darvas_box_n252.follow.with_trend.ny.stop3_rr1.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 510a3e8f7f). No stated reason.
+- Screen years: 374 trades, profit factor 1.22, t-stat 1.93
+- Confirm years: 262 trades, profit factor 0.95, -8.8R, t-stat -0.43 (needed 3.72); markets 8 of 15; double-cost profit factor 0.88; beats 23% of random entries
+- Failed: profit factor >= 1.15; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.72 (bar for survivor 506)
+
+### 2026-12-08 · screen survivor 507 · `darvas_box_n252.fade.with_trend.london.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 5cc33938af). No stated reason.
+- Screen years: 388 trades, profit factor 1.23, t-stat 1.83
+- Confirm years: 252 trades, profit factor 1.06, +11.4R, t-stat 0.43 (needed 3.72); markets 9 of 15; double-cost profit factor 0.99; beats 36% of random entries
+- Failed: profit factor >= 1.15; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.72 (bar for survivor 507)
+
+### 2026-12-08 · screen survivor 508 · `darvas_box_n252.fade.with_trend.any.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id cc8ae17b31). No stated reason.
+- Screen years: 905 trades, profit factor 1.20, t-stat 2.49
+- Confirm years: 619 trades, profit factor 0.95, -22.4R, t-stat -0.56 (needed 3.72); markets 8 of 15; double-cost profit factor 0.90; beats 3% of random entries
+- Failed: profit factor >= 1.15; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.72 (bar for survivor 508)
+
+### 2026-12-08 · screen survivor 509 · `darvas_box_n63.follow.with_trend.ny.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 83fa305c20). No stated reason.
+- Screen years: 731 trades, profit factor 1.23, t-stat 2.53
+- Confirm years: 518 trades, profit factor 1.13, +47.2R, t-stat 1.25 (needed 3.72); markets 9 of 15; double-cost profit factor 1.06; beats 84% of random entries
+- Failed: profit factor >= 1.15; beats 95% of random entries; t-stat >= 3.72 (bar for survivor 509)
+
+### 2026-12-08 · screen survivor 510 · `darvas_box_n252.follow.with_trend.ny.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id d1fa78544d). No stated reason.
+- Screen years: 346 trades, profit factor 1.27, t-stat 2.04
+- Confirm years: 254 trades, profit factor 1.04, +8.1R, t-stat 0.31 (needed 3.72); markets 8 of 15; double-cost profit factor 0.98; beats 37% of random entries
+- Failed: profit factor >= 1.15; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.72 (bar for survivor 510)
+
+### 2026-12-08 · screen survivor 511 · `darvas_box_n63.follow.with_trend.ny.stop3_rr1.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 9f63312279). No stated reason.
+- Screen years: 778 trades, profit factor 1.22, t-stat 2.72
+- Confirm years: 543 trades, profit factor 0.95, -15.5R, t-stat -0.53 (needed 3.72); markets 7 of 15; double-cost profit factor 0.89; beats 36% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.72 (bar for survivor 511)
+
+### 2026-12-08 · screen survivor 512 · `darvas_box_n63.follow.with_trend.any.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id cbc9a6a916). No stated reason.
+- Screen years: 1784 trades, profit factor 1.11, t-stat 1.95
+- Confirm years: 1263 trades, profit factor 1.01, +13.6R, t-stat 0.24 (needed 3.73); markets 6 of 15; double-cost profit factor 0.95; beats 44% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.73 (bar for survivor 512)
+
+### 2026-12-08 · screen survivor 513 · `doji_break_body0.05.follow.high_vol.any.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 6ee37482ad). No stated reason.
+- Screen years: 2479 trades, profit factor 1.11, t-stat 2.27
+- Confirm years: 1764 trades, profit factor 1.07, +68.7R, t-stat 1.15 (needed 3.73); markets 9 of 15; double-cost profit factor 1.00; beats 93% of random entries
+- Failed: profit factor >= 1.15; beats 95% of random entries; t-stat >= 3.73 (bar for survivor 513)
+
+### 2026-12-08 · screen survivor 514 · `doji_break_body0.05.follow.high_vol.london.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 7a952d4607). No stated reason.
+- Screen years: 813 trades, profit factor 1.19, t-stat 2.27
+- Confirm years: 580 trades, profit factor 1.16, +63.7R, t-stat 1.64 (needed 3.73); markets 9 of 15; double-cost profit factor 1.09; beats 98% of random entries
+- Failed: t-stat >= 3.73 (bar for survivor 514)
+
+### 2026-12-08 · screen batch · 640 ideas
+- New triggers registered: cs_spread_extreme, darvas_box, doji_break.
+- Passed the screen: 10. Confirmed on unseen years: 0. Candidates: 0.
+- Totals under version 4: 27680 of 27680 catalogue ideas screened, 359 survivors (514 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
+- Every screened idea is in `lab/screen/log.csv`.
+
+### 2026-12-08 · forward watch · 1 ideas registered
+- `doji_break_body0.05.follow.high_vol.london.stop3_rr2.5`
+- Forward trades count from 2026-12-09 00:00 UTC. Verdict at 200 trades. Rules: "Forward watch" in `LAB_RULES.md`.
