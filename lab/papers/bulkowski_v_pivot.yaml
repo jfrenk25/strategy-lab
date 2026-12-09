@@ -1,0 +1,40 @@
+id: bulkowski_v_pivot
+title: "V Pivot"
+authors: "Thomas Bulkowski (thepatternsite.com); the page credits the shape to a reader, Vicky Wong"
+published: "2020-12-17"
+url: "https://thepatternsite.com/VPivot.html"
+found: "2026-12-09"
+status: cant_test
+market: "US stocks"
+timeframe: "Weekly bars; no holding time is stated"
+data_needed:
+  - "weekly prices of US stocks over many years (the page counts almost 1,400 trades)"
+testable_here: false
+why_not: "The rule is defined and tested on weekly bars of single stocks. The lab holds no stocks, and five and a half years of bars give too few weekly Vs on fifteen markets."
+missing_data: [weekly_stock_prices, longer_history]
+formulas:
+  - name: "V pivot"
+    definition: "Low[1] < Low[0] and Low[1] < Low[2]; Low[0] >= 1.02 * Low[1]; Low[2] >= 1.02 * Low[1]"
+    variables: "Bars 0, 1 and 2 are three weeks in a row; bar 1 is the middle. No trend is required before the shape."
+  - name: "Breakout level"
+    definition: "top = max(High[0], High[1], High[2])"
+    variables: ""
+  - name: "Target"
+    definition: "target = top + (top - Low[1])"
+    variables: "The height of the shape added to its top."
+rules:
+  entry_long: "Buy when a later bar closes above the highest high of the three bars."
+  entry_short: "None: upward breaks only."
+  exit: "A price target one pattern height above the top. No stop is given."
+  holding_period: ""
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: ""
+  markets: "US stocks in bull markets, weekly bars"
+  headline: "Almost 1,400 trades: average rise 55%, 8% failed to clear break-even, 74% reached the target. About half of the Vs reversed a downtrend. He says it would rank third of his four weekly patterns and that heavy volume on the break does better (no number)."
+  costs_included: "Not stated"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Read on 2026-12-09 through the page-reading helper, in its own words (a stored copy of the page). Found while looking for triggers and logged as a paper because it states a full rule. The 'average rise' is measured to the highest point after the break, as on his other pages, so it is not what a trade with an exit would earn. No time limit for the break, no stop and no sample dates are given. The page gives no reason and names no loser. The shape became the screen trigger `v_pivot` on 1-hour bars, with the 2% margin turned into a share of the market's own average bar; that is not a test of this rule on weekly stock bars."

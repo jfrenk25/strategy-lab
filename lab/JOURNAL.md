@@ -4128,3 +4128,21 @@ Attempt counter starts at 96.
 ### 2026-12-08 · forward watch · 1 ideas registered
 - `doji_break_body0.05.follow.high_vol.london.stop3_rr2.5`
 - Forward trades count from 2026-12-09 00:00 UTC. Verdict at 200 trades. Rules: "Forward watch" in `LAB_RULES.md`.
+
+### 2026-12-09 · screen survivor 515 · `v_pivot_depth0.4.fade.against_trend.london.stop3_rr1.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 77faf9776b). No stated reason.
+- Screen years: 856 trades, profit factor 1.17, t-stat 2.28
+- Confirm years: 577 trades, profit factor 0.92, -27.6R, t-stat -0.93 (needed 3.73); markets 6 of 15; double-cost profit factor 0.86; beats 68% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.73 (bar for survivor 515)
+
+### 2026-12-09 · screen survivor 516 · `v_pivot_depth0.4.follow.with_trend.ny.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 0e714373af). No stated reason.
+- Screen years: 1557 trades, profit factor 1.18, t-stat 3.04
+- Confirm years: 1055 trades, profit factor 0.93, -53.3R, t-stat -1.04 (needed 3.73); markets 6 of 15; double-cost profit factor 0.88; beats 11% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.73 (bar for survivor 516)
+
+### 2026-12-09 · screen batch · 160 ideas
+- New triggers registered: v_pivot.
+- Passed the screen: 2. Confirmed on unseen years: 0. Candidates: 0.
+- Totals under version 4: 27840 of 27840 catalogue ideas screened, 361 survivors (516 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
+- Every screened idea is in `lab/screen/log.csv`.

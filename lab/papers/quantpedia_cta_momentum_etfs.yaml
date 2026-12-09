@@ -1,0 +1,41 @@
+id: quantpedia_cta_momentum_etfs
+title: "Exploration of CTA Momentum Strategies Using ETFs"
+authors: "Quantpedia (blog post)"
+published: "2024-01-18"
+url: "https://quantpedia.com/exploration-of-cta-momentum-strategies-using-etfs/"
+found: "2026-12-09"
+status: cant_test
+market: "13 exchange-traded funds: six stock funds (SPY, IWM, EFA, EEM, IYR, QQQ), three bond funds (LQD, IEF, TIP), three commodity funds (GLD, USO, DBC) and one currency fund (FXE)"
+timeframe: "Daily closes; the signal is set at each month end"
+data_needed:
+  - "daily adjusted closes of the 13 funds, April 2006 to February 2023"
+  - "twelve months of history before the first signal"
+testable_here: false
+why_not: "The rule trades 13 funds, among them bonds, inflation-linked bonds, small caps, emerging markets and property. The lab holds none of these funds and has no bond market at all."
+missing_data: [etf_prices, bond_prices, longer_history]
+formulas:
+  - name: "Blended momentum"
+    definition: "m_i = (R3_i + R6_i + R9_i + R12_i) / 4"
+    variables: "R3, R6, R9, R12: fund i's return over the last 3, 6, 9 and 12 months, measured at the month end. The post does not give the number of trading days in each."
+  - name: "Position"
+    definition: "long if m_i > 0; short if m_i < 0 (flat instead of short in the long-only version)"
+    variables: "The post's preferred version is long or short for bonds, currency and commodities and long or flat for stocks."
+  - name: "Weight"
+    definition: "w_i proportional to 1 / vol20_i inside each group; groups combined the same way"
+    variables: "vol20_i: the standard deviation of fund i's last 20 daily returns. Groups: stocks; bonds with the currency fund; commodities. The whole may be geared up to 2 to 1."
+rules:
+  entry_long: "At a month end, hold a fund long while its blended momentum is above zero."
+  entry_short: "At a month end, hold a fund short while its blended momentum is below zero (bonds, currency and commodities only in the preferred version)."
+  exit: "Positions are set again at each month end from the new sign."
+  holding_period: "One month at a time"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "10 April 2006 to 28 February 2023"
+  markets: "The 13 funds above"
+  headline: "Preferred version: return 4.11% a year, volatility 5.27%, largest drawdown 9.08%, Sharpe 0.78; with 2 to 1 gearing 8.08%, 10.54%, 17.80% and 0.77. Long and short everywhere: 2.86%, Sharpe 0.37. Long only: 3.43%, Sharpe 0.67. Short only: -0.62%."
+  costs_included: "Not stated"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Read on 2026-12-09 through the page-reading helper, in its own words. The post calls itself exploratory. Its return column is labelled in two different ways (a yearly rate in one place, a cumulative abnormal return in another), and it speaks of three groups in one place and four in another; the results use three. The rebalancing day beyond 'month end' is not stated. The preferred version was chosen after seeing the others on the same sample. The post gives no reason beyond the usual trend-following account and names no loser. This is a trend rule on a basket: the class has failed twice here in position mode (`ts_momentum`, `valeyre_ema_trend`), where the timing did no better than the same positions held late. It was not rebuilt on the lab's fifteen markets, which would be a different basket."

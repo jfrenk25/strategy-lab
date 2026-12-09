@@ -1,0 +1,35 @@
+id: arxiv_2612_08094
+title: "Novel Physics-Inspired Trading Signals from OHLCV Data: Acceleration, Relative Rebound, Critical Slowing, Consensus, and Volume Propulsion"
+authors: "Wei Hao Khoong"
+published: "2026-12-08"      # the day arXiv listed it; one mirror page says it was submitted on 20 November 2026, which does not fit the paper number
+url: "https://arxiv.org/abs/2612.08094"
+found: "2026-12-09"
+status: cant_test
+market: "Eight US stocks (the abstract does not name them), traded as shares and as made-up call options"
+timeframe: "Four bar sizes inside the day; 15 minutes, 30 minutes and 1 hour are named in the abstract"
+data_needed:
+  - "price bars (open, high, low, close, volume) of eight single US stocks at four intraday bar sizes"
+  - "the paper's own text for the six formulas, which could not be opened on 2026-12-09"
+testable_here: false
+why_not: "The rules are tested on eight single US stocks. The lab holds no stocks, and the paper does not claim the rules are general."
+missing_data: [intraday_stock_prices]
+formulas:
+  - name: ""
+    definition: ""           # not read: only the abstract was seen
+    variables: "The abstract names six long-only rules: Candle Acceleration, an acceleration-gap version of a coefficient-of-restitution dip indicator, Oscillator Well, Critical Slowing, Spin Consensus and Volume Propulsion. Each is said to use features over fixed windows of past bars. No formula is in the abstract."
+rules:
+  entry_long: ""             # the abstract says each rule has an explicit entry; none is stated there
+  entry_short: "None: all six rules are long only."
+  exit: ""                   # the abstract says each rule has an explicit exit; none is stated there
+  holding_period: ""
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: ""
+  markets: "Eight US stocks, four intraday bar sizes, two modes (shares and made-up call options): 512 selected walk-forward results"
+  headline: "Shares: median largest drawdown 7.0 to 15.5 percentage points smaller than for RSI comparison rules at every bar size, with lower median return and Sharpe ratio at 15 minutes, 30 minutes and 1 hour. Call options: drawdowns 14 to 30 points smaller but still 62% to 77.5%; median return 480.5% at 15 minutes and negative at the other bar sizes. The author's own conclusion is a drawdown trade-off, not shown outperformance or robust profit."
+  costs_included: "No: fees and slippage were set to zero. Options were priced with Black-Scholes, not from option quotes."
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Written from the abstract only, as two mirror pages (pith.science, globalresearchspace.com) showed it on 2026-12-09. arXiv's own pages were refused three times that day (the page reader's visit limit for arxiv.org), so no formula, window, threshold, entry or exit is recorded here: read the paper before using any of it. The title lists five signals and the abstract six rules. Caveats the author states: settings were tuned to the highest total return on the same paths that were scored, the bar size was chosen on those paths too, the buy-and-hold figures cover different dates, and tuning picked in-the-money options in 53 of 256 cases. The abstract calls the rules statistical rules of thumb, gives no economic reason and names no loser. If the full text opens on a later run, its rules are single-market price events and may be looked at as screen triggers; that would not be a test of this paper."

@@ -1828,5 +1828,19 @@
   ],
   "timed": false,
   "universe": "fifteen"
+ },
+ {
+  "name": "v_pivot",
+  "hash": "0db1d139f2c6",
+  "added": "2026-12-09",
+  "source": "T. Bulkowski, \"V Pivot\", https://thepatternsite.com/VPivot.html",
+  "summary": "+1 at the first close above a three-bar V (middle low below both outer lows by `depth` average bar heights) within 5 bars of it; -1 at the first close below an inverted three-bar V.",
+  "variants": [
+   {
+    "depth": 0.4
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
  }
 ]

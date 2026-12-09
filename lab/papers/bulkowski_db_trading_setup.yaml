@@ -1,0 +1,40 @@
+id: bulkowski_db_trading_setup
+title: "DB Trading Setup"
+authors: "Thomas Bulkowski (thepatternsite.com)"
+published: "2010-05-25"      # the page is undated; this is the last day of its out-of-sample test. A note was added in June 2011 and yearly tables run to November 2025.
+url: "https://thepatternsite.com/DBTradingSetup.html"
+found: "2026-12-09"
+status: cant_test
+market: "571 US stocks priced above 1 USD"
+timeframe: "Daily bars; trades last about 46 to 57 days"
+data_needed:
+  - "daily prices of several hundred US stocks, March 2000 to May 2010"
+testable_here: false
+why_not: "The rule is tested on daily bars of 571 single stocks over ten years and gave about 20 trades a year across all of them. The lab holds no stocks, and on its fifteen markets since 2021 a daily version would give a handful of trades."
+missing_data: [daily_stock_prices, longer_history]
+formulas:
+  - name: "Bottom"
+    definition: "Low[d] = min(Low[d-5 .. d+5])"
+    variables: "d: a day whose low is the lowest of the 11 days centred on it, so it is known five days later."
+  - name: "Double bottom"
+    definition: "20 <= d2 - d1 <= 120; max(High[d1 .. d2]) >= 1.15 * Low[d1]; Low[d2] near Low[d1]"
+    variables: "d1, d2: the two bottoms. Price falls into the first one. The page gives no number for 'near' or for the fall."
+  - name: "Entry level and target"
+    definition: "level = max(High[d2-5 .. d2+5]); target = max(High[d1 .. d2]); need (target - entry) / entry >= 0.10"
+    variables: ""
+rules:
+  entry_long: "When a day closes above the highest high of the 11-day window around the second bottom, buy at the next day's open, if the target is at least 10% away."
+  entry_short: "None: long only."
+  exit: "A sell order at the highest high between the two bottoms; a stop one cent under the second bottom's low. No trailing stop was tested."
+  holding_period: "About 57 days on average in the first sample, 46 in the second"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "20 March 2000 to 9 July 2007 (first sample); 10 July 2007 to 25 May 2010 (second sample)"
+  markets: "571 US stocks"
+  headline: "First sample: 121 trades, 70% winners, average winner 1,807.57 USD against average loser 744.23 USD. Second sample: 76 trades, 72% winners, 2,953.18 USD against 727.58 USD. The page says it was profitable in about 80% of years. Its own later notes: 2 wins and 5 losses to June 2011, with the remark that it may not be as good as hoped in real time; 4 wins and 9 losses in 2025."
+  costs_included: "Not stated"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Read on 2026-12-09 through the page-reading helper, in its own words (a stored copy of the page). Found while looking for triggers and logged as a paper because it states a full rule. The trade size behind the dollar figures was not read. The helper's wording of the entry window ('the highest high in the 11-day window') is taken to mean the window around the second bottom, since the target is the peak between the bottoms; the page should be checked before anyone relies on that. The page gives no reason and names no loser, and its own later tables are weaker than its test. A 1-hour trigger built from the shape (`db_setup_break`) was written, counted before any result was seen (about 800 firings on fifteen markets in the screen years, too few to screen) and deleted without being registered or run."
