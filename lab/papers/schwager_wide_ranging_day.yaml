@@ -1,0 +1,43 @@
+id: schwager_wide_ranging_day
+title: "Wide-ranging day system (from 'A Complete Guide to the Futures Market')"
+authors: "Jack D. Schwager and Mark Etzkorn (read only as quoted in a public forum thread; the book was not opened)"
+published: "2017-01-01"
+url: "https://usethinkscript.com/threads/futures-strategy-wide-ranging-days-in-thinkorswim.9767/"
+found: "2026-12-10"
+status: extracted
+market: "Futures in general (the book names no single market in the quoted part)"
+timeframe: "Daily bars; always in the market, long or short, until the opposite signal"
+data_needed:
+  - "daily open, high, low and close of a futures market"
+testable_here: true
+why_not: ""
+missing_data: []
+formulas:
+  - name: "True range"
+    definition: "TR[t] = max(High[t], Close[t-1]) - min(Low[t], Close[t-1])"
+    variables: "t: the current day. The first term is the true high, the second the true low."
+  - name: "Volatility ratio"
+    definition: "VR[t] = TR[t] / (average of TR over the past N days)"
+    variables: "N: 10 in the book's example."
+  - name: "Wide-ranging day"
+    definition: "VR[t] > k"
+    variables: "k: 2 in the book's example."
+  - name: "Price trigger range (PTR)"
+    definition: "PTR high = highest true high, PTR low = lowest true low, over the days from N1 before the latest wide-ranging day to N2 after it"
+    variables: "N1, N2: days before and after. The PTR exists only once the N2 days have passed (at that day's close when N2 is 0) and is replaced when a newer wide-ranging day completes its own."
+rules:
+  entry_long: "The close is above the PTR high: go long (closing a short if one is open)."
+  entry_short: "The close is below the PTR low: go short (closing a long if one is open)."
+  exit: "Only the opposite signal: stop and reverse. No separate stop or target is given in the quoted part."
+  holding_period: "Open-ended"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: ""
+  markets: ""
+  headline: "None seen: the thread quotes the rule, not the book's tables. Posters give anecdotes only."
+  costs_included: ""
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: pending
+may_stop_working: ""
+notes: "Found on 2026-12-10 during the trigger search and read through the page-reading helper, in its own words, from the first posts of the thread (January 2022). The book's chapter is behind a paywall and was not opened, so its own results, any reason it gives and its preferred settings are unknown. The thread disagrees with itself on the spans: one poster says the book suggests N1 of 2 and N2 of 4, while the thread's script defaults to 1 and 2, a ratio of 1.6 and Wilder's average; the quoted k of 2 and N of 10 are given as examples, not as settings. It is unclear whether 'the past N days' includes the current day. NOT coded for the main track: it is an always-in trend-following rule, and trend following in position mode has failed twice here (`ts_momentum`, `valeyre_ema_trend`), after which the lab decided not to test a third trend rule on these markets; and with the settings given only as examples there is no rule 'as written' to run. No reason is stated and no loser is named in what was read. The event itself (a close beyond the range around the latest wide bar) became the screen trigger `wrd_range_break`, on 1-hour bars with the screen's own exits."

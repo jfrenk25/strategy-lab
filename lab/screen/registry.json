@@ -1842,5 +1842,26 @@
   ],
   "timed": false,
   "universe": "fifteen"
+ },
+ {
+  "name": "wrd_range_break",
+  "hash": "2f869f251f8e",
+  "added": "2026-12-10",
+  "source": "J. Schwager and M. Etzkorn, \"A Complete Guide to the Futures Market\" (wide-ranging day system), as quoted at https://usethinkscript.com/threads/futures-strategy-wide-ranging-days-in-thinkorswim.9767/",
+  "summary": "+1 when the close first turns above the range of the bars around the latest wide-ranging bar (true range over k times its 10-bar average), -1 when it first turns below it.",
+  "variants": [
+   {
+    "k": 2.0,
+    "before": 2,
+    "after": 4
+   },
+   {
+    "k": 1.6,
+    "before": 1,
+    "after": 2
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
  }
 ]

@@ -4146,3 +4146,15 @@ Attempt counter starts at 96.
 - Passed the screen: 2. Confirmed on unseen years: 0. Candidates: 0.
 - Totals under version 4: 27840 of 27840 catalogue ideas screened, 361 survivors (516 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
 - Every screened idea is in `lab/screen/log.csv`.
+
+### 2026-12-10 · screen survivor 517 · `wrd_range_break_after4_before2_k2.fade.high_vol.london.stop3_rr1.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id cad89187af). No stated reason.
+- Screen years: 801 trades, profit factor 1.13, t-stat 1.69
+- Confirm years: 473 trades, profit factor 1.02, +5.0R, t-stat 0.19 (needed 3.73); markets 7 of 15; double-cost profit factor 0.95; beats 86% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.73 (bar for survivor 517)
+
+### 2026-12-10 · screen batch · 320 ideas
+- New triggers registered: wrd_range_break.
+- Passed the screen: 1. Confirmed on unseen years: 0. Candidates: 0.
+- Totals under version 4: 28160 of 28160 catalogue ideas screened, 362 survivors (517 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
+- Every screened idea is in `lab/screen/log.csv`.
