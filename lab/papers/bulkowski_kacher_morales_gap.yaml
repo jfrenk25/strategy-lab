@@ -1,0 +1,42 @@
+id: bulkowski_kacher_morales_gap
+title: "Kacher-Morales Setup (trading gaps with the most potential)"
+authors: "Gil Morales and Chris Kacher, Active Trader, December 2010; rules as read and tested by Thomas Bulkowski (thepatternsite.com). Only Bulkowski's page was read."
+published: "2010-12-01"      # the magazine issue; Bulkowski's page is undated
+url: "https://thepatternsite.com/KacherMorales.html"
+found: "2026-12-11"
+status: cant_test
+market: "557 US stocks"
+timeframe: "Daily bars; trades last about 29 to 43 days"
+data_needed:
+  - "daily open, high, low, close and volume of several hundred US stocks, March 2001 to October 2010"
+  - "a judgment of each company's quality and leadership, which the authors do not turn into a number"
+  - "industry and company-size labels for the exceptions to the exit rule"
+testable_here: false
+why_not: "The rule is for single stocks that gap up at the open on heavy volume, and one of its conditions is a judgment of the company's fundamentals. The lab holds no stocks, no fundamentals and no industry labels, and most of its markets trade round the clock and rarely gap."
+missing_data: [daily_stock_prices, fundamentals, industry_labels]
+formulas:
+  - name: "Gap size"
+    definition: "Low[d] - High[d-1] >= 0.75 * ATR40[d]"
+    variables: "d: the gap day. ATR40: the 40-day average true range. Whether the gap is measured from the previous high or the previous close was not stated in what was read; the form above is the lab's reading."
+  - name: "Volume"
+    definition: "Volume[d] >= 1.5 * (50-day average volume)"
+    variables: ""
+  - name: "Average violation"
+    definition: "a close below the simple average, followed by a low under the low of that closing day"
+    variables: "Applied to the 10-day and the 50-day simple average of the close."
+rules:
+  entry_long: "Buy a stock that gaps up by at least 0.75 ATR on at least 1.5 times its average volume, while it is in an uptrend or leaving a sideways range, and only if it is a sound, leading company (a judgment). Bulkowski stood in for the trend with the slope of a regression line over 5 to 40 days and did not test the sideways-range case."
+  entry_short: "None: long only."
+  exit: "Sell on a close under the gap day's low. Otherwise sell on a violation of the 10-day average once the trade is at least 7 weeks old, and of the 50-day average before that. Semiconductor, retail and commodity stocks and companies worth over 5 billion USD use the 50-day average throughout."
+  holding_period: "About 29 to 43 days in Bulkowski's 16 versions"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "12 March 2001 to 1 October 2010"
+  markets: "557 US stocks"
+  headline: "Bulkowski's numbers over 16 versions: average gain 1.2% to 3.1% a trade, 28% to 32% winners, average drawdown 5.5% to 8.9%. One stock drove much of the result; without it the best version averaged 2.6% over 1,504 trades. The authors published no results. Bulkowski says he does not recommend the setup."
+  costs_included: "Not stated"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Read on 2026-12-11 through the page-reading helper, in its own words (a stored copy of the page). Found while looking for triggers and logged as a paper because it states a rule. The article itself was not opened, and Bulkowski says the rules on his page are his interpretation. He found that waiting for the 'violation' made results worse. No reason is given and no loser is named. No trigger was taken from it: it needs a gap at the open (the built-in gap, and round-the-clock markets rarely gap) with a volume spike (the built-in vol_spike), and the lab already has `pocket_pivot` from the same authors."

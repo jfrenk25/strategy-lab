@@ -1,0 +1,41 @@
+id: bulkowski_adam_white_setup
+title: "Adam White Trading Setup (a weekly S&P trading system)"
+authors: "Adam White, Technical Analysis of Stocks and Commodities, June 1995; re-tested by Thomas Bulkowski (thepatternsite.com). Only Bulkowski's page was read."
+published: "1995-06-01"      # the magazine issue; Bulkowski's page is undated and its tests end in 2010
+url: "https://thepatternsite.com/AdamWhiteSetup.html"
+found: "2026-12-11"
+status: cant_test
+market: "The S&P 500 index in the article; Bulkowski also ran 567 US stocks and 104 funds"
+timeframe: "Weekly bars; trades last about 150 to 210 days"
+data_needed:
+  - "weekly high, low and close of the S&P 500 over decades (the page's index test runs 1990 to 2010)"
+  - "for Bulkowski's wider test: weekly prices of 567 US stocks and 104 funds, 2000 to 2010"
+testable_here: false
+why_not: "The rule made about 25 trades in 20 years on the S&P 500. The lab's S&P 500 bars start in April 2021, which is about 290 weeks and room for a handful of trades after the 26-week warm-up: nothing the checks could judge. The wider test needs single stocks and funds, which the lab does not hold."
+missing_data: [longer_history, weekly_stock_prices]
+formulas:
+  - name: "Entry condition"
+    definition: "min(Low[w-4 .. w]) > min(Low[w-12 .. w]) and High[w] = max(High[w-4 .. w])"
+    variables: "w: the current week. The 5-week and 13-week windows include the current week."
+  - name: "Retracement"
+    definition: "R[w] = (max(Low[w-12 .. w]) - Low[w]) / Low[w]"
+    variables: "How far this week's low sits under the highest weekly low of the last 13 weeks."
+  - name: "Trend analysis index (TAI)"
+    definition: "TAI[w] = 100 * (max(M[w-4 .. w]) - min(M[w-4 .. w])) / Close[w], with M = 26-week simple average of the close"
+    variables: "A high TAI means the average has been moving, that is, a trend."
+rules:
+  entry_long: "Buy when the entry condition holds. The page does not say at which price the order fills."
+  entry_short: "None: long only."
+  exit: "Sell when R is above 5% AND TAI is below 1.2, that is, a pullback of more than 5% while the 26-week average is flat. No stop is given."
+  holding_period: "About 210 days on the index, about 150 days on stocks and funds"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "S&P 500: 1990 to 2010. Stocks: 2000 to 2005 (used to tune) and 2005 to 2010. Funds: 2005 to 2010."
+  markets: "S&P 500 index; 567 US stocks; 104 exchange-traded funds"
+  headline: "Bulkowski's numbers. S&P 500: 13 wins and 12 losses, dollars won to lost per trade 1.9 to 1, largest drawdown 23%. Stocks 2005 to 2010: 4,560 trades, 39% winners, average profit 261 USD on 10,000 USD a trade. Funds 2005 to 2010: 797 trades, 38% winners, average profit 208 USD. Adam White's own results were not on the page."
+  costs_included: "10 USD commission each way on the stock and fund tests, no slippage"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Read on 2026-12-11 through the page-reading helper, in its own words (a stored copy of the page). Found while looking for triggers and logged as a paper because it states a full rule. The article itself was not opened. Bulkowski says the exit handles steep drops badly and that he would want more than 38% to 40% winners; he says his tuning on 2000 to 2005 gave back White's own settings. No reason is given and no loser is named. Even with enough history this is a long-or-flat trend rule on a rising index, a class the lab has closed in position mode after two failures. No trigger was taken from it: the entry is a new 5-bar high with rising lows, which is the built-in breakout with one more condition, and the TAI has no direction of its own."
