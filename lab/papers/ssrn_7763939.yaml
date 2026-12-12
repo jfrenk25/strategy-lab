@@ -1,0 +1,38 @@
+id: ssrn_7763939
+title: "Six Remixed Anomalies, One Frozen Test: Volatility-Managed Momentum with a Bear-Market Switch Survives; the Turn of the Month Does Not"
+authors: "Sihlangu Mthembu (University of Cape Town)"
+published: "2026-11-28"      # date written and Zenodo record; posted on SSRN 8 December 2026
+url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7763939"
+found: "2026-12-12"
+status: cant_test
+market: "The stock momentum factor (winners minus losers) and a stock market index; the abstract does not name the data series"
+timeframe: "Not stated in the abstract; the sample is 2000 to 2026 and the switch looks back two years"
+data_needed:
+  - "returns of the stock momentum factor (a long-short book of past winners and losers across many stocks), 2000 to 2026"
+  - "a stock market index over the same years, for the two-year return and the uptrend filter"
+testable_here: false
+why_not: "The surviving rule trades the momentum factor, which is built from the whole cross-section of single stocks; the lab holds no stocks and no factor returns, and its bars start in 2021 against a sample that starts in 2000."
+missing_data: [daily_stock_prices, factor_returns, longer_history]
+formulas:
+  - name: "Volatility-managed momentum with a bear-market switch"
+    definition: "position[t] = (target volatility / recent volatility of the momentum factor) * momentum factor, if the market's return over the last two years is above zero; position[t] = 0 otherwise"
+    variables: "The abstract gives only the two-year lookback and the zero threshold. The volatility target, the window for recent volatility, the factor series, the market index and how often the position is reset are not in the abstract; the form above is the lab's reading of 'scaled to constant volatility and switched off when the market's two-year return is negative'."
+  - name: "Turn of the month in uptrends"
+    definition: "hold the market around the turn of the month only while the market is in an uptrend"
+    variables: "The day window and the uptrend test are not in the abstract."
+rules:
+  entry_long: "Hold the momentum factor, sized so its volatility stays constant, while the market's two-year return is positive."
+  entry_short: "None stated beyond the short leg inside the momentum factor itself."
+  exit: "Go flat when the market's two-year return turns negative."
+  holding_period: "Not stated"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "2000 to 2026; variants and the shortlist were chosen on training years and the holdout years were run once (the split dates are not in the abstract)"
+  markets: "Not named in the abstract"
+  headline: "Six published anomalies, each with one new twist, 58 variants, pre-registered. The managed momentum rule: Sharpe 0.56 against 0.21 for plain momentum (p = 0.05), worst drawdown 24.9% against 63.3%; over plain momentum's six worst months (-68.7% compounded) it lost 16.9%. The author says most of the gain is from the volatility scaling and the switch adds crash protection. The turn-of-the-month rule in uptrends, the finalist, failed on the holdout: Sharpe 0.22 against 0.42 for the market."
+  costs_included: "Not stated in the abstract"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Only the SSRN abstract was read, on 2026-12-12 through the page-reading helper, in its own words; the PDF link returned the abstract page again and the Zenodo record was refused. The abstract does not say whether the 0.56 Sharpe is from the training years, the holdout or both, and names only two of the six candidates. Code and the pre-registration are said to be in a public repository (github.com/sihlangu-mthembu/state-dependent-rebalancing), which was not opened. The building blocks are older papers: volatility-managed portfolios (Moreira and Muir) and momentum crashes. No trigger was taken: the turn of the month is already the registered `turn_of_month`, which the screen runs under its own trend filters, and the paper's own holdout says that version failed."
