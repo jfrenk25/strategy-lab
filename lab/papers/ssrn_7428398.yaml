@@ -1,0 +1,35 @@
+id: ssrn_7428398
+title: "Opening-Range Breakout Does Not Survive Trading Costs: A Pre-Registered 225-Cell Study on Sixteen Years of Futures Data"
+authors: "Mulham Fetna"
+published: "2026-09-14"      # SSRN posting date; written 7 September 2026
+url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7428398"
+found: "2026-12-14"
+status: cant_test
+market: "Nine liquid US futures: stock indices, metals and energy (not named in the abstract)"
+timeframe: "1-minute bars; opening ranges of 5, 15, 30 and 60 minutes; trades inside the day"
+data_needed:
+  - "1-minute bars of nine US futures from 2010 to 2026"
+  - "the paper's three exit rules, which the abstract does not state"
+testable_here: false
+why_not: "Needs 1-minute futures bars for nine markets from 2010; the lab's paper track has 1-hour bars from April 2021. Only the abstract was read, so the exits are not known either."
+missing_data: [intraday_1min_futures, longer_history]
+formulas:
+  - name: "Opening range"
+    definition: "The high and low of the first m minutes after the session anchor, m = 5, 15, 30 or 60. A trade is opened when price leaves that range."
+    variables: "Session anchor: the cash open, or the 18:00 New York start of the electronic session. The side of the trade and the exits are not given in the abstract."
+rules:
+  entry_long: "Not stated in the abstract beyond 'opening-range breakout'."
+  entry_short: "Not stated in the abstract."
+  exit: "Three exit rules taken from earlier papers; the abstract does not say which."
+  holding_period: "Inside the day"
+reported_results:
+  sample_period: "2010 to 2026, split into fixed exploration, confirmation and reserve windows"
+  markets: "9 futures x 2 session anchors x 4 range lengths x 3 exits, plus a volatility-threshold comparison: 225 cells"
+  headline: "0 of 225 cells pass the author's bar (t of 2.5 or more at 25 USD a round trip, same sign across sub-periods). On the confirmation window the grid makes 1.57 million USD before costs and loses 6.49 million after. Median edge before costs is -0.01 ticks a trade; the 5-minute range is the worst."
+  costs_included: "Yes: 25 USD per round trip; results before costs are also given"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Abstract only (SSRN's page, a stored copy); the PDF was not read, so markets, exits and window dates are missing. Kept because it is a registered test of a rule the lab has also tested, not because it offers a rule to trade: its finding matches the lab's own intraday studies 1 to 4 (opening range closed as a class on the lab's 1-minute index files) and the registered `opening_range_break` trigger. The author says the one large cell that survived did no better than the same trade started at a random time, which he reads as volatility continuing and nothing special about the open. No trigger was written: `opening_range_break` is registered."

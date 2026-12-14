@@ -1,0 +1,37 @@
+id: unger_gold_hourly_breakout
+title: "Breakout Strategy on Hourly Bars: How Does It Work? Example on Gold"
+authors: "Unger Academy (video transcript; the speaker is not named)"
+published: "2022-01-13"      # page metadata; last changed 17 July 2026
+url: "https://ungeracademy.com/blog/breakout-strategy-on-hourly-bars-how-does-it-work-example-on-gold"
+found: "2026-12-14"
+status: extracted
+market: "Gold futures (CME), one contract"
+timeframe: "60-minute bars; trades are opened and closed at set hours of the session"
+data_needed:
+  - "1-hour bars of gold with the futures session (ending 17:00 New York time)"
+testable_here: true
+why_not: ""
+missing_data: []
+formulas:
+  - name: "Bar count"
+    definition: "n = 1 on the bar at 17:00 New York time, then n + 1 on each later bar of that session"
+    variables: "n: the number of the 60-minute bar inside the session."
+  - name: "Break levels"
+    definition: "Long level = high of the previous bar. Short level = lowest low of the last 3 bars."
+    variables: "The transcript is not exact about the short level or about the order price; the code is shown only in the video."
+rules:
+  entry_long: "During bars 18 to 22 of the session, buy when price breaks above the previous bar's high."
+  entry_short: "During bars 9 to 12 of the session, sell short when price breaks below the lowest low of the last three bars."
+  exit: "Close longs at 01:00 and shorts at 09:00 exchange time. Stop 1,700 USD a contract. No target."
+  holding_period: "Hours; to the next set exit time"
+reported_results:
+  sample_period: "Not given as dates; the speaker says results were strong in about 2010 to 2014 and smaller, still positive, after"
+  markets: "Gold futures"
+  headline: "Average trade 'only 52 USD', about 5 ticks, on a very large number of trades. Net profit is shown only on a chart."
+  costs_included: "Not stated"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: pending
+may_stop_working: ""
+notes: "Not coded. Two reasons. First, the rule leaves at set clock times with a dollar stop, which neither lab engine does (signal mode leaves by an ATR stop or target; position mode holds daily weights). Second, the transcript leaves the short side's level, the order prices and the exact bar-count test unclear, and they were not filled in from guesswork. The speaker says the windows and the one-bar channel were optimised, and shows no held-back years. Against the lab's costs: 52 USD on a 100-ounce contract is 0.52 USD an ounce, about 0.03% of the gold price in the strong years and near 0.012% at November 2026 prices, against the lab's round trip of about 0.012% plus slippage on a stop. So the edge the source reports is about the size of the cost here, before asking whether it is real. The source itself says it has faded since 2014. No trigger was written: a break of the last one to three bars inside a set session is the built-in breakout under a session filter."

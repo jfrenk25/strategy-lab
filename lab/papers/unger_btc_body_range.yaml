@@ -1,0 +1,38 @@
+id: unger_btc_body_range
+title: "Trading System on Bitcoin: building an intraday strategy using volatility and daily range"
+authors: "Andrea Unger (The Cryptonomist)"
+published: "2026-06-01"      # date of the article
+url: "https://en.cryptonomist.ch/2026/06/01/trading-system-on-bitcoin-building-an-intraday-strategy-using-volatility-and-daily-range-2/"
+found: "2026-12-14"
+status: extracted
+market: "Bitcoin against USDT, spot; a fixed 100,000 USD position"
+timeframe: "Daily bars (00:00 to 23:59 GMT) for the setup; the trade is opened and closed inside the next day"
+data_needed:
+  - "daily open, high, low and close of bitcoin"
+  - "bars inside the day, to fill a stop entry and the stop and target in the right order"
+testable_here: true
+why_not: ""
+missing_data: []
+formulas:
+  - name: "Body and range"
+    definition: "Body = |C - O|; Range = H - L; setup when Body < d * Range"
+    variables: "O, H, L, C: the finished day's open, high, low and close. d: 1 at first (always true unless the day has no shadows), 0.75 after the author's optimisation."
+  - name: "Entry level"
+    definition: "Level = C + Range"
+    variables: "C and Range of the setup day. A buy stop rests at Level for the next day only."
+rules:
+  entry_long: "After a setup day, buy the next day if price rises to the setup day's close plus its whole range."
+  entry_short: "None. The rule is long only."
+  exit: "Stop 2,000 USD under the entry on a 100,000 USD position (2%); target 10,000 USD above (10%); otherwise close at the end of the day. After optimisation the author prefers a 3,000 USD stop and a 15,000 USD target."
+  holding_period: "Less than one day"
+reported_results:
+  sample_period: "January 2017 to May 2026"
+  markets: "Bitcoin; ether, BNB and solana are shown with the same settings, as charts only"
+  headline: "With d = 0.75: about 241,000 USD over 530 trades, about 454 USD a trade on 100,000 USD (0.45%). Figures for the other settings are in images and were not read."
+  costs_included: "Not stated; the author says the average trade still has to cover commissions and slippage, so the figures look to be before costs"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: pending
+may_stop_working: ""
+notes: "Not coded. The lab holds hourly bitcoin bars, but the rule buys at a resting stop level during the day, uses its own percent stop and target and leaves at the day's end. Signal mode enters at the next bar's open and leaves only by an ATR stop or target, and position mode holds daily weights, so neither engine runs it as written; it would need its own registered study and Jeff's go-ahead, like the other clock-exit rules. Against the lab's costs: 0.45% a trade before costs is above the 0.13% bitcoin round trip, which is more than most write-ups offer. Against that: d, the stop and the target were all chosen on the same 2017 to 2026 history with no held-back years, the rule is long only on a market that rose about fifty-fold in the sample, and the author names no loser. Only about 290 of the 530 trades would fall inside the lab's data (from April 2021). No trigger was written: a quiet-bodied day followed by a break is `doji_break`, and a move of a set share of the daily range from a reference price is `open_distance`."
