@@ -4158,3 +4158,21 @@ Attempt counter starts at 96.
 - Passed the screen: 1. Confirmed on unseen years: 0. Candidates: 0.
 - Totals under version 4: 28160 of 28160 catalogue ideas screened, 362 survivors (517 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
 - Every screened idea is in `lab/screen/log.csv`.
+
+### 2026-12-15 · screen survivor 518 · `khoong_critical_slowing_N40_a_min0_m_min0.25.fade.with_trend.ny.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 6793cf9aed). No stated reason.
+- Screen years: 603 trades, profit factor 1.17, t-stat 1.77
+- Confirm years: 419 trades, profit factor 0.74, -88.7R, t-stat -2.83 (needed 3.73); markets 4 of 15; double-cost profit factor 0.70; beats 0% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.73 (bar for survivor 518)
+
+### 2026-12-15 · screen survivor 519 · `khoong_critical_slowing_N40_a_min0_m_min0.25.fade.low_vol.asia.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 5f9ccc8c5c). No stated reason.
+- Screen years: 675 trades, profit factor 1.16, t-stat 1.81
+- Confirm years: 390 trades, profit factor 0.93, -21.0R, t-stat -0.69 (needed 3.73); markets 7 of 15; double-cost profit factor 0.87; beats 44% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.73 (bar for survivor 519)
+
+### 2026-12-15 · screen batch · 640 ideas
+- New triggers registered: khoong_candle_accel, khoong_critical_slowing, khoong_spin_consensus.
+- Passed the screen: 2. Confirmed on unseen years: 0. Candidates: 0.
+- Totals under version 4: 28800 of 28800 catalogue ideas screened, 364 survivors (519 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
+- Every screened idea is in `lab/screen/log.csv`.

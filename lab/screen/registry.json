@@ -1863,5 +1863,53 @@
   ],
   "timed": false,
   "universe": "fifteen"
+ },
+ {
+  "name": "khoong_candle_accel",
+  "hash": "a6aa60f7904d",
+  "added": "2026-12-15",
+  "source": "W. H. Khoong, \"Novel Physics-Inspired Trading Signals from OHLCV Data\", arXiv 2612.08094 (2026), rule \"Candle Acceleration\", https://arxiv.org/pdf/2612.08094",
+  "summary": "+1 on an up-close when the bar before had a positive volume-times-body at least K times the size of the one before that; -1 on a down-close after the negative mirror.",
+  "variants": [
+   {
+    "K": 1.0
+   },
+   {
+    "K": 2.0
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
+ },
+ {
+  "name": "khoong_critical_slowing",
+  "hash": "17a35b5ddffa",
+  "added": "2026-12-15",
+  "source": "W. H. Khoong, \"Novel Physics-Inspired Trading Signals from OHLCV Data\", arXiv 2612.08094 (2026), rule \"Critical Slowing\", https://arxiv.org/pdf/2612.08094",
+  "summary": "+1 on the first up-close bar where the lag-1 slope of returns over N bars is at least a_min and higher than N/4 bars ago, N-bar variance is at least its 3N-bar level, and the N-bar move is at least m_min volatility units up; -1 for the mirror with a move down.",
+  "variants": [
+   {
+    "N": 40,
+    "a_min": 0.0,
+    "m_min": 0.25
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
+ },
+ {
+  "name": "khoong_spin_consensus",
+  "hash": "54917330b8d7",
+  "added": "2026-12-15",
+  "source": "W. H. Khoong, \"Novel Physics-Inspired Trading Signals from OHLCV Data\", arXiv 2612.08094 (2026), rule \"Spin Consensus\", https://arxiv.org/pdf/2612.08094",
+  "summary": "+1 on the first up-close bar where the average sign of the 4, 8, 16, 32 and 64-bar moves is at least M_in; -1 on the first down-close bar where it is at most -M_in.",
+  "variants": [
+   {
+    "M_in": 0.6,
+    "chi_max": 0.7
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
  }
 ]

@@ -5,25 +5,43 @@ published: "2026-12-08"      # the day arXiv listed it; one mirror page says it 
 url: "https://arxiv.org/abs/2612.08094"
 found: "2026-12-09"
 status: cant_test
-market: "Eight US stocks (the abstract does not name them), traded as shares and as made-up call options"
-timeframe: "Four bar sizes inside the day; 15 minutes, 30 minutes and 1 hour are named in the abstract"
+market: "Eight US tickers (AAPL, AMZN, META, NFLX, NVDA, TSLA and the leveraged funds NVDL and TSLL), traded as shares and as made-up call options; SPY is an input to two rules"
+timeframe: "15-minute, 30-minute, 1-hour and 4-hour bars"
 data_needed:
   - "price bars (open, high, low, close, volume) of eight single US stocks at four intraday bar sizes"
-  - "the paper's own text for the six formulas, which could not be opened on 2026-12-09"
+  - "SPY bars at the same bar size, for two of the six rules"
 testable_here: false
 why_not: "The rules are tested on eight single US stocks. The lab holds no stocks, and the paper does not claim the rules are general."
 missing_data: [intraday_stock_prices]
 formulas:
-  - name: ""
-    definition: ""           # not read: only the abstract was seen
-    variables: "The abstract names six long-only rules: Candle Acceleration, an acceleration-gap version of a coefficient-of-restitution dip indicator, Oscillator Well, Critical Slowing, Spin Consensus and Volume Propulsion. Each is said to use features over fixed windows of past bars. No formula is in the abstract."
+  - name: "Notation"
+    definition: "x = log close; r(t) = x(t) - x(t-1); U(t) = 1 if the close is above the last close, else 0."
+    variables: "Every rule is long only, reads bar t after it closes and trades at the next bar's open."
+  - name: "Candle Acceleration"
+    definition: "Q = volume x (close - open); a(t) = Q(t-1) / |Q(t-2)|. Buy when a >= K, a > 0 and U = 1."
+    variables: "K: baseline 1, tuned over 0 to 4. Leave when the condition fails."
+  - name: "Acceleration-gap COR"
+    definition: "d(t) = |a_stock(t) - a_SPY(t)|; COR(t) = d(t) / d(t-1). Buy when COR > theta, a_stock > 0 and U = 1."
+    variables: "theta: baseline 1, tuned over 0.25 to 8. Needs SPY bars. No exit is stated for this rule."
+  - name: "Oscillator Well"
+    definition: "z(t) = (x(t) - mean of the N log closes before t) / (sd of the N returns before t x sqrt(N)). Buy when z <= -z_in, z is rising and U = 1."
+    variables: "Baseline N = 40, z_in = 1.5, z_out = 0.25. Leave when z >= -z_out, on a down-close, or after 3N bars."
+  - name: "Critical Slowing"
+    definition: "A = Cov(r, previous r) / Var(previous r) over N bars; dA = A(t) - A(t-q), q = max(2, N // 4); R = Var_N(r) / Var_3N(r up to t-1); m = (x(t) - x(t-N)) / (sd of the N returns before t x sqrt(N)). Buy when A >= a_min, dA > 0, R >= 1, m >= m_min and U = 1."
+    variables: "Baseline N = 40, a_min = 0, m_min = 0.25. Leave when m <= 0, A < a_min - 0.05, R < 0.8, on a down-close, or after 3N bars. The paper does not pin down which bars A's window covers."
+  - name: "Spin Consensus"
+    definition: "s_h = sign(x(t) - x(t-h)) for h = 4, 8, 16, 32, 64; M = average of the five signs; chi = 1 - M^2. Buy when M >= M_in, chi <= chi_max and U = 1."
+    variables: "Baseline M_in = 0.6, M_out = 0.2, chi_max = 0.7. Leave when M <= M_out, on a down-close, or after 128 bars."
+  - name: "Volume Propulsion"
+    definition: "b = (close - open) / (high - low), clipped to -1..1; v = volume / median volume of the N bars before; q = b x log(1 + min(v, 5)); F = mean_N(q) / sd_N(q); G = F - beta x W, where beta is the stock's slope on SPY over up to 3N lagged returns (clipped to -2..3) and W is SPY's N-bar return in volatility units. Buy when G >= g_in, F > 0 and U = 1."
+    variables: "Baseline N = 20, g_in = 0.75, g_out = 0, longest hold 60 bars. Leave when G <= g_out or on a down-close. Needs SPY bars."
 rules:
-  entry_long: ""             # the abstract says each rule has an explicit entry; none is stated there
+  entry_long: "Each of the six formulas above is one rule with its own buy condition; every one also needs the bar to close above the last close."
   entry_short: "None: all six rules are long only."
-  exit: ""                   # the abstract says each rule has an explicit exit; none is stated there
-  holding_period: ""
+  exit: "Per rule, as listed with each formula. Also a stop of 5% to 25% under the entry (baseline 10%), checked on the last close and filled at the next open."
+  holding_period: "Bars to days; capped at 3N bars, 128 bars or 20 to 60 bars depending on the rule"
 reported_results:            # as the authors state them, never the lab's numbers
-  sample_period: ""
+  sample_period: "Bars from 3 November 2025 to 30 October 2026; scored from 14 January 2026"
   markets: "Eight US stocks, four intraday bar sizes, two modes (shares and made-up call options): 512 selected walk-forward results"
   headline: "Shares: median largest drawdown 7.0 to 15.5 percentage points smaller than for RSI comparison rules at every bar size, with lower median return and Sharpe ratio at 15 minutes, 30 minutes and 1 hour. Call options: drawdowns 14 to 30 points smaller but still 62% to 77.5%; median return 480.5% at 15 minutes and negative at the other bar sizes. The author's own conclusion is a drawdown trade-off, not shown outperformance or robust profit."
   costs_included: "No: fees and slippage were set to zero. Options were priced with Black-Scholes, not from option quotes."
@@ -32,4 +50,4 @@ lab_markets: []
 lab_result: {}
 verdict: cant_test
 may_stop_working: ""
-notes: "Written from the abstract only, as two mirror pages (pith.science, globalresearchspace.com) showed it on 2026-12-09. arXiv's own pages were refused three times that day (the page reader's visit limit for arxiv.org), so no formula, window, threshold, entry or exit is recorded here: read the paper before using any of it. The title lists five signals and the abstract six rules. Caveats the author states: settings were tuned to the highest total return on the same paths that were scored, the bar size was chosen on those paths too, the buy-and-hold figures cover different dates, and tuning picked in-the-money options in 53 of 256 cases. The abstract calls the rules statistical rules of thumb, gives no economic reason and names no loser. If the full text opens on a later run, its rules are single-market price events and may be looked at as screen triggers; that would not be a test of this paper."
+notes: "Updated 2026-12-15: the paper opened (arxiv.org/pdf/2612.08094, returned by a search). Sections 1 to 5, with every formula and tuning grid, were read word for word; the results tables came back only as a summary, so the reported results are still the abstract's. Still `cant_test`: eight single US stocks, two rules need SPY, and no claim that the rules are general. Caveats the author states: settings tuned to the highest total return on the scored paths with costs at zero; retuning pace chosen on those paths; buy-and-hold figures cover other dates; no untouched final test. No economic reason and no loser are given. Three rules are single-market price events and became screen triggers on 2026-12-15 (`khoong_candle_accel`, `khoong_critical_slowing`, `khoong_spin_consensus`), each with a mirrored short side the paper lacks and the screen's exits. That screens the events on the lab's markets; it is not a test of this paper. Left out: the two SPY rules and Oscillator Well (Bollinger family, `ql_bollinger`)."

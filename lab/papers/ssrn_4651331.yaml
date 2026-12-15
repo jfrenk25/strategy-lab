@@ -1,0 +1,38 @@
+id: ssrn_4651331
+title: "Cross-Market Intraday Time-Series Momentum"
+authors: "Dezhong Xu, Bin Li, Tarlok Singh, Jinze Li"
+published: "2023-12-02"      # SSRN posting date of this version; later versions are SSRN 4765613 and 4978089
+url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4651331"
+found: "2026-12-15"
+status: cant_test
+market: "Stock indices outside the US, with the US stock market as the signal"
+timeframe: "30-minute bars; one trade a day, held for the first half hour of the local session"
+data_needed:
+  - "30-minute bars of the US stock market (for its last half hour)"
+  - "30-minute bars of each foreign stock market (for its first half hour the next day)"
+testable_here: false
+why_not: "The signal and the trade are each one half-hour bar. The lab has 1-hour bars, and of the foreign markets it holds only the DAX."
+missing_data: [intraday_30min_bars, foreign_stock_indices]
+formulas:
+  - name: "Signal"
+    definition: "r_US_last = the US market's return over its last half hour of trading on day d."
+    variables: "The abstract does not say which US index or instrument."
+  - name: "Position"
+    definition: "side = sign(r_US_last), applied to a foreign market's first half hour on day d+1."
+    variables: "The abstract says the US return predicts the foreign first half hour; the sign rule is the usual form of intraday time-series momentum and is not stated word for word."
+rules:
+  entry_long: "At the foreign market's open on the next day, if the US last half hour was up (as read from the abstract; exact rule not stated)."
+  entry_short: "At the foreign market's open on the next day, if the US last half hour was down."
+  exit: "At the end of the foreign market's first half hour."
+  holding_period: "30 minutes"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: ""
+  markets: "International stock markets (not listed in the abstract)"
+  headline: "Predictability is significant in and out of sample; stronger when the foreign market is illiquid or uncertain, and when US uncertainty or liquidity is extreme. No numbers in the abstract."
+  costs_included: "The abstract says profit stays positive after 'appropriate' costs; the cost model is not described"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Abstract only (SSRN's page, a stored copy); the PDF was not read, so the sample, the markets and every number are missing. It is a cousin of Gao, Han, Li and Zhou's intraday momentum, which the lab holds as the `intraday_momentum` trigger and as `gao_intraday_momentum`; here the signal comes from another market, so it cannot be a single-market trigger. It would also need a clock exit after half an hour, which neither lab engine has. Not approximated with hourly DAX bars."

@@ -1,0 +1,38 @@
+id: ssrn_6467818
+title: "Econometric Modelling and Algorithmic Trading of Bitcoin: ARIMA-GARCH Volatility Analysis and Backtested Strategy Evaluation"
+authors: "Tejas Paramashiva"
+published: "2026-04-20"      # SSRN posting date; written 22 February 2026
+url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6467818"
+found: "2026-12-15"
+status: extracted
+market: "Bitcoin (BTC-USD)"
+timeframe: "Daily bars"
+data_needed:
+  - "daily bitcoin prices (the lab can build these from its hourly bars)"
+  - "the paper's own text for how each rule enters and leaves, which the abstract does not state"
+testable_here: true
+why_not: ""
+missing_data: []
+formulas:
+  - name: "Trend rule"
+    definition: "Compare the 20-day and the 50-day simple average of the close."
+    variables: "The abstract names a 20/50-day crossover. Which side is traded, and whether it goes short, is not stated."
+  - name: "Reversion rule"
+    definition: "RSI over 14 days with levels 30 and 70."
+    variables: "RSI: the usual relative strength index. The abstract gives the two levels and no more."
+rules:
+  entry_long: "Not spelled out in the abstract. By the usual reading: the 20-day average above the 50-day (trend rule); RSI under 30 (reversion rule)."
+  entry_short: "Not stated."
+  exit: "Not stated beyond the levels: RSI over 70 for the reversion rule, by the usual reading. 'Risk controls' are mentioned without numbers."
+  holding_period: "Days to weeks"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "January 2025 to January 2026; out of sample July 2025 to January 2026, 21 rolling windows"
+  markets: "Bitcoin"
+  headline: "Out of sample, bitcoin fell 17.21%. The RSI rule made +1.60% (Sharpe 0.27); the average crossover lost 3.61%. Both are said to beat holding."
+  costs_included: "Yes: 0.1% per trade"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: pending
+may_stop_working: ""
+notes: "Abstract only (SSRN's page, a stored copy of 15 December 2026); the PDF was not read, so the entry and exit mechanics above are the usual reading, not the author's words. NOT coded and not run, for two reasons. First, both rules sit in classes the lab has closed: a moving-average crossover and a plain RSI level rule (the `ql_sma_cross` and `ql_rsi14` triggers and the main-track `rsi2_reversion` all lost), and the lab's rule is not to test a failed class again without new information. Second, coding from the usual reading would be a guess at the paper's rule. The author's evidence is thin by his own account: about six months out of sample, in which 'beating' a 17% fall means losing less, and he lists overfitting and look-ahead as limits. The model part (ARIMA and GARCH fits) is a volatility description, not a trading rule. No trigger: both events are registered already."

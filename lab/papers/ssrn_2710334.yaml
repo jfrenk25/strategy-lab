@@ -1,0 +1,41 @@
+id: ssrn_2710334
+title: "Multi-Asset Seasonality and Trend-Following Strategies"
+authors: "Nick Baltas"
+published: "2016-01-03"      # SSRN posting date; listed as forthcoming in Bankers, Markets & Investors
+url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2710334"
+found: "2026-12-15"
+status: cant_test
+market: "Commodity futures and stock index futures, as two baskets"
+timeframe: "Monthly: positions follow the calendar month (the abstract does not state the rebalancing day)"
+data_needed:
+  - "monthly returns of a broad set of commodity and stock index futures"
+  - "up to ten years of history per market before the first trade"
+testable_here: false
+why_not: "The signal is each market's average return in the same calendar month over up to ten past years, ranked across a basket of futures. The lab's data starts in April 2021 (five years, so at most five past Januaries) and holds two commodities and four stock indices."
+missing_data: [longer_history, futures_universe]
+formulas:
+  - name: "Seasonality signal"
+    definition: "S(i, m) = average of market i's returns in calendar month m over the past years, up to ten."
+    variables: "i: a futures market. m: the calendar month about to start."
+  - name: "Seasonality portfolio"
+    definition: "Long the markets with the largest S(i, m), short those with the smallest."
+    variables: "How many markets on each side, and the weights, are not in the abstract."
+  - name: "Adjusted trend"
+    definition: "Take the trend-following position in market i, but set it to zero when S(i, m) points the other way."
+    variables: "The trend rule's own look-back is not in the abstract."
+rules:
+  entry_long: "Seasonality: buy the top-ranked markets for the month. Adjusted trend: stay long a rising market only if its seasonal average for the month is not negative."
+  entry_short: "Seasonality: sell the bottom-ranked markets. Adjusted trend: stay short a falling market only if its seasonal average is not positive."
+  exit: "At the next rebalance, when the month changes"
+  holding_period: "One month"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: ""
+  markets: "Commodity futures and equity index futures"
+  headline: "Seasonal premia are called statistically and economically significant in both baskets, but hard to collect directly because of turnover. Switching off trend positions that go against the season is called a significant improvement on plain trend following. No numbers in the abstract."
+  costs_included: "Discussed in words only; the abstract does not say the results are after costs"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Abstract only (SSRN's page, a stored copy); the PDF was not read. Same missing data as `arxiv_2611_15657` (calendar seasonality across 50 futures). Two lab findings bear on it and are not a test of it: a monthly rule has about 55 decisions in the lab's history, too few for the main track's bar (the `spy_earnings_month` lesson), and trend following in position mode has failed twice here. Ten years old, so nearly all of any test would be after publication. No trigger: it ranks markets against each other."
