@@ -278,3 +278,22 @@ Append-only. Every rule tested is logged here with its verdict.
 - **Raw check:** on 30 markets (459,362 trades), separately written code rebuilt the reduced data from the raw trades: MATCH.
 - **Made-up data:** 38 checks pass. In the fair-price world 7b loses 3.7¢, more than a real market would cost it, because that world moves in 15-second jumps.
 - **Next:** the one run of `study7.py`, then `verify7.py`.
+
+### 2026-12-16 · Study 7 result: 7a and 7b both FAIL
+- **The run:** one run of `study7.py`. `verify7.py` rebuilt every 7b fill and both t-stats: MATCH.
+- **7a, all resting buyers at 60¢ or more (attempt 13): FAIL.**
+  - 16,477 markets on 347 days: +0.14¢ per contract on the daily average, t = 0.86 (bar 3.17).
+  - Weighted by contracts instead of days, it was −0.04¢.
+  - It failed three of the five checks: the t-stat, the second half (−0.05¢; first half +0.33¢) and prices 1¢ worse (−0.86¢).
+- **7b, a newcomer at the back of the queue (attempt 14): FAIL.**
+  - 16,402 fills from 20,458 orders on 347 days: −1.59¢ per contract, t = −4.48 (bar 3.19).
+  - It paid 68.8¢ on average and won 67.3% of the time.
+  - It lost in both halves (−1.5¢ and −1.6¢) and in 11 of 12 months. Only January made money (+0.3¢).
+  - Worst drop: 278 contracts.
+- **Reported alongside, not part of the verdict:**
+  - With the kindest fill, as if first in the queue, 7b still lost 0.37¢ a contract (t = −1.04).
+  - Group profit at 60¢ and up, by part of the window: +0.23¢ in the first five minutes, +0.11¢ in the middle five, −0.22¢ in the last five.
+  - Resting buyers of the cheaper side did a little better: +0.8 to +1.0¢ a contract in each 5-cent band from 10 to 40¢. No t-stat was computed for these bands.
+- **Against the expected result written beforehand:** both as expected.
+- **What this means:** the rule's closing condition is met, so the idea is closed. The cheaper-side pattern is a description only. A rule built from it is a new attempt and needs markets closing after December 15, 2026.
+- **Count:** 14 attempts used. The next rule's bar is 3.21.

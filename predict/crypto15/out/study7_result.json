@@ -1,0 +1,348 @@
+{
+ "markets": 16516,
+ "7a": {
+  "bets": 16477,
+  "days": 347,
+  "avg_daily_cents": 0.14033025469900012,
+  "avg_per_contract_cents": -0.04377887291188805,
+  "t": 0.864389284166247,
+  "bar": 3.167329009703243,
+  "first_half_cents": 0.3288480284574666,
+  "second_half_cents": -0.047104083578095916,
+  "one_cent_worse": -0.8596697453009998,
+  "best_month": "2026-12",
+  "without_best_month": 0.12007604754205391,
+  "checks": {
+   "enough": true,
+   "t": false,
+   "halves": false,
+   "worse_costs": false,
+   "without_best_month": true
+  },
+  "verdict": "FAIL"
+ },
+ "7b": {
+  "bets": 16402,
+  "days": 347,
+  "avg_daily_cents": -1.586149985488081,
+  "avg_per_contract_cents": -1.5162358248994028,
+  "t": -4.479008003777903,
+  "bar": 3.1888152586384755,
+  "first_half_cents": -1.5385365630602121,
+  "second_half_cents": -1.6334897675571687,
+  "one_cent_worse": -2.586149985488081,
+  "best_month": "2026-01",
+  "without_best_month": -1.752549528273532,
+  "checks": {
+   "enough": true,
+   "t": false,
+   "halves": false,
+   "worse_costs": false,
+   "without_best_month": false
+  },
+  "verdict": "FAIL"
+ },
+ "reported": {
+  "7b_orders": 20458,
+  "7b_avg_price": 0.6879461651018168,
+  "7b_win_rate": 0.6727838068528228,
+  "first_in_queue": {
+   "bets": 16444,
+   "days": 347,
+   "avg_daily_cents": -0.37182033062445324,
+   "avg_per_contract_cents": -0.3055096083677938,
+   "t": -1.0372022908546537,
+   "bar": 3.1888152586384755,
+   "first_half_cents": -0.2870775746175703,
+   "second_half_cents": -0.4560760592979632,
+   "one_cent_worse": -1.3718203306244532,
+   "best_month": "2026-01",
+   "without_best_month": -0.5820597292870916,
+   "orders": 18038,
+   "avg_price": 0.6766138409146193,
+   "win_rate": 0.6735587448309414
+  },
+  "7b_worst_drop_contracts": 277.9619999999943,
+  "group_by_band": {
+   "0": {
+    "contracts": 3644107316,
+    "avg_price": 0.0117,
+    "profit_cents": 0.086
+   },
+   "1": {
+    "contracts": 958100393,
+    "avg_price": 0.0725,
+    "profit_cents": 0.072
+   },
+   "2": {
+    "contracts": 680214845,
+    "avg_price": 0.1194,
+    "profit_cents": 0.824
+   },
+   "3": {
+    "contracts": 633391313,
+    "avg_price": 0.1695,
+    "profit_cents": 0.807
+   },
+   "4": {
+    "contracts": 635466382,
+    "avg_price": 0.2196,
+    "profit_cents": 0.985
+   },
+   "5": {
+    "contracts": 687133093,
+    "avg_price": 0.2697,
+    "profit_cents": 0.91
+   },
+   "6": {
+    "contracts": 745179131,
+    "avg_price": 0.3201,
+    "profit_cents": 0.775
+   },
+   "7": {
+    "contracts": 842145768,
+    "avg_price": 0.3702,
+    "profit_cents": 0.88
+   },
+   "8": {
+    "contracts": 970381095,
+    "avg_price": 0.4203,
+    "profit_cents": 0.405
+   },
+   "9": {
+    "contracts": 1099158638,
+    "avg_price": 0.4704,
+    "profit_cents": 0.085
+   },
+   "10": {
+    "contracts": 1157220033,
+    "avg_price": 0.5198,
+    "profit_cents": 0.631
+   },
+   "11": {
+    "contracts": 1091019844,
+    "avg_price": 0.5698,
+    "profit_cents": 0.112
+   },
+   "12": {
+    "contracts": 1045386346,
+    "avg_price": 0.6199,
+    "profit_cents": -0.093
+   },
+   "13": {
+    "contracts": 987235526,
+    "avg_price": 0.67,
+    "profit_cents": -0.072
+   },
+   "14": {
+    "contracts": 912739327,
+    "avg_price": 0.7197,
+    "profit_cents": -0.393
+   },
+   "15": {
+    "contracts": 826134351,
+    "avg_price": 0.7701,
+    "profit_cents": -0.071
+   },
+   "16": {
+    "contracts": 787806245,
+    "avg_price": 0.8201,
+    "profit_cents": -0.255
+   },
+   "17": {
+    "contracts": 783395866,
+    "avg_price": 0.8702,
+    "profit_cents": 0.064
+   },
+   "18": {
+    "contracts": 1064691424,
+    "avg_price": 0.9253,
+    "profit_cents": -0.02
+   },
+   "19": {
+    "contracts": 4712607713,
+    "avg_price": 0.9895,
+    "profit_cents": 0.058
+   }
+  },
+  "7a_by_five_minutes": {
+   "0": {
+    "contracts": 2272854958,
+    "avg_price": 0.7162,
+    "profit_cents": 0.233
+   },
+   "1": {
+    "contracts": 2765476600,
+    "avg_price": 0.8136,
+    "profit_cents": 0.107
+   },
+   "2": {
+    "contracts": 6081665240,
+    "avg_price": 0.9373,
+    "profit_cents": -0.216
+   }
+  },
+  "7a_by_month": {
+   "2026-01": {
+    "contracts": 8677498,
+    "avg_price": 0.8415,
+    "profit_cents": 0.375
+   },
+   "2026-02": {
+    "contracts": 55920935,
+    "avg_price": 0.8432,
+    "profit_cents": -0.219
+   },
+   "2026-03": {
+    "contracts": 99276601,
+    "avg_price": 0.8371,
+    "profit_cents": 0.455
+   },
+   "2026-04": {
+    "contracts": 139510713,
+    "avg_price": 0.8251,
+    "profit_cents": 0.505
+   },
+   "2026-05": {
+    "contracts": 240029125,
+    "avg_price": 0.8239,
+    "profit_cents": 0.026
+   },
+   "2026-06": {
+    "contracts": 530783808,
+    "avg_price": 0.8249,
+    "profit_cents": 0.356
+   },
+   "2026-07": {
+    "contracts": 951695135,
+    "avg_price": 0.827,
+    "profit_cents": 0.519
+   },
+   "2026-08": {
+    "contracts": 1168047508,
+    "avg_price": 0.839,
+    "profit_cents": -0.307
+   },
+   "2026-09": {
+    "contracts": 1481839988,
+    "avg_price": 0.8576,
+    "profit_cents": -0.2
+   },
+   "2026-10": {
+    "contracts": 1948846467,
+    "avg_price": 0.8735,
+    "profit_cents": -0.667
+   },
+   "2026-11": {
+    "contracts": 2814167171,
+    "avg_price": 0.8792,
+    "profit_cents": -0.109
+   },
+   "2026-12": {
+    "contracts": 1681201849,
+    "avg_price": 0.8778,
+    "profit_cents": 0.582
+   }
+  },
+  "7b_by_month": {
+   "2026-01": {
+    "fills": 1425,
+    "profit_cents": 0.335
+   },
+   "2026-02": {
+    "fills": 1336,
+    "profit_cents": -1.439
+   },
+   "2026-03": {
+    "fills": 1390,
+    "profit_cents": -2.185
+   },
+   "2026-04": {
+    "fills": 1442,
+    "profit_cents": -2.491
+   },
+   "2026-05": {
+    "fills": 1477,
+    "profit_cents": -1.439
+   },
+   "2026-06": {
+    "fills": 1443,
+    "profit_cents": -1.597
+   },
+   "2026-07": {
+    "fills": 1480,
+    "profit_cents": -0.427
+   },
+   "2026-08": {
+    "fills": 1444,
+    "profit_cents": -1.096
+   },
+   "2026-09": {
+    "fills": 1408,
+    "profit_cents": -1.087
+   },
+   "2026-10": {
+    "fills": 1427,
+    "profit_cents": -2.731
+   },
+   "2026-11": {
+    "fills": 1448,
+    "profit_cents": -2.435
+   },
+   "2026-12": {
+    "fills": 682,
+    "profit_cents": -1.757
+   }
+  },
+  "first_in_queue_by_month": {
+   "2026-01": {
+    "fills": 1445,
+    "profit_cents": 1.931
+   },
+   "2026-02": {
+    "fills": 1340,
+    "profit_cents": -0.136
+   },
+   "2026-03": {
+    "fills": 1391,
+    "profit_cents": -1.194
+   },
+   "2026-04": {
+    "fills": 1443,
+    "profit_cents": -1.44
+   },
+   "2026-05": {
+    "fills": 1481,
+    "profit_cents": -0.079
+   },
+   "2026-06": {
+    "fills": 1444,
+    "profit_cents": -0.478
+   },
+   "2026-07": {
+    "fills": 1485,
+    "profit_cents": 0.873
+   },
+   "2026-08": {
+    "fills": 1446,
+    "profit_cents": 0.222
+   },
+   "2026-09": {
+    "fills": 1409,
+    "profit_cents": 0.175
+   },
+   "2026-10": {
+    "fills": 1429,
+    "profit_cents": -1.42
+   },
+   "2026-11": {
+    "fills": 1449,
+    "profit_cents": -1.479
+   },
+   "2026-12": {
+    "fills": 682,
+    "profit_cents": -1.14
+   }
+  }
+ }
+}
