@@ -268,3 +268,13 @@ Append-only. Every rule tested is logged here with its verdict.
 - **7a (bar 3.17):** all resting buyers at 60 cents or more, as a group.
 - **7b (bar 3.19):** one contract at the best bid, filled only as if last in the queue.
 - **Format probe first** (GitHub job 49853048974): KXBTC15M charges makers nothing, and has 34,721 settled markets since December 2025. A masking slip printed one minute's quotes in two markets, from two days the study leaves out.
+
+### 2026-12-16 · Study 7 data checks, before the run
+- **Download:** GitHub job 49854058714. Every job passed, with no fetch errors.
+  - 16,516 markets on 347 days, January 1 to December 15, 2026.
+  - 315,215,793 trades, reduced market by market. No trade fell outside its market's window, and there were no block trades.
+  - Traded contracts: 24,263,514,648, against 24,263,514,639 in Kalshi's own volume. One market is off by more than 1%.
+  - 16,465 markets have all 15 one-minute quotes. 39 markets had no trades.
+- **Raw check:** on 30 markets (459,362 trades), separately written code rebuilt the reduced data from the raw trades: MATCH.
+- **Made-up data:** 38 checks pass. In the fair-price world 7b loses 3.7¢, more than a real market would cost it, because that world moves in 15-second jumps.
+- **Next:** the one run of `study7.py`, then `verify7.py`.
