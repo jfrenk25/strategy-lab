@@ -4218,3 +4218,19 @@ Attempt counter starts at 96.
 - Passed the screen: 6. Confirmed on unseen years: 0. Candidates: 0.
 - Totals under version 4: 29440 of 29440 catalogue ideas screened, 370 survivors (525 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
 - Every screened idea is in `lab/screen/log.csv`.
+
+### 2026-12-16 · intraday study · EMA 11 + VWAP on Nasdaq futures, with 504 settings · REJECT
+- Source: @algojan on X, December 16, 2026 (status 2133185374495092767). Jeff approved one run and asked for a settings scan. Rules were saved in the Trading Lab project before the run and copied here after it: `intraday/ema_vwap/RULES.md`. Write-up: `intraday/ema_vwap/RESULT.md`.
+- As posted (3-minute bars, May 2021 to November 27, 2026): 4,652 trades on 1,368 days, win rate 29%, profit factor 0.91, t-stat -1.94 (2.33 needed). Before costs profit factor 1.02, t-stat 0.45. One of six years positive.
+- The post claims 396 trades, 56.6% winners and profit factor 1.92 on MES since 2023. The posted rule gives 3,329 trades since 2023, and the highest win rate in the scan was 39%.
+- Scan, May 2021 to 2023: 0 of 504 settings got through. Best t-stat 1.78; luck alone beats that 65% of the time. No scanned setting was run on 2024 to 2026.
+- Rough S&P check (CFD bars, approximate VWAP): profit factor 0.84.
+- Checks: hand-built days, look-ahead, dry run, and a separate rebuild that matched all 4,652 trades.
+
+### 2026-12-16 · intraday study · MadCharts "Baseline" on gold and Nasdaq futures, with 4,800 settings on each · REJECT
+- Source: "My exact trading strategy", MadCharts, YouTube 0DWXG-7jJMQ. Jeff asked for it to be written out, tested and scanned. Strategy in our words: `intraday/madcharts_baseline/STRATEGY.md`. Rules were saved in the Trading Lab project before the run and copied here after it: `RULES.md`. Write-up: `RESULT.md`, same folder.
+- As taught (15-minute bars, July 2021 to April 20, 2026): gold 1,569 trades, win rate 30%, profit factor 0.98, t-stat -0.19, -21R. Nasdaq 1,984 trades, win rate 31%, profit factor 0.75, t-stat -3.65, -304R. Bar 2.58.
+- Gold before costs: profit factor 1.23, t-stat 1.88, nearly all of it from buys while gold rose. Costs were 0.14R a trade because the stop sits under one candle.
+- Scan, July 2021 to 2023: gold 0 of 4,800 through; Nasdaq 4, cut to 2 by the rule against near-copies. Both lost in 2024 to April 2026: profit factor 0.74 (t -2.42) and 0.81 (t -1.54). Luck alone beats the best scan t-stat 96% of the time on gold and 83% on Nasdaq.
+- Checks: the entry fires on both gold trades he shows; hand-built exits, look-ahead, mirror test, dry run; a separate rebuild matched all 3,553 trades as taught.
+- Not tested, because he gives no rule: order flow, volume delta, options levels, news, and which setups he skips.

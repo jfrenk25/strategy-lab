@@ -57,6 +57,14 @@ Find out whether any mechanical trading idea survives the checks in `LAB_RULES.m
 - Worth keeping: volatility targeting halved the S&P futures drawdown (-19.5% against -34.2%) with no alpha. Theory, not tested: that may matter under a prop drawdown limit even without an edge.
 - The indicator class is now answered for every common textbook indicator on these markets. Do not add more of them.
 
+## Two strategies from links Jeff sent, each with a full settings scan (2026-12-16)
+- Both REJECT. Each has its own folder with `RULES.md`, `RESULT.md`, code, every scan row and the trades. The rules were saved in the Trading Lab project before the runs; they are not in `LAB_RULES.md` and carry no study number. Each has its own bar; the attempt count stays 120.
+- EMA 11 + VWAP on Nasdaq futures (@algojan on X), `intraday/ema_vwap/`: profit factor 0.91 as posted, 0 of 504 settings through the scan.
+- MadCharts "Baseline" (50 EMA pullback, candle flip over the 9 and 18 EMA) on gold and Nasdaq futures, `intraday/madcharts_baseline/`: profit factor 0.98 and 0.75 as taught. Two of 9,600 settings reached 2024 to April 2026 and both lost.
+- Do not run further EMA, VWAP, bar, stop or exit versions of either on these bars. New information would be 1-minute S&P futures with the poster's exact settings for the first, or order flow data for the second.
+- Bars read: the Nasdaq futures file from 2024 on has now been used, by the posted EMA + VWAP rule (to November 27, 2026) and by the Baseline (to April 20, 2026). It stays unread for study 12's rule.
+- The gold study needs HistData's 2021 to 2025 minute files, which are not in this repo: clone `Craig-Pang/QuantXAU` and set `QUANTXAU`. Their clock is UTC-5, and UTC-4 while Europe is on summer time. Both studies also need `scipy`.
+
 ## Done
 - Lab built and run on two seed ideas (both rejected). See `JOURNAL.md`.
 - 96 ideas tested before the lab existed. None passed.
@@ -762,7 +770,10 @@ Spot check done later on 2026-11-20, when pages could be opened:
   - With study 10's claim 3 (the same setup candle with no entry rule: a coin flip), the "close beyond the prior candle, target its extreme" idea has now failed with and without a pullback entry. Do not test another entry for it on these files.
   - Not re-run with other numbers, and no scenario is added, on these files.
 - Data fact for any later intraday study: `data_1m/*_1m_full.csv.gz` starts at 13:00 UTC every day. That is 8:00 New York time from November to mid-March and 9:00 the rest of the year. Check coverage in New York time by month before writing a rule that needs pre-open bars.
-- Each study runs once. Rules are in `LAB_RULES.md`, results in `lab/intraday/` and the journal.
+- EMA 11 + VWAP and the MadCharts "Baseline" (2026-12-16): both REJECT, with full settings scans. See the section near the top of this file.
+  - Rule learned: on a scan, compare the best t-stat with what luck gives over the same settings. With 504 settings the typical lucky best was 2.0, with 4,800 it was 2.9. A best setting below that is no evidence.
+  - Rule learned: a stop under one 15-minute candle costs 0.10R to 0.14R a trade on gold and Nasdaq. The Baseline earned less than that before costs on both markets.
+- Each study runs once. Rules are in `LAB_RULES.md` or in the study's own folder, results in `lab/intraday/` and the journal.
 
 ## Next
 - Cross-market plan (Jeff asked on 2026-11-29 to pursue it; NOT registered, nothing run): carry across futures, from Koijen, Moskowitz, Pedersen and Vrugt, "Carry", Journal of Financial Economics 127(2), 2018 (accepted manuscript read in part through the helper at research-api.cbs.dk). Read word for word: carry C = (S - F) / F for a fully collateralised future; for equities and commodities it is measured from the two nearest futures, interpolated to a one-month contract; a smoothed version averages the last 12 months (carry1-12); the global factor weights each asset class by the inverse of its volatility. NOT read word for word (the middle of the paper came back only as a summary): the weight formula (said to be rank minus the middle rank, scaled so longs sum to +1 and shorts to -1, rebalanced monthly), the instrument lists and Table 2. Read those before writing rules. The ten futures on hand are too few for it (three US stock indices, two commodities, five currencies): asked Jeff for daily bars (OHLCV-1d, all contracts) of about 30 CME futures from 2010. The paper's sample ends September 2012, so nearly all of 2010 to 2026 is after it.
