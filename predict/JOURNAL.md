@@ -261,3 +261,10 @@ Append-only. Every rule tested is logged here with its verdict.
 - **Against the expected result written beforehand:** both failures as expected.
 - **Files:** `study6_markets.csv` and `study6_inputs.csv` are committed gzipped.
 - **Count:** 12 attempts used. The next rule's bar is 3.17.
+
+### 2026-12-16 · Study 7 registered (attempts 13 and 14)
+- **What:** resting orders on the favourite in Kalshi's 15-minute bitcoin markets, written in `RULES.md` before any study-period price, trade or outcome was downloaded.
+- **Why:** Jeff sent an X post about a Polymarket bot that rests small orders in short crypto rounds and asked whether it could be tested. Polymarket's main site is closed to US traders, so the test uses Kalshi.
+- **7a (bar 3.17):** all resting buyers at 60 cents or more, as a group.
+- **7b (bar 3.19):** one contract at the best bid, filled only as if last in the queue.
+- **Format probe first** (GitHub job 49853048974): KXBTC15M charges makers nothing, and has 34,721 settled markets since December 2025. A masking slip printed one minute's quotes in two markets, from two days the study leaves out.

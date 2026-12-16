@@ -543,6 +543,81 @@ Weather Edge Finder (weatheredgefinder.com, $99.99 a month) sells a scanner for 
 - Daily low markets, and Polymarket.
 - How much size the quote could fill. It uses 1 contract.
 
+## Study 7: resting orders on Kalshi's 15-minute bitcoin markets (written December 16, 2026, before any study-period price, trade or outcome was downloaded)
+
+### Question
+An X post (@0xKorens, December 16, 2026) describes a Polymarket bot that made about $14,000 in a month by resting small limit orders in 5- and 15-minute crypto rounds, with 70% of its money on sides priced 60 cents or more. Kalshi runs the same kind of market (KXBTC15M: will bitcoin's average over the last minute be at or above its average 15 minutes earlier) and charges resting orders nothing. Do resting buyers of the favourite make money there, as a group, and would a newcomer at the back of the queue?
+
+### Why it might
+- Takers pay a fee and cross the spread. Research on Kalshi found makers do better than takers (Burgi, Deng and Whelan, data to April 2025), though both lost on average.
+- Favourites have tended to be slightly underpriced on Kalshi.
+
+### Who would be losing
+- Takers who sell the favourite, or buy the long shot, in a hurry.
+
+### What has been seen before writing this
+- **The post, and the wallet's public Polymarket page** (profit totals only). The post gives no entry rule. Its own diagram says "Exact signal: UNKNOWN".
+- **A format probe** (GitHub job 49853048974):
+  - The series' fee type is "quadratic", multiplier 1, with no fee changes on record, so makers pay nothing.
+  - Market counts and average contracts per month, and the trade counts of eight markets.
+  - Field names. Through a masking slip, one minute's quotes in two markets were also printed, from March 1 and October 1, 2026. Both days are left out of the study. No outcome was shown.
+- No price was compared with any outcome.
+
+### Sample
+- **Series:** KXBTC15M only.
+- **Period:** markets closing January 1 through December 15, 2026 (UTC dates), leaving out March 1 and October 1.
+- **Half of the markets,** to keep the download reasonable: those where the first byte of SHA-256(ticker) is even.
+- **Kept only if:** settled yes or no, and open for exactly 15 minutes.
+- **Trades:** every trade from open to close, except block trades.
+
+### Rule 7a: all resting buyers of the favourite (attempt 13)
+- Each trade has a taker and a resting order. If the taker's side is YES, the resting order bought NO at the NO price. If the taker's side is NO, it bought YES at the YES price.
+- Take every trade where the resting side's price is 60 cents or more.
+- Profit per contract = 1 − price if that side won, or −price if it lost. No fee.
+- Daily number: the day's total profit divided by the day's total contracts.
+- This measures the group. It is not something one trader could do.
+
+### Rule 7b: a newcomer at the back of the queue (attempt 14)
+- **Decision times:** 1, 2, 3 ... 13 minutes after the open. The last order is cancelled 14 minutes in, before the final minute that sets the result.
+- **Quote:** the one-minute candle that ends at that moment, its closing YES bid and YES ask. The NO bid is 1 − the YES ask.
+- **Usable only if:** the YES bid is above 0, the YES ask is below 1, the ask is above the bid, and the spread is at most 5 cents.
+- **Order:** if either side's bid is between 60 and 95 cents, rest 1 contract on that side at that bid.
+- **Fill, as if last in the queue:** it fills only if a trade goes through its price, meaning a taker sells that side at a price below the order. Only trades from 1 second after the decision time until the next decision time count. Otherwise it is cancelled.
+- **One fill per market.** After a fill, no more orders. Hold to settlement.
+- **Profit:** 1 − price on a win, −price on a loss. No fee.
+
+### Pass (each rule separately, all must hold)
+1. At least 300 bets (markets with a qualifying trade for 7a, fills for 7b) on at least 60 different days.
+2. Average profit above zero, with a t-stat of at least 3.17 for 7a (attempt 13) and 3.19 for 7b (attempt 14). The t-stat is computed on daily numbers, one per day.
+3. Average profit above zero in the first half of the days and in the second half.
+4. Average profit still above zero when every price is 1 cent worse.
+5. Average profit still above zero after removing the most profitable calendar month.
+
+### What a result means
+- **7b PASS:** the rule goes to a forward watch on markets closing after December 15, 2026. It is not a reason to trade yet.
+- **7a PASS, 7b FAIL:** resting orders make money for those near the front of the queue, but not for a newcomer. The idea closes unless there is a way to be fast.
+- **Both FAIL:** the idea is closed.
+- Neither rule is re-run with other prices, times, spreads or fill rules on this data.
+
+### Reported alongside, not part of the verdict
+- 7b with the kindest fill, as if first in the queue: a trade at the order's price or lower fills it.
+- Group profit for resting orders in every 5-cent price band, and by first, middle and last five minutes.
+- Both rules by month, and the share of 7b orders that fill.
+- The worst drop in cumulative profit for 7b, in contracts.
+
+### Checks
+- **Before the run, on made-up data:** hand-built cases for who holds which side, each edge of the price band, the fill rules, the 1-second delay, the one-fill limit, and the final minute. A fair-price world where nothing passes, and a planted world where both rules find the edge.
+- **On the real data:** candle and trade counts, no trade outside its market's window, every candle ending on a decision time, and traded contracts against Kalshi's own volume.
+- **After the run:** every 7b fill and 7a daily number rebuilt by a separately written second program. On 30 random markets, the reduced data is rebuilt from the raw trades.
+
+### Expected result, stated up front (a theory)
+- 7a: small, between −1 and +1 cent a contract.
+- 7b: fails. Back-of-queue orders fill mostly when the price is moving against them.
+
+### Not modelled
+- The bot's real signal, its selling and switching sides, and any Kalshi incentive payments.
+- Orders improving on the best bid, orders larger than 1 contract, and a newcomer's own effect on the book.
+
 ## Counting
 - Attempts in the prediction lab start at 1 with Study 1. Every later rule raises the bar: required t-stat = the normal quantile at 1 - 0.01 / attempts.
 - Every run is logged in `predict/JOURNAL.md`. Entries are never edited or deleted.
