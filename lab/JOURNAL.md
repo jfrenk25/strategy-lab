@@ -4176,3 +4176,45 @@ Attempt counter starts at 96.
 - Passed the screen: 2. Confirmed on unseen years: 0. Candidates: 0.
 - Totals under version 4: 28800 of 28800 catalogue ideas screened, 364 survivors (519 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
 - Every screened idea is in `lab/screen/log.csv`.
+
+### 2026-12-16 · screen survivor 520 · `naked_poc_touch_bins24_max_age1.fade.with_trend.ny.stop2_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 2dd215626c). No stated reason.
+- Screen years: 547 trades, profit factor 1.19, t-stat 1.88
+- Confirm years: 325 trades, profit factor 0.79, -57.0R, t-stat -2.00 (needed 3.73); markets 3 of 15; double-cost profit factor 0.72; beats 8% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.73 (bar for survivor 520)
+
+### 2026-12-16 · screen survivor 521 · `naked_poc_touch_bins24_max_age10.fade.with_trend.ny.stop2_rr1.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 746134f6b7). No stated reason.
+- Screen years: 1158 trades, profit factor 1.12, t-stat 1.91
+- Confirm years: 747 trades, profit factor 0.90, -46.7R, t-stat -1.36 (needed 3.73); markets 6 of 15; double-cost profit factor 0.82; beats 55% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.73 (bar for survivor 521)
+
+### 2026-12-16 · screen survivor 522 · `naked_poc_touch_bins24_max_age1.fade.with_trend.ny.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 7a2f321b62). No stated reason.
+- Screen years: 524 trades, profit factor 1.19, t-stat 1.79
+- Confirm years: 316 trades, profit factor 0.85, -36.2R, t-stat -1.30 (needed 3.73); markets 5 of 15; double-cost profit factor 0.80; beats 16% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.73 (bar for survivor 522)
+
+### 2026-12-16 · screen survivor 523 · `naked_poc_touch_bins24_max_age10.fade.with_trend.ny.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 9c10858df3). No stated reason.
+- Screen years: 1030 trades, profit factor 1.19, t-stat 2.50
+- Confirm years: 681 trades, profit factor 0.94, -31.7R, t-stat -0.76 (needed 3.73); markets 5 of 15; double-cost profit factor 0.89; beats 31% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.73 (bar for survivor 523)
+
+### 2026-12-16 · screen survivor 524 · `naked_poc_touch_bins24_max_age10.fade.with_trend.ny.stop3_rr1.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 212e69e44d). No stated reason.
+- Screen years: 1116 trades, profit factor 1.12, t-stat 1.87
+- Confirm years: 715 trades, profit factor 0.96, -18.4R, t-stat -0.55 (needed 3.73); markets 7 of 15; double-cost profit factor 0.90; beats 60% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.73 (bar for survivor 524)
+
+### 2026-12-16 · screen survivor 525 · `naked_poc_touch_bins24_max_age10.fade.with_trend.ny.stop2_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id bee2d2fff4). No stated reason.
+- Screen years: 1121 trades, profit factor 1.27, t-stat 3.63
+- Confirm years: 729 trades, profit factor 0.85, -86.3R, t-stat -2.02 (needed 3.73); markets 5 of 15; double-cost profit factor 0.78; beats 10% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.73 (bar for survivor 525)
+
+### 2026-12-16 · screen batch · 640 ideas
+- New triggers registered: naked_poc_touch, order_block_retest.
+- Passed the screen: 6. Confirmed on unseen years: 0. Candidates: 0.
+- Totals under version 4: 29440 of 29440 catalogue ideas screened, 370 survivors (525 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
+- Every screened idea is in `lab/screen/log.csv`.

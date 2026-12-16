@@ -1,0 +1,35 @@
+id: ssrn_7727020
+title: "A one-line momentum rule as the benchmark for intelligent intraday trading systems: evidence from NIFTY 50"
+authors: "K Sai Anirudh"
+published: "2026-11-23"      # SSRN posting date; written 10 November 2026
+url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7727020"
+found: "2026-12-16"
+status: cant_test
+market: "NIFTY 50 (India), intraday"
+timeframe: "Intraday bars (size not in the abstract); positions are closed before the end of each day"
+data_needed:
+  - "intraday bars of the NIFTY 50 index or its future, 2020 to September 2026"
+  - "the Indian session's hours, for the late flat exit"
+testable_here: false
+why_not: "The lab does not hold the NIFTY 50 or any Indian market, and the rule works on intraday bars shorter than the lab's with a 2-minute fill delay."
+missing_data: [nifty_intraday_bars]
+formulas:
+  - name: "Signal"
+    definition: "side = sign of the last short-horizon price move."
+    variables: "The length of the 'short horizon' is not in the abstract."
+rules:
+  entry_long: "Go long when the last short move was up."
+  entry_short: "Go short when the last short move was down."
+  exit: "Flat late in the session, before the close. Variants: an earlier flat exit and a time-limited exit."
+  holding_period: "Inside one day"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "2020 to September 2026 (2026 partial)"
+  markets: "NIFTY 50"
+  headline: "The rule earns 18,774 index points and is positive in each of seven calendar years. Under the same conditions 8 of 66 learned-model paths beat it (the best by 12%); with a time-limited exit 63 of 66 do. With an early flat exit it keeps 20.3 thousand points at no fill delay and 16.3 thousand at a 2-minute delay, and bears stop slippage of up to 9 points."
+  costs_included: "Yes: 2 index points a round trip and a 2-minute fill delay"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Abstract only (SSRN's page, a stored copy). The paper's point is about method: a very simple momentum rule is a hard benchmark for machine-learning systems. The look-back, the bar size and the exit time are not in the abstract, so the rule could not be written out in full even with the data. It is intraday momentum with a day-end exit, the family of `intraday_momentum` and of clock study 13, where such rules did not cover the lab's costs on its own markets. Not approximated on another index."

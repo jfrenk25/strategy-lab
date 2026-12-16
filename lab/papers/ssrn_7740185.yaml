@@ -1,0 +1,38 @@
+id: ssrn_7740185
+title: "The Opening Gap and Intraday Breakouts in Nasdaq-100 Futures: Day Selection, Replication and Data Quality"
+authors: "Ludwig Marx"
+published: "2026-12-03"      # SSRN posting date; written 22 November 2026
+url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7740185"
+found: "2026-12-16"
+status: cant_test
+market: "Nasdaq-100 futures (tested with real orders in the Micro contract)"
+timeframe: "1-minute bars; one trade a day, from the break of the opening range to the close"
+data_needed:
+  - "1-minute bars of Nasdaq-100 futures with volume, 2015 to 2026"
+  - "the regular session's opening and closing times, to measure the gap and the opening range"
+testable_here: false
+why_not: "The opening range, the gap and the first-minutes volume are all measured on 1-minute bars from 2015; the lab's paper track has 1-hour bars from April 2021. The length of the opening range and the 'wide day' test are not in the abstract."
+missing_data: [intraday_1min_bars, futures_volume, history_before_2021]
+formulas:
+  - name: "Opening gap"
+    definition: "gap = today's opening price minus the previous session's close; its sign is the side."
+    variables: "Which close and which open (cash or futures session) is not in the abstract."
+  - name: "Opening range"
+    definition: "The high and low of the first minutes of the session. The number of minutes is not in the abstract."
+    variables: ""
+rules:
+  entry_long: "If the gap is up, buy when price leaves the opening range upward."
+  entry_short: "If the gap is down, sell short when price leaves the opening range downward."
+  exit: "At the session close."
+  holding_period: "Minutes to hours, inside one session"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "2020 to 2026 with real orders on QuantConnect; 2015 to 2019 as the test sample"
+  markets: "Nasdaq-100 futures"
+  headline: "51 variants registered in advance and judged with a deflated Sharpe ratio. The gap's direction adds little over a random direction; the breakout earns only on wide days. A day-selection rule using the direction and volume of the first minutes earned 16.8% a year in 2020 to 2026 but did not meet the registered hurdle and failed on 2015 to 2019 (Sharpe -0.18)."
+  costs_included: "Real simulated orders in Micro Nasdaq-100 futures; the cost figures are not in the abstract"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Abstract only (SSRN's page, a stored copy). The author's own verdict is negative: nothing passed the hurdle set in advance, and the best rule failed on the earlier years. That agrees with the lab's intraday studies 1 to 4 on opening-range breakouts and with Fetna's 225-combination test (`ssrn_7428398`). Not approximated on 1-hour bars. No trigger: `opening_range_break` is registered and the built-in gap covers the gap's sign."

@@ -1,0 +1,41 @@
+id: ssrn_7257240
+title: "Who Moves the Price? Trading-Session Return Decomposition and Cross-Session Momentum in Gold and Silver Markets"
+authors: "Wenling Wei"
+published: "2026-08-13"      # SSRN posting date; written 10 August 2026
+url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7257240"
+found: "2026-12-16"
+status: extracted
+market: "Spot gold (XAU/USD) and spot silver (XAG/USD)"
+timeframe: "1-hour bars; one decision per trading session, held for that session"
+data_needed:
+  - "1-hour bars of spot gold"
+  - "1-hour bars of spot silver"
+testable_here: true
+why_not: ""
+missing_data: []
+formulas:
+  - name: "Sessions (UTC)"
+    definition: "Asia 00:00 to 08:00; Europe 08:00 to 14:30; US, with the late session, 14:30 to 24:00."
+    variables: "The 14:30 boundary falls inside a 1-hour bar. The abstract does not say how hourly prices are cut there."
+  - name: "Session return"
+    definition: "r_s = log(price at the end of session s / price at its start)."
+    variables: "s: one of the three sessions of a day."
+  - name: "Signal"
+    definition: "Session-to-session momentum: the side for a session comes from the return of the session before it. The abstract does not give the formula."
+    variables: "Reported lag-1 autocorrelation of session returns: +0.13 for gold, +0.12 for silver."
+rules:
+  entry_long: "Long-only version: hold the metal during a session when the session before it was up (as read from the abstract; the exact rule is not stated)."
+  entry_short: "The long-and-short version is said not to survive costs."
+  exit: "At the end of the session, unless the next signal keeps the position."
+  holding_period: "One session (6.5 to 9.5 hours)"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "22 July 2024 to 7 August 2026"
+  markets: "Spot gold and spot silver"
+  headline: "After 0.02% per change of position only the long-only version survives: net Sharpe 1.68 for gold (drawdown about half of buy-and-hold) and 0.84 for silver (drawdown -26.2% against -53.6%). Momentum inside the US session loses after costs. Gold rose about 81% and silver about 119% in the sample; Asia gave 77.2% of gold's log return and 61.7% of silver's, Europe +36.2% and +46.6%, the US session -13.4% and -8.2%."
+  costs_included: "Yes: 0.02% per change of position"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: pending
+may_stop_working: ""
+notes: "Abstract only (SSRN's page, a stored copy); the PDF was not read and a search for another copy returned none. Not coded, for three reasons. First, the abstract does not state the rule: which session's return sets the side, and whether a flat session means no position. Second, the trade is held for one session and closed at a clock time, which neither lab engine does (signal mode leaves by an ATR stop or target, position mode holds daily weights), and one session boundary (14:30 UTC) is inside a 1-hour bar. Third, the lab has gold but not silver. Read the result with care: the whole sample is two years in which gold rose about 81%, so a long-only rule that is in the market part of the time is mostly exposure to that rise, and the version that also sells short did not pay. The lab saw the same with `spy_earnings_month`. The sample sits inside the lab's own history, so there are no years after publication to judge yet. No trigger was written: the sign of one session's move as the side for the next is the registered `lagged_session_sign` (from Wu and Pinsky) with other session hours."

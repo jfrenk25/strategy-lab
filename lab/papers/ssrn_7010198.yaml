@@ -1,0 +1,35 @@
+id: ssrn_7010198
+title: "Exploiting the Overnight Market Anomaly in Indian Markets: Can Excess Returns Survive Market Frictions"
+authors: "Tejas Kamath"
+published: "2026-07-18"      # SSRN posting date; written 27 June 2026
+url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7010198"
+found: "2026-12-16"
+status: cant_test
+market: "NIFTY index futures (India)"
+timeframe: "Daily: bought near the close, sold at the next open"
+data_needed:
+  - "daily open and close of NIFTY index futures for about six years"
+  - "Indian margin, cost and statutory charge schedules"
+testable_here: false
+why_not: "The lab does not hold NIFTY futures or any Indian market."
+missing_data: [nifty_futures_daily_open_close]
+formulas:
+  - name: "Overnight return"
+    definition: "r_night(d) = open(d+1) / close(d) - 1."
+    variables: "close(d): the future's price near the close of day d; open(d+1): its price at the next open."
+rules:
+  entry_long: "Buy NIFTY futures near the close every trading day."
+  entry_short: "None: long only."
+  exit: "Sell at the next day's open."
+  holding_period: "One night"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "The past six years (dates not in the abstract)"
+  markets: "NIFTY index futures, against buying and holding the NIFTY"
+  headline: "The abstract gives no numbers. It asks whether the overnight gain survives leverage, margin, costs, slippage and statutory charges, and says it describes the practical difficulties."
+  costs_included: "Yes, by the abstract's account; figures not given"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Abstract only (SSRN's page, a stored copy); 9 pages, no result in the abstract. It is the overnight effect noted in `STATE.md` on 2026-11-22 (Cooper, Cliff and Gulen 2008) on another market. Even with the data it would need an entry at the close and an exit at the open, which neither lab engine has, and a rule that trades every day pays the round trip about 250 times a year. Not approximated on the lab's US indices."

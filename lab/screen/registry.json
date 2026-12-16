@@ -1911,5 +1911,45 @@
   ],
   "timed": false,
   "universe": "fifteen"
+ },
+ {
+  "name": "naked_poc_touch",
+  "hash": "19becebd7e31",
+  "added": "2026-12-16",
+  "source": "LuxAlgo library, \"Naked POC\", https://www.luxalgo.com/library/concept/naked-poc/ (no author named); statistics at https://pitmate.io/odds/point-of-control",
+  "summary": "+1 at the first bar whose range covers an earlier day's untouched point of control when the close before it was above the level; -1 when that close was below it.",
+  "variants": [
+   {
+    "max_age": 1,
+    "bins": 24
+   },
+   {
+    "max_age": 10,
+    "bins": 24
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
+ },
+ {
+  "name": "order_block_retest",
+  "hash": "9c6fd4fd001b",
+  "added": "2026-12-16",
+  "source": "The Inner Circle Traders, \"ICT Order Block Trading\", https://www.theinnercircletraders.com/ict-order-block/ (2026); Tradeify, \"ICT Trading Concepts Explained With Measured Base Rates\", https://tradeify.co/education/ict-trading-concepts-explained (2026)",
+  "summary": "+1 at the first bar that trades back into the range of the last down-closing bar before a wide bar closed above the latest swing high, unless it closes below that range; -1 for the mirror image.",
+  "variants": [
+   {
+    "k": 1.0,
+    "back": 5,
+    "life": 48
+   },
+   {
+    "k": 1.5,
+    "back": 5,
+    "life": 48
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
  }
 ]
