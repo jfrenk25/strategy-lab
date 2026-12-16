@@ -1,0 +1,92 @@
+name: predict-crypto15-data
+
+# Downloads the public data for prediction-lab Study 7 (resting orders, Kalshi 15-minute bitcoin),
+# reduced market by market, and commits it to predict/crypto15/data/. Read-only source, no keys.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - predict/crypto15/fetch15.py
+      - .github/workflows/predict-crypto15-data.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: predict-crypto15-data
+  cancel-in-progress: false
+
+env:
+  KALSHI_RPS: "6"
+
+jobs:
+  markets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python predict/crypto15/fetch15.py markets
+      - uses: actions/upload-artifact@v4
+        with:
+          name: markets
+          path: predict/crypto15/data/markets.csv
+
+  trades:
+    needs: markets
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - uses: actions/download-artifact@v4
+        with:
+          name: markets
+          path: predict/crypto15/data
+      - run: python predict/crypto15/fetch15.py trades --shard ${{ matrix.shard }} --nshards 16 --workers 5
+      - uses: actions/upload-artifact@v4
+        with:
+          name: t-${{ matrix.shard }}
+          path: predict/crypto15/data/raw/t_*.jsonl.gz
+
+  combine:
+    needs: trades
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - uses: actions/download-artifact@v4
+        with:
+          name: markets
+          path: predict/crypto15/data
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: t-*
+          merge-multiple: true
+          path: predict/crypto15/data/raw
+      - run: python predict/crypto15/fetch15.py combine
+      - run: rm -rf predict/crypto15/data/raw && ls -la predict/crypto15/data
+      - name: Commit the data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add predict/crypto15/data
+          git commit -m "Prediction lab: Study 7 data (Kalshi 15-minute bitcoin, reduced trades and 1-minute quotes)" || exit 0
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 10; done
