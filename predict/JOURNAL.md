@@ -346,3 +346,13 @@ Append-only. Every rule tested is logged here with its verdict.
 - **Why:** Jeff wants to know what it would take to make $1,000 a month on Kalshi. The answer turns on whether the edge is real and whether it exists on more than one coin.
 - **The bitcoin reserve was set aside to confirm a pass.** Nothing passed in Study 8, so this is a new attempt that uses it, not a confirmation.
 - **Bar:** 3.70. A separate go or no-go line for a live measurement is set in the rules.
+
+### 2026-12-17 · Study 9 data checks, before the run
+- **Download:** GitHub job 50124152013. Output of the counts check:
+  - markets 55413 with data 55413 errors 0 [] outside 0 duplicates 0
+  - BTC 8301 markets 347 days 2026-01-01 2026-12-15 trades 159021535 median 11846.0 none 9 | contracts 12268017849 kalshi 12268017849 off>1% 0
+  - ETH 16565 markets 347 days 2026-01-01 2026-12-15 trades 41364076 median 1488.0 none 51 | contracts 1424780677 kalshi 1424780677 off>1% 0
+  - SOL 16072 markets 339 days 2026-01-09 2026-12-15 trades 22600686 median 661.0 none 66 | contracts 616530491 kalshi 616530491 off>1% 0
+  - XRP 14475 markets 306 days 2026-02-11 2026-12-15 trades 25214143 median 828.0 none 10 | contracts 706872487 kalshi 706872487 off>1% 0
+- **Code:** M3 is Study 8's, unchanged. On a made-up tape the simulator and the separate program agree.
+- **Next:** the one run of `study9.py`, then `verify9.py`.
