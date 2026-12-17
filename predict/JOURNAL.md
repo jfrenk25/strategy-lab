@@ -373,3 +373,8 @@ Append-only. Every rule tested is logged here with its verdict.
 - **Caution:** Study 7 found resting buyers at 60¢ or more about broke even when every contract counts. The edge here belongs to the first contract filled in each second, not to large orders.
 - **Data left:** the year's bitcoin markets are used up. Half of the ETH, SOL and XRP markets are untouched.
 - **Count:** 94 attempts used.
+
+### 2026-12-17 · Measurement 10 registered (no attempt used)
+- **What:** one week of Kalshi's live KXBTC15M order book and trades, to measure how near the front of the line a newcomer's single contract would get. Written in `RULES.md` before any recording.
+- **Key:** Jeff made a read-only Kalshi key and stored it in the repo's GitHub secrets. A test confirmed its only permission is "read". The feed ran 9 ms behind with no missed messages in 45 seconds.
+- **Counted period:** December 18 to 25, 2026 (UTC).

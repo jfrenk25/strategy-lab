@@ -1,0 +1,47 @@
+name: predict-queue-record
+
+# Records Kalshi's live KXBTC15M order book and trades for prediction-lab Measurement 10. Read-only key, no orders.
+# Each run lasts about 5 hours 40 minutes. The hourly schedule queues the next run, which starts when this one ends.
+# Stops by itself after December 25, 2026 00:16 UTC.
+
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        default: "340"
+  schedule:
+    - cron: "7 * * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: predict-queue-record
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v4
+      - id: due
+        run: if [ "$(date -u +%s)" -lt "$(date -u -d '2026-12-25 00:00' +%s)" ]; then echo "go=yes" >> "$GITHUB_OUTPUT"; else echo "The recording week is over."; fi
+      - if: steps.due.outputs.go == 'yes'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - if: steps.due.outputs.go == 'yes'
+        run: pip install websockets cryptography
+      - if: steps.due.outputs.go == 'yes'
+        run: python predict/queue/record.py --minutes ${{ inputs.minutes || '340' }}
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+      - if: always() && steps.due.outputs.go == 'yes'
+        uses: actions/upload-artifact@v4
+        with:
+          name: book-${{ github.run_id }}
+          path: predict/queue/raw/
+          retention-days: 60
+          compression-level: 0

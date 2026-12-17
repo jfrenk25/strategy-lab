@@ -745,6 +745,55 @@ In Study 8 the closest of 72 tests was M3: rest orders on the favourite only, in
 ### Not modelled
 - Real place in line, the effect of our own orders, and that the four coins tend to move together.
 
+## Measurement 10: place in line on bitcoin (written December 17, 2026, before any recording)
+
+### Question
+Study 9 passed only for whoever is first in line. If a small newcomer rests one contract on the favourite in KXBTC15M, how close to the front would it really be? This measures execution. It is not a new rule, so it uses no attempt.
+
+### What has been seen before writing this
+- Everything in Studies 7 to 9.
+- Two short connection tests on December 17: message counts, feed delay, one sample message of each type, and 120 order-book reads without a key. No fill was simulated.
+
+### Data
+- Kalshi's live feed for KXBTC15M: every order-book change and every trade, from a GitHub server, with a key that can only read.
+- **Counted period:** markets opening from 00:00 UTC December 18 to 00:00 UTC December 25, 2026. Anything recorded earlier is a trial.
+- A market counts only if it was recorded from its open to its close with no missed message.
+
+### The pretend order
+- Study 8's M3 at d = 0.25 seconds. The side's best bid is 60 to 95 cents, the spread is above 0 and at most 5 cents, from 60 to 840 seconds after the open.
+- One contract on a side at a time, at the best bid as it stood d seconds ago. When the best bid moves, the order is cancelled and placed again, and the change takes effect d later. After a fill, the next order goes live d later. If the price would cross the book on arrival, there is no order (post-only).
+- **On arrival it joins the back:** everything already showing at that price is ahead of it.
+- **Trades** at its price use up the contracts ahead. It fills once they are gone, or at once if a trade goes through its price.
+- **Cancellations:** the feed does not say whose order was cancelled, so three versions run:
+  - **Worst:** every cancellation comes from behind it, as long as that is possible.
+  - **Even:** cancellations are spread in proportion.
+  - **Best:** every cancellation comes from ahead of it.
+
+### The score
+- Each fill is marked against the mid price 10 seconds later. A week is far too short to judge profit at settlement.
+- On the same markets, Study 8's own first-in-line and last-in-line fills are marked the same way.
+- **Place in line** = (pretend order − last) ÷ (first − last). 0 is last in line and 1 is first.
+- **Estimated edge** = −0.30 + 1.61 × place in line, in cents a contract. The −0.30 and the 1.61 come from the two bitcoin tests together (last −0.30, first +1.31). A straight line between them is an assumption.
+
+### The reading, set now
+- **GO** to tiny real orders: the worst version's estimated edge is +0.30 cents or more, on at least 300 fills.
+- **STOP:** the best version's estimated edge is zero or less.
+- **UNCLEAR:** anything else.
+- One reading, after the week ends. Counts and recording health can be looked at during the week. Fills and scores cannot.
+
+### Reported alongside
+- Contracts ahead on arrival, fills per market, the share of orders that fill, the same at d = 0.05 and 1 second, settlement profit, and a range from resampling the days.
+
+### Checks
+- Hand-built order books with known answers, and a second program on a sample of markets.
+- The recorded trades against Kalshi's own trade list.
+
+### Expected result, stated up front (a theory)
+- Place in line between 0.1 and 0.4, so most likely UNCLEAR or STOP.
+
+### Not modelled
+- The effect of our own order, rejected or slow orders, hidden size, and the feed's own delay (about 9 ms).
+
 ## Counting
 - Attempts in the prediction lab start at 1 with Study 1. Every later rule raises the bar: required t-stat = the normal quantile at 1 - 0.01 / attempts.
 - Every run is logged in `predict/JOURNAL.md`. Entries are never edited or deleted.
