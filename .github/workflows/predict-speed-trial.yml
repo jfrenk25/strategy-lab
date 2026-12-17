@@ -1,0 +1,30 @@
+name: predict-speed-trial
+
+# Pipeline trial for prediction-lab Study 8 on two days the study leaves out. Prints counts only, commits nothing.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - predict/speed/run8.py
+      - .github/workflows/predict-speed-trial.yml
+
+permissions:
+  contents: read
+
+env:
+  KALSHI_RPS: "6"
+
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests numpy pandas numba
+      - run: python predict/speed/check8.py
+      - run: python predict/speed/run8.py trial
