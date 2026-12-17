@@ -1,0 +1,19 @@
+name: predict-queue-chain-test
+on:
+  workflow_dispatch:
+    inputs:
+      again:
+        default: "yes"
+permissions:
+  contents: read
+  actions: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - if: inputs.again == 'yes'
+        run: |
+          gh workflow run predict-queue-chain-test.yml -R "$GITHUB_REPOSITORY" --ref main -f again=no
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/predict-queue-read.yml/runs?created=>=2026-12-25T00:16:00Z" --jq .total_count
+        env:
+          GH_TOKEN: ${{ github.token }}
