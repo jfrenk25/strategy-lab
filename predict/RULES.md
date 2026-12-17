@@ -696,6 +696,55 @@ Jeff's X bookmarks hold about 190 posts that mention speed, bots or short crypto
 ### Not modelled
 - Kalshi's real queue, the effect of our own orders, orders larger than one contract, outages, and the gap between Binance and the CF Benchmarks index Kalshi settles on.
 
+## Study 9: resting on the favourite, four coins (written December 17, 2026, before any data from these markets was downloaded)
+
+### Question
+In Study 8 the closest of 72 tests was M3: rest orders on the favourite only, in Kalshi's 15-minute bitcoin markets. At 0.25 seconds it made +1.27 cents a contract first in line (t = 3.47, bar 3.68) and −0.10 cents last in line. Does the same rule hold on bitcoin markets no study has used, and on the ether, solana and XRP versions?
+
+### What has been seen before writing this
+- Studies 7 and 8, and the quick looks after them, all on other bitcoin markets.
+- A counts-only probe (GitHub job 50123665726): the four series charge makers nothing and have no past fee changes, plus market counts and average contracts by month. No price, trade or result from the ETH, SOL or XRP series has been seen, and none from the bitcoin reserve.
+- M3 was picked because it was the best of many. Its Study 8 result is likely flattering.
+
+### Sample
+- **Period:** markets closing January 1 to December 15, 2026 (UTC), leaving out March 1 and October 1. SOL starts in January and XRP in February.
+- **Bitcoin (KXBTC15M):** the reserve from Study 8: first and second bytes of SHA-256(ticker) both odd. About 8,300 markets. This uses up the year's bitcoin markets.
+- **Ether, solana, XRP (KXETH15M, KXSOL15M, KXXRP15M):** markets whose first byte is even, about half. The other half stays untouched.
+- Settled yes or no, open exactly 15 minutes, every trade except block trades.
+
+### The rule
+- M3 from Study 8, unchanged, with the same code (`predict/speed/sim8.py`): 60 to 840 seconds after the open, rest one contract at the last seen bid of a side as it stood d seconds ago, if that bid is 60 to 95 cents, both sides' last trades are at most 5 seconds old, and the spread is above 0 and at most 5 cents. At most one fill a second on each side. Held to settlement. No fee.
+- **Verdict at d = 0.25 seconds only,** first in line and last in line: 8 tests, attempts 87 to 94.
+
+### Pass (each test separately, all must hold)
+1. At least 300 fills on at least 60 days.
+2. Average daily profit per contract above zero with a t-stat of at least 3.70.
+3. Above zero in both halves of the days.
+4. Above zero with every fill 1 cent worse.
+5. Above zero without the best calendar month.
+
+### Go or no-go for measuring place in line (set now, not a pass)
+- **Go** for a coin if first in line is above zero with a t-stat of 2 or more, and last in line is no worse than −0.5 cents.
+- **No-go** for every coin: the idea is closed.
+
+### What a result means
+- **PASS last in line:** it works even from the back. It goes to a forward watch on markets closing after December 15, 2026.
+- **PASS first in line only:** it works for whoever is first. Only a live measurement of place in line can say more.
+- **FAIL:** rejected at this setting, and not re-run on these markets.
+
+### Reported alongside
+- The other three speeds, fills per market, results by month, profit per contract with every contract counted equally, and dollars a day if every fill were taken with one contract.
+
+### Checks
+- Counts: no trade outside its market's window, and contracts against Kalshi's own volume.
+- After the run: a separately written program (`verify8.py`) rebuilds every fill on 24 raw markets, 6 a coin, and the t-stats are recomputed separately.
+
+### Expected result, stated up front (a theory)
+- Bitcoin first in line stays positive but smaller than in Study 8. The other coins have wider spreads, so first in line earns more per fill and last in line loses more.
+
+### Not modelled
+- Real place in line, the effect of our own orders, and that the four coins tend to move together.
+
 ## Counting
 - Attempts in the prediction lab start at 1 with Study 1. Every later rule raises the bar: required t-stat = the normal quantile at 1 - 0.01 / attempts.
 - Every run is logged in `predict/JOURNAL.md`. Entries are never edited or deleted.

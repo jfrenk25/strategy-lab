@@ -340,3 +340,9 @@ Append-only. Every rule tested is logged here with its verdict.
 - **Caution on M3:** in Study 7, on the other half of the markets, resting buyers at 60¢ or more about broke even (+0.14¢ a contract, t = 0.86), and the cheaper side did better. Study 7 weighted by contracts, and M3 counts one contract per fill, at most once a second.
 - **Reserve:** untouched. Nothing passed, so nothing is confirmed on it.
 - **Count:** 86 attempts used. The next rule's bar is 3.68.
+
+### 2026-12-17 · Study 9 registered (attempts 87 to 94)
+- **What:** Study 8's M3 (rest on the favourite) at 0.25 seconds, unchanged, on the bitcoin reserve and on the ETH, SOL and XRP 15-minute markets. Written in `RULES.md` before any data from those markets was downloaded.
+- **Why:** Jeff wants to know what it would take to make $1,000 a month on Kalshi. The answer turns on whether the edge is real and whether it exists on more than one coin.
+- **The bitcoin reserve was set aside to confirm a pass.** Nothing passed in Study 8, so this is a new attempt that uses it, not a confirmation.
+- **Bar:** 3.70. A separate go or no-go line for a live measurement is set in the rules.
