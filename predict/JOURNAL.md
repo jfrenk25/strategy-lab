@@ -312,3 +312,31 @@ Append-only. Every rule tested is logged here with its verdict.
 - **Made-up data:** 572 checks pass. The simulator and the separately written program agree on 12 made-up markets. A fair market passes no taking idea, and a planted 2-second lag is found at 0.05 to 1 second and lost at 5 seconds.
 - **Trial:** GitHub job 50111246418, 12 markets on the two excluded days, counts only.
 - **Next:** the one run of `study8.py`, then `verify8.py`.
+
+### 2026-12-17 · Study 8 result: all 72 tests FAIL
+- **The run:** one run of `study8.py`. The first try stopped while saving the result file (a number type the JSON writer rejects), before printing any result. Only that line was changed, then it ran. `verify8.py` rebuilt 221,027 fills on 24 raw markets and all 72 t-stats: MATCH.
+- **Bar:** 3.68. Profits are daily averages in cents per contract, after fees.
+- **Closest (first in line only):**
+  - M3, favourite only, 0.05 s: +1.30¢, t = 3.57. It met every check except the t-stat. At 0.25 s: +1.27¢, t = 3.47. Last in line: −0.05¢ and −0.10¢.
+  - M1, both sides, 0.05 s: +0.22¢, t = 4.14. It cleared the t-stat but failed prices 1¢ worse. Last in line: −1.35¢.
+- **Resting orders by speed (0.05 / 0.25 / 1 / 5 s):**
+  - M1 first: +0.22, +0.15, −0.17, −1.77. Last: −1.35, −1.42, −1.71, −3.06.
+  - M2 first: −0.18, −0.28, −0.54, −1.61. Last: −1.46, −1.54, −1.74, −2.51.
+  - M3 first: +1.30, +1.27, +1.02, −0.43. Last: −0.05, −0.10, −0.38, −1.79.
+  - M4 first: −0.09, −0.12, −0.19, −0.72. Last: −0.36, −0.44, −0.62, −1.27.
+- **Taking ideas by speed:**
+  - T1 bitcoin first: +1.61, +0.91, −0.70, −1.87. At 0.05 s it made +3.9¢ in the first half of the year and −0.7¢ in the second (best t = 1.53). 54% of orders filled at 0.05 s and 36% at 5 s.
+  - T2 fair value: +0.23, +0.03, −0.02, −0.36 (best t = 0.62).
+  - T3 near close: −0.18, −0.04, −0.07, −0.84. Fewer than 310 signals filled.
+  - T4 krajekis: −1.69, −1.73, −1.59, −1.29.
+  - T5 vijn: −3.21, −3.19, −3.00, −2.80.
+  - T6 4-minute rule: −3.63, −4.22, −4.13, −2.74.
+  - T7 10-second flow: −0.55, −0.36, −0.74, −0.69.
+  - T8 60-second flow: −2.91, −3.15, −3.28, −4.24.
+  - T9 first-minute breakout: −0.54, −0.72, −1.14, −1.66.
+  - T10 1-cent sniper: −0.16, −0.17, −0.29, −0.25.
+- **Where speed matters (0.05 s better than 5 s by over two standard errors):** all eight resting tests, T1 (+2.9¢) and T2 (+0.6¢). It doesn't for T3 to T10.
+- **Against the expected result written beforehand:** resting orders improved a lot with speed, and last in line lost at every speed, as expected. T1 and T2 gained among taking ideas, as expected. M3 first in line came out better than expected.
+- **Caution on M3:** in Study 7, on the other half of the markets, resting buyers at 60¢ or more about broke even (+0.14¢ a contract, t = 0.86), and the cheaper side did better. Study 7 weighted by contracts, and M3 counts one contract per fill, at most once a second.
+- **Reserve:** untouched. Nothing passed, so nothing is confirmed on it.
+- **Count:** 86 attempts used. The next rule's bar is 3.68.

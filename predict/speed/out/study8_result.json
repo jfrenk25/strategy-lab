@@ -1,0 +1,1537 @@
+{
+ "bar": 3.6807399001942507,
+ "tests": {
+  "M1/0.05/first": {
+   "fills": 5480115,
+   "orders": 0,
+   "days": 347,
+   "avg": 0.218,
+   "se": 0.0527,
+   "t": 4.1412,
+   "pooled": 0.354,
+   "h1": 0.012,
+   "h2": 0.4229,
+   "without_best": 0.1965,
+   "checks": [
+    true,
+    true,
+    true,
+    false,
+    true
+   ],
+   "verdict": "FAIL"
+  },
+  "M1/0.05/last": {
+   "fills": 1551521,
+   "orders": 0,
+   "days": 347,
+   "avg": -1.3477,
+   "se": 0.0676,
+   "t": -19.9248,
+   "pooled": -1.1476,
+   "h1": -1.5315,
+   "h2": -1.1649,
+   "without_best": -1.2133,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "M1/0.25/first": {
+   "fills": 5293280,
+   "orders": 0,
+   "days": 347,
+   "avg": 0.1461,
+   "se": 0.0525,
+   "t": 2.7824,
+   "pooled": 0.2773,
+   "h1": -0.054,
+   "h2": 0.3451,
+   "without_best": 0.1229,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    true
+   ],
+   "verdict": "FAIL"
+  },
+  "M1/0.25/last": {
+   "fills": 1657150,
+   "orders": 0,
+   "days": 347,
+   "avg": -1.424,
+   "se": 0.068,
+   "t": -20.9404,
+   "pooled": -1.1955,
+   "h1": -1.654,
+   "h2": -1.1953,
+   "without_best": -1.295,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "M1/1.0/first": {
+   "fills": 4743954,
+   "orders": 0,
+   "days": 347,
+   "avg": -0.1729,
+   "se": 0.0514,
+   "t": -3.3622,
+   "pooled": -0.0405,
+   "h1": -0.3457,
+   "h2": -0.001,
+   "without_best": -0.1967,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "M1/1.0/last": {
+   "fills": 1790193,
+   "orders": 0,
+   "days": 347,
+   "avg": -1.7119,
+   "se": 0.0782,
+   "t": -21.8882,
+   "pooled": -1.4288,
+   "h1": -2.0577,
+   "h2": -1.3681,
+   "without_best": -1.5531,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "M1/5.0/first": {
+   "fills": 3711652,
+   "orders": 0,
+   "days": 347,
+   "avg": -1.7691,
+   "se": 0.0698,
+   "t": -25.3635,
+   "pooled": -1.5541,
+   "h1": -2.0347,
+   "h2": -1.5051,
+   "without_best": -1.6247,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "M1/5.0/last": {
+   "fills": 2483878,
+   "orders": 0,
+   "days": 347,
+   "avg": -3.061,
+   "se": 0.0895,
+   "t": -34.1964,
+   "pooled": -2.7519,
+   "h1": -3.4594,
+   "h2": -2.665,
+   "without_best": -2.8749,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "M2/0.05/first": {
+   "fills": 4257913,
+   "orders": 0,
+   "days": 347,
+   "avg": -0.1832,
+   "se": 0.0533,
+   "t": -3.4378,
+   "pooled": -0.1065,
+   "h1": -0.2852,
+   "h2": -0.0818,
+   "without_best": -0.1969,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "M2/0.05/last": {
+   "fills": 2443026,
+   "orders": 0,
+   "days": 347,
+   "avg": -1.4593,
+   "se": 0.0795,
+   "t": -18.3496,
+   "pooled": -1.3526,
+   "h1": -1.5387,
+   "h2": -1.3804,
+   "without_best": -1.4267,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "M2/0.25/first": {
+   "fills": 4134980,
+   "orders": 0,
+   "days": 347,
+   "avg": -0.2795,
+   "se": 0.0541,
+   "t": -5.1694,
+   "pooled": -0.2025,
+   "h1": -0.3899,
+   "h2": -0.1698,
+   "without_best": -0.294,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "M2/0.25/last": {
+   "fills": 2606486,
+   "orders": 0,
+   "days": 347,
+   "avg": -1.5407,
+   "se": 0.078,
+   "t": -19.7536,
+   "pooled": -1.4196,
+   "h1": -1.675,
+   "h2": -1.4071,
+   "without_best": -1.52,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "M2/1.0/first": {
+   "fills": 3913553,
+   "orders": 0,
+   "days": 347,
+   "avg": -0.5375,
+   "se": 0.0599,
+   "t": -8.9774,
+   "pooled": -0.4434,
+   "h1": -0.6816,
+   "h2": -0.3942,
+   "without_best": -0.485,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "M2/1.0/last": {
+   "fills": 2687954,
+   "orders": 0,
+   "days": 347,
+   "avg": -1.7408,
+   "se": 0.0859,
+   "t": -20.2598,
+   "pooled": -1.5871,
+   "h1": -1.9659,
+   "h2": -1.517,
+   "without_best": -1.6915,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "M2/5.0/first": {
+   "fills": 3901804,
+   "orders": 0,
+   "days": 347,
+   "avg": -1.6108,
+   "se": 0.0739,
+   "t": -21.8122,
+   "pooled": -1.4626,
+   "h1": -1.7909,
+   "h2": -1.4318,
+   "without_best": -1.5077,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "M2/5.0/last": {
+   "fills": 2565109,
+   "orders": 0,
+   "days": 347,
+   "avg": -2.5055,
+   "se": 0.0929,
+   "t": -26.9562,
+   "pooled": -2.2942,
+   "h1": -2.7948,
+   "h2": -2.2178,
+   "without_best": -2.3785,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "M3/0.05/first": {
+   "fills": 2346584,
+   "orders": 0,
+   "days": 347,
+   "avg": 1.3042,
+   "se": 0.3655,
+   "t": 3.5687,
+   "pooled": 1.1002,
+   "h1": 1.2801,
+   "h2": 1.3282,
+   "without_best": 1.1226,
+   "checks": [
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   "verdict": "FAIL"
+  },
+  "M3/0.05/last": {
+   "fills": 711449,
+   "orders": 0,
+   "days": 347,
+   "avg": -0.0534,
+   "se": 0.3518,
+   "t": -0.1519,
+   "pooled": -0.3426,
+   "h1": 0.125,
+   "h2": -0.2308,
+   "without_best": -0.1617,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "M3/0.25/first": {
+   "fills": 2251541,
+   "orders": 0,
+   "days": 347,
+   "avg": 1.2731,
+   "se": 0.3671,
+   "t": 3.468,
+   "pooled": 1.0391,
+   "h1": 1.2791,
+   "h2": 1.2672,
+   "without_best": 1.0925,
+   "checks": [
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   "verdict": "FAIL"
+  },
+  "M3/0.25/last": {
+   "fills": 732997,
+   "orders": 0,
+   "days": 347,
+   "avg": -0.0961,
+   "se": 0.3536,
+   "t": -0.2718,
+   "pooled": -0.4152,
+   "h1": 0.0677,
+   "h2": -0.259,
+   "without_best": -0.2099,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "M3/1.0/first": {
+   "fills": 1971065,
+   "orders": 0,
+   "days": 347,
+   "avg": 1.0156,
+   "se": 0.3689,
+   "t": 2.7533,
+   "pooled": 0.7807,
+   "h1": 1.0494,
+   "h2": 0.982,
+   "without_best": 0.8292,
+   "checks": [
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   "verdict": "FAIL"
+  },
+  "M3/1.0/last": {
+   "fills": 754722,
+   "orders": 0,
+   "days": 347,
+   "avg": -0.3796,
+   "se": 0.3584,
+   "t": -1.0591,
+   "pooled": -0.6373,
+   "h1": -0.3363,
+   "h2": -0.4227,
+   "without_best": -0.5167,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "M3/5.0/first": {
+   "fills": 1442208,
+   "orders": 0,
+   "days": 347,
+   "avg": -0.4312,
+   "se": 0.3881,
+   "t": -1.1111,
+   "pooled": -0.6696,
+   "h1": -0.4039,
+   "h2": -0.4583,
+   "without_best": -0.6416,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "M3/5.0/last": {
+   "fills": 939165,
+   "orders": 0,
+   "days": 347,
+   "avg": -1.7858,
+   "se": 0.3862,
+   "t": -4.6244,
+   "pooled": -2.0633,
+   "h1": -1.8206,
+   "h2": -1.7511,
+   "without_best": -1.8494,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "M4/0.05/first": {
+   "fills": 2973,
+   "orders": 0,
+   "days": 347,
+   "avg": -0.0904,
+   "se": 0.2121,
+   "t": -0.4263,
+   "pooled": -0.0091,
+   "h1": -0.246,
+   "h2": 0.0643,
+   "without_best": -0.1711,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "M4/0.05/last": {
+   "fills": 2665,
+   "orders": 0,
+   "days": 346,
+   "avg": -0.3648,
+   "se": 0.2921,
+   "t": -1.2486,
+   "pooled": -0.1257,
+   "h1": -0.6025,
+   "h2": -0.1271,
+   "without_best": -0.4627,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "M4/0.25/first": {
+   "fills": 2932,
+   "orders": 0,
+   "days": 347,
+   "avg": -0.1239,
+   "se": 0.2179,
+   "t": -0.5688,
+   "pooled": -0.0232,
+   "h1": -0.2541,
+   "h2": 0.0055,
+   "without_best": -0.2078,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "M4/0.25/last": {
+   "fills": 2594,
+   "orders": 0,
+   "days": 346,
+   "avg": -0.4416,
+   "se": 0.3059,
+   "t": -1.4437,
+   "pooled": -0.1565,
+   "h1": -0.6401,
+   "h2": -0.2431,
+   "without_best": -0.5433,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "M4/1.0/first": {
+   "fills": 2779,
+   "orders": 0,
+   "days": 346,
+   "avg": -0.1949,
+   "se": 0.2484,
+   "t": -0.7845,
+   "pooled": -0.0435,
+   "h1": -0.249,
+   "h2": -0.1407,
+   "without_best": -0.2839,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "M4/1.0/last": {
+   "fills": 2367,
+   "orders": 0,
+   "days": 345,
+   "avg": -0.6205,
+   "se": 0.4001,
+   "t": -1.5508,
+   "pooled": -0.2252,
+   "h1": -0.9489,
+   "h2": -0.294,
+   "without_best": -0.746,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "M4/5.0/first": {
+   "fills": 2102,
+   "orders": 0,
+   "days": 345,
+   "avg": -0.7187,
+   "se": 0.4084,
+   "t": -1.76,
+   "pooled": -0.3796,
+   "h1": -0.4106,
+   "h2": -1.025,
+   "without_best": -0.8506,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "M4/5.0/last": {
+   "fills": 1605,
+   "orders": 0,
+   "days": 342,
+   "avg": -1.2722,
+   "se": 0.539,
+   "t": -2.3602,
+   "pooled": -0.8069,
+   "h1": -1.2139,
+   "h2": -1.3306,
+   "without_best": -1.4551,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T1/0.05/take": {
+   "fills": 4111,
+   "orders": 7610,
+   "days": 311,
+   "avg": 1.6138,
+   "se": 1.0558,
+   "t": 1.5286,
+   "pooled": 1.2312,
+   "h1": 3.9481,
+   "h2": -0.7054,
+   "without_best": 1.0854,
+   "checks": [
+    true,
+    false,
+    false,
+    true,
+    true
+   ],
+   "verdict": "FAIL"
+  },
+  "T1/0.25/take": {
+   "fills": 3120,
+   "orders": 7610,
+   "days": 299,
+   "avg": 0.9075,
+   "se": 1.1743,
+   "t": 0.7728,
+   "pooled": -0.002,
+   "h1": 2.8277,
+   "h2": -0.9999,
+   "without_best": 0.4091,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    true
+   ],
+   "verdict": "FAIL"
+  },
+  "T1/1.0/take": {
+   "fills": 2767,
+   "orders": 7610,
+   "days": 294,
+   "avg": -0.6951,
+   "se": 1.2726,
+   "t": -0.5462,
+   "pooled": -0.4514,
+   "h1": 0.9674,
+   "h2": -2.3576,
+   "without_best": -1.5971,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T1/5.0/take": {
+   "fills": 2755,
+   "orders": 7610,
+   "days": 302,
+   "avg": -1.8697,
+   "se": 1.2558,
+   "t": -1.4888,
+   "pooled": -1.1195,
+   "h1": -0.9258,
+   "h2": -2.8135,
+   "without_best": -2.0799,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T2/0.05/take": {
+   "fills": 53226,
+   "orders": 63404,
+   "days": 347,
+   "avg": 0.2285,
+   "se": 0.3713,
+   "t": 0.6153,
+   "pooled": -0.0704,
+   "h1": 0.599,
+   "h2": -0.14,
+   "without_best": 0.1224,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    true
+   ],
+   "verdict": "FAIL"
+  },
+  "T2/0.25/take": {
+   "fills": 51380,
+   "orders": 63404,
+   "days": 347,
+   "avg": 0.0313,
+   "se": 0.3775,
+   "t": 0.0829,
+   "pooled": -0.189,
+   "h1": 0.2434,
+   "h2": -0.1797,
+   "without_best": -0.0724,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T2/1.0/take": {
+   "fills": 47986,
+   "orders": 63404,
+   "days": 347,
+   "avg": -0.0164,
+   "se": 0.3784,
+   "t": -0.0434,
+   "pooled": -0.2071,
+   "h1": 0.0989,
+   "h2": -0.1311,
+   "without_best": -0.1036,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T2/5.0/take": {
+   "fills": 40288,
+   "orders": 63404,
+   "days": 347,
+   "avg": -0.3553,
+   "se": 0.3915,
+   "t": -0.9076,
+   "pooled": -0.4131,
+   "h1": -0.5002,
+   "h2": -0.2113,
+   "without_best": -0.5832,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T3/0.05/take": {
+   "fills": 304,
+   "orders": 402,
+   "days": 201,
+   "avg": -0.1787,
+   "se": 1.0394,
+   "t": -0.172,
+   "pooled": 0.4359,
+   "h1": -0.6935,
+   "h2": 0.331,
+   "without_best": -0.6028,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T3/0.25/take": {
+   "fills": 292,
+   "orders": 402,
+   "days": 194,
+   "avg": -0.0409,
+   "se": 0.9787,
+   "t": -0.0418,
+   "pooled": 0.2854,
+   "h1": -0.3305,
+   "h2": 0.2488,
+   "without_best": -0.4063,
+   "checks": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T3/1.0/take": {
+   "fills": 273,
+   "orders": 402,
+   "days": 187,
+   "avg": -0.0667,
+   "se": 1.0101,
+   "t": -0.0661,
+   "pooled": 0.3543,
+   "h1": -0.3432,
+   "h2": 0.2068,
+   "without_best": -0.4356,
+   "checks": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T3/5.0/take": {
+   "fills": 146,
+   "orders": 402,
+   "days": 115,
+   "avg": -0.8405,
+   "se": 1.8872,
+   "t": -0.4454,
+   "pooled": -0.2683,
+   "h1": -0.2898,
+   "h2": -1.3818,
+   "without_best": -2.0663,
+   "checks": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T4/0.05/take": {
+   "fills": 1463,
+   "orders": 1516,
+   "days": 318,
+   "avg": -1.6872,
+   "se": 0.8228,
+   "t": -2.0504,
+   "pooled": -1.2535,
+   "h1": -3.0218,
+   "h2": -0.3526,
+   "without_best": -1.9151,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T4/0.25/take": {
+   "fills": 1445,
+   "orders": 1518,
+   "days": 318,
+   "avg": -1.7307,
+   "se": 0.8374,
+   "t": -2.0667,
+   "pooled": -1.2488,
+   "h1": -3.241,
+   "h2": -0.2204,
+   "without_best": -2.1534,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T4/1.0/take": {
+   "fills": 1418,
+   "orders": 1523,
+   "days": 318,
+   "avg": -1.5881,
+   "se": 0.8721,
+   "t": -1.8211,
+   "pooled": -1.2604,
+   "h1": -3.0284,
+   "h2": -0.1479,
+   "without_best": -1.8419,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T4/5.0/take": {
+   "fills": 1285,
+   "orders": 1551,
+   "days": 310,
+   "avg": -1.292,
+   "se": 0.8717,
+   "t": -1.4822,
+   "pooled": -1.4149,
+   "h1": -2.2618,
+   "h2": -0.3223,
+   "without_best": -1.6163,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T5/0.05/take": {
+   "fills": 2603,
+   "orders": 2832,
+   "days": 347,
+   "avg": -3.2114,
+   "se": 0.8466,
+   "t": -3.7934,
+   "pooled": -3.6157,
+   "h1": -3.5062,
+   "h2": -2.9183,
+   "without_best": -3.6004,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T5/0.25/take": {
+   "fills": 2590,
+   "orders": 2845,
+   "days": 347,
+   "avg": -3.1895,
+   "se": 0.837,
+   "t": -3.8106,
+   "pooled": -3.6041,
+   "h1": -3.4134,
+   "h2": -2.9669,
+   "without_best": -3.5357,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T5/1.0/take": {
+   "fills": 2552,
+   "orders": 2888,
+   "days": 347,
+   "avg": -2.9969,
+   "se": 0.8727,
+   "t": -3.4339,
+   "pooled": -3.481,
+   "h1": -3.3729,
+   "h2": -2.623,
+   "without_best": -3.3545,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T5/5.0/take": {
+   "fills": 2464,
+   "orders": 2893,
+   "days": 347,
+   "avg": -2.8046,
+   "se": 0.8897,
+   "t": -3.1524,
+   "pooled": -2.8484,
+   "h1": -3.7074,
+   "h2": -1.907,
+   "without_best": -3.2171,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T6/0.05/take": {
+   "fills": 782,
+   "orders": 2815,
+   "days": 300,
+   "avg": -3.6321,
+   "se": 1.6721,
+   "t": -2.1721,
+   "pooled": -2.0698,
+   "h1": -4.1359,
+   "h2": -3.1282,
+   "without_best": -4.7653,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T6/0.25/take": {
+   "fills": 784,
+   "orders": 2815,
+   "days": 301,
+   "avg": -4.2162,
+   "se": 1.6903,
+   "t": -2.4943,
+   "pooled": -2.4294,
+   "h1": -4.5572,
+   "h2": -3.8774,
+   "without_best": -5.404,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T6/1.0/take": {
+   "fills": 769,
+   "orders": 2815,
+   "days": 298,
+   "avg": -4.1322,
+   "se": 1.7154,
+   "t": -2.4089,
+   "pooled": -2.1796,
+   "h1": -5.3481,
+   "h2": -2.9164,
+   "without_best": -5.339,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T6/5.0/take": {
+   "fills": 737,
+   "orders": 2815,
+   "days": 285,
+   "avg": -2.7368,
+   "se": 1.6943,
+   "t": -1.6153,
+   "pooled": -1.4541,
+   "h1": -3.5363,
+   "h2": -1.9429,
+   "without_best": -3.5997,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T7/0.05/take": {
+   "fills": 4255,
+   "orders": 4816,
+   "days": 340,
+   "avg": -0.5513,
+   "se": 0.9205,
+   "t": -0.5989,
+   "pooled": -0.8301,
+   "h1": 0.8795,
+   "h2": -1.982,
+   "without_best": -0.7836,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T7/0.25/take": {
+   "fills": 4258,
+   "orders": 4816,
+   "days": 341,
+   "avg": -0.3649,
+   "se": 0.9254,
+   "t": -0.3943,
+   "pooled": -0.9774,
+   "h1": 1.2326,
+   "h2": -1.9531,
+   "without_best": -0.5608,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T7/1.0/take": {
+   "fills": 4254,
+   "orders": 4816,
+   "days": 342,
+   "avg": -0.7424,
+   "se": 1.0291,
+   "t": -0.7214,
+   "pooled": -1.0518,
+   "h1": 0.463,
+   "h2": -1.9477,
+   "without_best": -1.0069,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T7/5.0/take": {
+   "fills": 4282,
+   "orders": 4816,
+   "days": 341,
+   "avg": -0.6913,
+   "se": 0.9684,
+   "t": -0.7139,
+   "pooled": -1.2347,
+   "h1": 0.562,
+   "h2": -1.9373,
+   "without_best": -1.6074,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T8/0.05/take": {
+   "fills": 2621,
+   "orders": 2774,
+   "days": 344,
+   "avg": -2.9124,
+   "se": 1.085,
+   "t": -2.6843,
+   "pooled": -2.7815,
+   "h1": -2.5175,
+   "h2": -3.3072,
+   "without_best": -3.1902,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T8/0.25/take": {
+   "fills": 2616,
+   "orders": 2774,
+   "days": 344,
+   "avg": -3.1523,
+   "se": 1.0933,
+   "t": -2.8834,
+   "pooled": -2.8963,
+   "h1": -2.9941,
+   "h2": -3.3105,
+   "without_best": -3.4604,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T8/1.0/take": {
+   "fills": 2621,
+   "orders": 2774,
+   "days": 343,
+   "avg": -3.2817,
+   "se": 1.0805,
+   "t": -3.0373,
+   "pooled": -2.8921,
+   "h1": -3.3364,
+   "h2": -3.2274,
+   "without_best": -3.6099,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T8/5.0/take": {
+   "fills": 2578,
+   "orders": 2774,
+   "days": 341,
+   "avg": -4.239,
+   "se": 1.1071,
+   "t": -3.8291,
+   "pooled": -3.2195,
+   "h1": -5.3176,
+   "h2": -3.1668,
+   "without_best": -4.6834,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T9/0.05/take": {
+   "fills": 1327,
+   "orders": 1715,
+   "days": 301,
+   "avg": -0.5416,
+   "se": 1.671,
+   "t": -0.3241,
+   "pooled": -0.3888,
+   "h1": -0.4823,
+   "h2": -0.6006,
+   "without_best": -1.1702,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T9/0.25/take": {
+   "fills": 1321,
+   "orders": 1715,
+   "days": 301,
+   "avg": -0.7244,
+   "se": 1.6665,
+   "t": -0.4347,
+   "pooled": -0.5776,
+   "h1": -0.9496,
+   "h2": -0.5006,
+   "without_best": -1.3879,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T9/1.0/take": {
+   "fills": 1316,
+   "orders": 1715,
+   "days": 298,
+   "avg": -1.1408,
+   "se": 1.6793,
+   "t": -0.6793,
+   "pooled": -0.9098,
+   "h1": -1.2513,
+   "h2": -1.0303,
+   "without_best": -1.8819,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T9/5.0/take": {
+   "fills": 1244,
+   "orders": 1715,
+   "days": 297,
+   "avg": -1.6596,
+   "se": 1.7121,
+   "t": -0.9693,
+   "pooled": -1.1604,
+   "h1": -3.1674,
+   "h2": -0.1618,
+   "without_best": -2.5705,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T10/0.05/take": {
+   "fills": 5351,
+   "orders": 7491,
+   "days": 342,
+   "avg": -0.1636,
+   "se": 0.1189,
+   "t": -1.3764,
+   "pooled": -0.1615,
+   "h1": -0.1723,
+   "h2": -0.1549,
+   "without_best": -0.2111,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T10/0.25/take": {
+   "fills": 5294,
+   "orders": 7491,
+   "days": 342,
+   "avg": -0.1744,
+   "se": 0.1164,
+   "t": -1.4983,
+   "pooled": -0.1681,
+   "h1": -0.1857,
+   "h2": -0.1632,
+   "without_best": -0.224,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T10/1.0/take": {
+   "fills": 5172,
+   "orders": 7491,
+   "days": 342,
+   "avg": -0.2939,
+   "se": 0.0619,
+   "t": -4.7486,
+   "pooled": -0.2023,
+   "h1": -0.4149,
+   "h2": -0.1729,
+   "without_best": -0.3418,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  },
+  "T10/5.0/take": {
+   "fills": 5125,
+   "orders": 7491,
+   "days": 343,
+   "avg": -0.2542,
+   "se": 0.0841,
+   "t": -3.0219,
+   "pooled": -0.1906,
+   "h1": -0.3816,
+   "h2": -0.1275,
+   "without_best": -0.2611,
+   "checks": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL"
+  }
+ },
+ "speed": {
+  "M1/first": {
+   "gain": 1.987,
+   "se": 0.049,
+   "matters": true
+  },
+  "M1/last": {
+   "gain": 1.713,
+   "se": 0.061,
+   "matters": true
+  },
+  "M2/first": {
+   "gain": 1.428,
+   "se": 0.049,
+   "matters": true
+  },
+  "M2/last": {
+   "gain": 1.046,
+   "se": 0.056,
+   "matters": true
+  },
+  "M3/first": {
+   "gain": 1.735,
+   "se": 0.057,
+   "matters": true
+  },
+  "M3/last": {
+   "gain": 1.732,
+   "se": 0.109,
+   "matters": true
+  },
+  "M4/first": {
+   "gain": 0.622,
+   "se": 0.272,
+   "matters": true
+  },
+  "M4/last": {
+   "gain": 0.891,
+   "se": 0.322,
+   "matters": true
+  },
+  "T1/take": {
+   "gain": 2.947,
+   "se": 1.148,
+   "matters": true
+  },
+  "T2/take": {
+   "gain": 0.584,
+   "se": 0.163,
+   "matters": true
+  },
+  "T3/take": {
+   "gain": -0.072,
+   "se": 0.832,
+   "matters": false
+  },
+  "T4/take": {
+   "gain": -0.137,
+   "se": 0.528,
+   "matters": false
+  },
+  "T5/take": {
+   "gain": -0.407,
+   "se": 0.413,
+   "matters": false
+  },
+  "T6/take": {
+   "gain": -0.714,
+   "se": 0.708,
+   "matters": false
+  },
+  "T7/take": {
+   "gain": 0.091,
+   "se": 0.603,
+   "matters": false
+  },
+  "T8/take": {
+   "gain": 1.129,
+   "se": 0.591,
+   "matters": false
+  },
+  "T9/take": {
+   "gain": 1.12,
+   "se": 0.732,
+   "matters": false
+  },
+  "T10/take": {
+   "gain": 0.089,
+   "se": 0.06,
+   "matters": false
+  }
+ }
+}
