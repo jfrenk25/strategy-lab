@@ -297,3 +297,9 @@ Append-only. Every rule tested is logged here with its verdict.
 - **Against the expected result written beforehand:** both as expected.
 - **What this means:** the rule's closing condition is met, so the idea is closed. The cheaper-side pattern is a description only. A rule built from it is a new attempt and needs markets closing after December 15, 2026.
 - **Count:** 14 attempts used. The next rule's bar is 3.21.
+
+### 2026-12-17 · Study 8 registered (attempts 15 to 86)
+- **What:** 14 speed ideas from Jeff's X bookmarks, each at four reaction times (0.05, 0.25, 1 and 5 seconds), on Kalshi 15-minute bitcoin markets that Study 7 left out. Written in `RULES.md` before any data from those markets was downloaded.
+- **Why:** Jeff asked whether speed would change the results, and to test it across all his bookmarks.
+- **Bar:** 3.68 for all 72 tests.
+- **Reserve:** a quarter of the year's markets stays untouched to confirm anything that passes.

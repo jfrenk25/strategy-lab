@@ -618,6 +618,84 @@ An X post (@0xKorens, December 16, 2026) describes a Polymarket bot that made ab
 - The bot's real signal, its selling and switching sides, and any Kalshi incentive payments.
 - Orders improving on the best bid, orders larger than 1 contract, and a newcomer's own effect on the book.
 
+## Study 8: does speed make the bookmarked 15-minute ideas work? (written December 17, 2026, before any data from these markets was downloaded)
+
+### Question
+Jeff's X bookmarks hold about 190 posts that mention speed, bots or short crypto markets. Grouped by rule, 14 distinct ideas can be tested on Kalshi's 15-minute bitcoin markets (KXBTC15M). Does any of them make money after fees, and does reacting faster change the answer?
+
+### Speeds
+- **d = 0.05, 0.25, 1 and 5 seconds.** d is the whole delay: seeing the price, deciding, and the order reaching Kalshi. An order sent on information at time s is live at s + d.
+
+### What has been seen before writing this
+- **Study 7 and later quick looks, all on the other half of the markets:** resting orders at one-minute speed, the 70 to 92 cent late favourite, the every-cent ladder, and a speed replay on 30 markets (December 17). In the replay, a two-sided maker went from a large loss at 60 seconds to about break-even when instant and first in line.
+- **The posts' own claims.** Two of them report tests on Polymarket: no usable lag at 100 ms (polybacktests), and a working lag trade that needs a co-located server (the_smart_ape).
+- Nothing from the markets used here.
+
+### Sample
+- **Markets:** KXBTC15M markets closing January 1 to December 15, 2026 (UTC), leaving out March 1 and October 1, that Study 7 left out (first byte of SHA-256(ticker) odd) and whose second byte is even. About 8,200 markets.
+- **Reserve:** the markets whose first and second bytes are both odd stay untouched, to confirm anything that passes.
+- **Trades:** every Kalshi trade, with its microsecond time.
+- **Bitcoin:** Binance BTCUSDT trades, in 0.1-second steps: last price, and buy and sell volume by taker.
+
+### Shared definitions
+- **s** is seconds since the market opened. It closes at 900.
+- **Last seen ask** of a side: the price of the latest trade where a taker bought that side, if it is at most 5 seconds old. **Last seen bid:** the same for a taker selling that side.
+- **K:** Binance's average price over the 60 seconds before the open. **Gap** = the latest Binance price − K. The leading side is YES if the gap is above 0, NO if below.
+- **Taking:** an order sent at s fills at the first trade from s + d on where a taker buys the same side, if that trade comes within 3 seconds and its price is at or under the order's limit. Otherwise there is no fill.
+- **Taker fee:** 0.07 × price × (1 − price), also on early exits. Resting orders pay nothing. No fee at settlement.
+- **Resting:** "first in line" fills when a taker sells that side at the order's price or lower. "Last in line" fills only on a lower price.
+- One contract per fill. Held to settlement unless the rule says otherwise.
+
+### Resting-order ideas (each at 4 speeds, first and last in line: 32 tests)
+- **M1, both sides at the best price** (0xKorens, PolyDekos, FrankDa, recogard, EVPoly). From s = 60 to 840, rest at the last seen bid of each side as it stood d seconds ago. Both bids 10 to 90 cents, spread above 0 and at most 5 cents. At most one fill a second on each side.
+- **M2, every cent on both sides** (mash3ry). As M1, but with an order at every whole cent from the best bid down to 1 cent, up to 99 cents. Each level can fill once every 5 seconds.
+- **M3, the favourite only** (0xKorens). As M1, but only the side whose bid is 60 to 95 cents.
+- **M4, the sweeper** (Abomination81, crptAtlas, maricolas). The first time from s = 840 that a taker buys a side at 99 cents or more, rest one bid at 99 cents on that side until the close.
+
+### Taking ideas (each at 4 speeds: 40 tests)
+- **T1, bitcoin moves first** (the_smart_ape, AdiiX, hanakoxbt, frostikk). When Binance moves 0.05% or more within 1 second, buy that direction if its last seen ask is 5 to 95 cents. Limit: last seen ask + 1 cent. From s = 60 to 885, at most one order a minute. The posts use smaller moves, which Kalshi's fee would swallow.
+- **T2, fair value against price** (Dan1ro0, jasperbellx, EVPoly). Every second from s = 60 to 885, the chance of YES from a normal model: the gap, the time left, the 60-second averaging at the end, and volatility from the last 15 minutes of 5-second returns. Buy a side if chance − last seen ask − fee is 3 cents or more. Limit: last seen ask + 1 cent. At most one order a minute.
+- **T3, buy near the close** (kbs-1 in FrankDa's list, EVPoly). At s = 884, buy the side whose last seen ask is 95 to 99 cents. Limit 99 cents.
+- **T4, late favourite with a gap** (krajekis). At s = 720, 780 and 840, buy the leading side if its last seen ask is 70 to 92 cents, 1-minute ATR(14) is $20 to $60, and the gap is at least half the ATR. Limit 92 cents. One trade per market. Sell if the side's bid trades at 60% of the entry or less, at the next such trade after d.
+- **T5, late with the trend, quick exit** (vijn_crypto). Every 10 seconds from s = 660 to 780, buy the leading side if bitcoin has moved that way over both the last 15 and 60 minutes and the last seen ask is 50 to 89 cents. Limit 89 cents. One trade per market. Sell once the side's bid trades 20 cents above entry, at the next such trade after d.
+- **T6, the "4 minute rule"** (bobaaa, raychix). At s = 720, if the gap has had the same sign at every minute from 1 to 12, buy that side. Limit 95 cents.
+- **T7, first 10 seconds of order flow** (polybacktests). At s = 10, if Binance taker buying and selling differ by half or more of their total since the open, buy that direction. Limit 95 cents.
+- **T8, first 60 seconds of order flow** (polybacktests). As T7, at s = 60.
+- **T9, first-minute breakout** (polybacktests). At s = 60, if the gap is $50 or more either way, buy that side. Limit 75 cents.
+- **T10, the 1-cent sniper** (stacyonchain). The first time from s = 870 that a side's last seen ask is 1 cent or less, buy it. Limit 1 cent.
+
+### Pass (each of the 72 tests separately, all must hold)
+1. At least 300 fills on at least 60 different days.
+2. Average profit above zero, with a t-stat of at least 3.68 on daily numbers (attempts 15 to 86, one bar for all). The daily number is the day's profit divided by the day's contracts.
+3. Above zero in the first half of the days and in the second half.
+4. Still above zero when every fill is 1 cent worse.
+5. Still above zero without the best calendar month.
+
+### What a result means
+- **PASS:** the same test, unchanged, runs once on the reserve markets. Only if it holds there does it go to a forward watch.
+- **PASS only when first in line:** it works for whoever is first. That isn't something a newcomer can count on.
+- **FAIL:** rejected, and not re-run with other settings on these markets.
+- **Speed matters** for an idea if its 0.05-second result beats its 5-second result by more than two standard errors of the daily difference. This is a description, not a pass.
+
+### Left out, with the reason
+- **Order-book signals** (polybacktests' depth at 5 seconds, 0xwhrrari's microprice): Kalshi publishes no past order books.
+- **Orders before the open** (EVPoly premarket, yoyoyoyo): KXBTC15M does not trade before its open.
+- **Buying both sides for under $1** (lorden, PolyArbiter): on Kalshi both sides share one order book, so the gap can't exist.
+- **Copy trading, weather, sports, news:** not speed on this market, or already studied.
+- **No rule given:** the many "Claude bot made $X" posts. One article (SolSt1ne) could not be read.
+
+### Checks
+- **Before the run:** hand-built cases for every rule on made-up trades, and a made-up fair market where nothing passes. A pipeline trial on March 1 and October 1, printing counts only.
+- **On the real data:** trades against Kalshi's own volume, Binance seconds with no trade, and the share of markets won by the side leading at the close.
+- **After the run:** a separately written program rebuilds every fill on 24 markets from raw trades, and every t-stat from the per-market totals.
+
+### Expected result, stated up front (a theory)
+- Resting orders improve a lot with speed and end near zero first in line. Last in line loses at every speed.
+- Taking ideas lose about the fee at every speed. T1 and T2 gain the most from speed but still don't pass.
+
+### Not modelled
+- Kalshi's real queue, the effect of our own orders, orders larger than one contract, outages, and the gap between Binance and the CF Benchmarks index Kalshi settles on.
+
 ## Counting
 - Attempts in the prediction lab start at 1 with Study 1. Every later rule raises the bar: required t-stat = the normal quantile at 1 - 0.01 / attempts.
 - Every run is logged in `predict/JOURNAL.md`. Entries are never edited or deleted.
