@@ -303,3 +303,12 @@ Append-only. Every rule tested is logged here with its verdict.
 - **Why:** Jeff asked whether speed would change the results, and to test it across all his bookmarks.
 - **Bar:** 3.68 for all 72 tests.
 - **Reserve:** a quarter of the year's markets stays untouched to confirm anything that passes.
+
+### 2026-12-17 · Study 8 data checks, before the run
+- **Download:** GitHub job 50111838445. Every job passed, with no errors.
+  - 8,086 markets on 347 days, January 1 to December 15, 2026. 24 had no trades.
+  - 155,356,453 trades, none outside its market's window. Contracts match Kalshi's own volume exactly (11,896,993,889).
+  - Binance BTCUSDT trades in 0.1-second steps for every market.
+- **Made-up data:** 572 checks pass. The simulator and the separately written program agree on 12 made-up markets. A fair market passes no taking idea, and a planted 2-second lag is found at 0.05 to 1 second and lost at 5 seconds.
+- **Trial:** GitHub job 50111246418, 12 markets on the two excluded days, counts only.
+- **Next:** the one run of `study8.py`, then `verify8.py`.
