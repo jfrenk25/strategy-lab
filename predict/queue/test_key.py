@@ -6,7 +6,8 @@ import kalshi_auth as ka
 B = "https://external-api.kalshi.com"; kid, key = ka.load(); print("key file reads fine, type", type(key).__name__)
 import re
 u = bool(re.fullmatch(r"[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}", kid)); print("Key ID has the usual shape:", u, "" if u else {"length": len(kid), "looks like a key block": "BEGIN" in kid, "spaces or quotes": bool(re.search(r"[\\s\"']", kid)), "dashes": kid.count("-")})
-for h in (B, "https://api.elections.kalshi.com"):
+if not u: raise SystemExit("KALSHI_KEY_ID is not a Key ID. Nothing was sent.")
+for h in (B,):
     q = "/trade-api/v2/portfolio/balance"; x = requests.get(h + q, headers=ka.headers(kid, key, q), timeout=30); print("second check:", x.status_code, "ok" if x.ok else x.text[:160])
 p = "/trade-api/v2/api_keys"; r = requests.get(B + p, headers=ka.headers(kid, key, p), timeout=30); print("signed request:", r.status_code, "" if r.ok else r.text[:200])
 if not r.ok: raise SystemExit("the key was not accepted")
