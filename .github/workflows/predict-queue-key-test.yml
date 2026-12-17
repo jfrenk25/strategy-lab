@@ -1,0 +1,29 @@
+name: predict-queue-key-test
+
+# Checks that the read-only Kalshi key works and listens to public market data for 45 seconds. Places no orders.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - predict/queue/test_key.py
+      - .github/workflows/predict-queue-key-test.yml
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests websockets cryptography
+      - run: python predict/queue/test_key.py
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
