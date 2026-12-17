@@ -1,14 +1,14 @@
 name: predict-queue-record
 
 # Records Kalshi's live KXBTC15M order book and trades for prediction-lab Measurement 10. Read-only key, no orders.
-# Each run lasts about 5 hours 40 minutes. The hourly schedule queues the next run, which starts when this one ends.
+# Each run lasts about 5 hours 35 minutes. The hourly schedule queues the next run, which starts when this one ends.
 # Stops by itself after December 25, 2026 00:16 UTC.
 
 on:
   workflow_dispatch:
     inputs:
       minutes:
-        default: "340"
+        default: "335"
   schedule:
     - cron: "7 * * * *"
 
@@ -22,7 +22,7 @@ concurrency:
 jobs:
   record:
     runs-on: ubuntu-latest
-    timeout-minutes: 358
+    timeout-minutes: 359
     steps:
       - uses: actions/checkout@v4
       - id: due
@@ -34,7 +34,7 @@ jobs:
       - if: steps.due.outputs.go == 'yes'
         run: pip install websockets cryptography
       - if: steps.due.outputs.go == 'yes'
-        run: python predict/queue/record.py --minutes ${{ inputs.minutes || '340' }}
+        run: python predict/queue/record.py --minutes ${{ inputs.minutes || '335' }}
         env:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
@@ -45,3 +45,5 @@ jobs:
           path: predict/queue/raw/
           retention-days: 60
           compression-level: 0
+      - if: always() && steps.due.outputs.go == 'yes'
+        run: timeout 600 python predict/queue/health.py || true

@@ -1,0 +1,28 @@
+name: predict-queue-health
+
+# Downloads one recording and checks its health (counts only, no fills or scores).
+
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: mkdir -p predict/queue/raw && gh run download "$RUN" -n "book-$RUN" -D predict/queue/raw
+        env:
+          RUN: ${{ inputs.run }}
+          GH_TOKEN: ${{ github.token }}
+      - run: python predict/queue/health.py
