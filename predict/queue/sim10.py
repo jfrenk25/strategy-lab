@@ -89,7 +89,7 @@ def run(ev, can, open_ms, d, version):
                 elif version == "even" and was > 0: o[1] = max(0.0, o[1] - c * min(1.0, o[1] / was))
                 elif version == "worst": o[1] = min(o[1], bk.q[k].get(p, 0.0))
         for k, tg in zip("yn", bk.target()):
-            if tg != now[k]: now[k] = tg; seq += 1; heapq.heappush(todo, (ms + D, seq, k, tg))
+            if tg != now[k]: now[k] = tg; seq += 1; heapq.heappush(todo, (max(ms + D, t0), seq, k, tg))
     return fills, arr
 
 def study8(ev, open_ms, d, last):

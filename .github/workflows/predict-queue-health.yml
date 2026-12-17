@@ -26,3 +26,4 @@ jobs:
           RUN: ${{ inputs.run }}
           GH_TOKEN: ${{ github.token }}
       - run: python predict/queue/health.py
+      - run: python predict/queue/shape.py
