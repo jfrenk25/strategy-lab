@@ -17,12 +17,14 @@ f, a = go(start + [T(61000, 7000, 101.0, "n"), B(61000, "y", 7000, -100.0)]); ok
 f, a = go(start + [T(60100, 7000, 500.0, "n")]); ok(not f, "a trade before the order arrives does not fill it")
 f, a = go(start + [T(61000, 6900, 1.0, "n")]); ok(len(f) == 1 and f[0][2] == 7000, "a trade through the price fills at the order's own price")
 f, a = go(start + [T(61000, 7100, 500.0, "y")]); ok(not f, "buying on the other side does not fill a YES bid")
-c = start + [B(61000, "y", 7000, -60.0), T(62000, 7000, 41.0, "n"), B(62000, "y", 7000, -40.0)]
+c = start + [B(61000, "y", 7000, -60.0), B(62000, "y", 7000, -40.0), T(62000, 7000, 41.0, "n")]
 ok(len(go(c, v="best")[0]) == 1, "best: 60 cancelled ahead, 41 traded fills"); ok(len(go(c, v="worst")[0]) == 1, "worst: only 40 are left at the price, so 40 at most are ahead")
 c = start + [B(60500, "y", 7000, 100.0), B(61000, "y", 7000, -60.0), T(62000, 7000, 60.0, "n"), B(62000, "y", 7000, -60.0)]
 ok(len(go(c, v="worst")[0]) == 0 and len(go(c, v="best")[0]) == 1 and len(go(c, v="even")[0]) == 0, "100 join behind, 60 cancel: best 40 ahead, even 70, worst 100")
 c2 = start + [B(60500, "y", 7000, 100.0), B(61000, "y", 7000, -60.0), T(62000, 7000, 71.0, "n"), B(62000, "y", 7000, -71.0)]; ok(len(go(c2, v="even")[0]) == 1 and len(go(c2, v="worst")[0]) == 0, "even: 70 ahead, 71 fills")
-x = [S] + start + [B(61000, "y", 7000, -30.0), T(61040, 7000, 30.0, "n"), B(62000, "y", 7000, -20.0)]; k = s.cancels(x); ok(k[3] == 0 and k[5] == 20.0, "a decrease next to a trade is the trade, not a cancellation")
+x = [S] + start + [B(61000, "y", 7000, -30.0), T(61000, 7000, 30.0, "n"), B(62000, "y", 7000, -20.0)]; k = s.cancels(x); ok(k[3] == 0 and k[5] == 20.0, "a decrease next to a trade is the trade, not a cancellation")
+c = start + [B(60500, "y", 7000, 100.0), B(61000, "y", 7000, -50.0), B(61000, "y", 7000, -120.0), T(61000, 7000, 50.0, "n"), T(62000, 7000, 30.0, "n"), B(62000, "y", 7000, -30.0)]
+ok(len(go(c, v="worst")[0]) == 0 and len(go(c, v="best")[0]) == 1, "a trade whose message comes after its book change is not taken off twice: worst has exactly 30 ahead, best none")
 up = start + [B(61000, "y", 7050, 10.0), T(61100, 7000, 500.0, "n")]; ok(len(go(up)[0]) == 1, "the old order is still live until the delay has passed")
 up = start + [B(61000, "y", 7050, 10.0), T(61300, 7050, 11.0, "n")]; f, a = go(up); ok(len(f) == 1 and f[0][2] == 7050 and f[0][3] == 10.0, "it moves up with the best bid and joins behind 10")
 f, a = go(start + [T(61000, 7000, 101.0, "n"), T(61100, 7000, 900.0, "n"), T(61300, 7000, 900.0, "n")]); ok(len(f) == 2, "after a fill the next order is live only after the delay")

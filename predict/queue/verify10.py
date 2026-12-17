@@ -14,16 +14,23 @@ def load(path):
 
 def verify(E, start, delay, how):
     # 1. which decreases are cancellations
-    dec = [[e[0], e[2], e[3], -e[4], i] for i, e in enumerate(E) if e[1] == "B" and e[4] < 0]; by = {}
-    for x in dec: by.setdefault((x[1], x[2]), []).append(x)
-    ptr = {}
-    for e in E:
-        if e[1] != "T": continue
-        L = by.get((e[2], e[3]), []); i = ptr.get((e[2], e[3]), 0)
-        while i < len(L) and L[i][0] < e[0] - 100: i += 1
-        ptr[e[2], e[3]] = i; need = e[4]
-        while i < len(L) and L[i][0] <= e[0] + 100 and need > 0: u = min(need, L[i][3]); L[i][3] -= u; need -= u; i += 1
-    cancel = {x[4]: x[3] for x in dec}
+    groups = {}
+    for i, e in enumerate(E):
+        if e[1] == "T" or (e[1] == "B" and e[4] < 0): groups.setdefault((e[0], e[2], e[3]), ([], []))[e[1] == "T"].append((i, abs(e[4])))
+    cancel = {}
+    for decs, trs in groups.values():
+        trs = [q for _, q in trs]; open_ = []
+        for i, q in decs:
+            if q in trs: trs.remove(q); cancel[i] = X(0)
+            else: open_.append((i, q))
+        need = sum(trs)
+        for i, q in open_: u = min(q, need); need -= u; cancel[i] = q - u
+    real = {}                                        # contracts truly waiting before each decrease: the trade message may come after its book change
+    for (ms, k, p), (decs, trs) in groups.items():
+        both = sorted([(i, "T", q) for i, q in trs] + [(i, "B", q) for i, q in decs]); gap = X(0)
+        for i, w, q in both:
+            if w == "T": gap -= q
+            else: real[i] = gap; gap += q - cancel[i]
     # 2. the wanted price after every event, then a schedule of price changes, then the orders
     book = {"y": {}, "n": {}}; want = {"y": [], "n": []}; states = []
     for ix, e in enumerate(E):
@@ -63,7 +70,7 @@ def verify(E, start, delay, how):
                 if q <= X("0.005"): del book[e[2]][e[3]]; q = X(0)
                 c = cancel.get(i, X(0))
                 if price is not None and e[2] == side and e[3] == price and c > 0 and ahead > 0:
-                    ahead = max(X(0), ahead - c) if how == "best" else min(ahead, q) if how == "worst" else max(X(0), ahead - c * min(X(1), ahead / was)) if was > 0 else ahead
+                    line = was + real[i]; ahead = max(X(0), {"best": ahead - c, "worst": min(ahead, line - c), "even": ahead - c * min(X(1), ahead / line) if line > 0 else X(0)}[how])
             while h < len(hist) and hist[h][2] <= i:
                 cur = hist[h][1]; h += 1
     return sorted(fills)
@@ -78,4 +85,4 @@ if __name__ == "__main__":
         o = study10.open_s(os.path.basename(f)[:-3]) * 1000; E = load(f); c = s.cancels(ev)
         for v in s.VERSIONS:
             a = {(x[0], x[1], x[2]) for x in s.run(ev, c, o, .25, v)[0]}; b = set(verify(E, o, .25, v)); n += len(a | b); same += len(a & b)
-    print("fills compared", n, "the same in both programs", f"{same / max(n, 1):.2%}")
+    print("the two programs agree on", f"{same / max(n, 1):.2%}", "of fills" if n else "(nothing to compare)")

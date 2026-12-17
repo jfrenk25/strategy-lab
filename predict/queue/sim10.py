@@ -1,7 +1,7 @@
 """Pretend orders against a recorded order book. Rules: predict/RULES.md (Measurement 10). Prices in hundredths of a cent, times in exchange milliseconds."""
 import gzip, heapq, json
 from collections import defaultdict
-DELAYS, VERSIONS, MATCH_MS = (0.05, 0.25, 1.0), ("worst", "even", "best"), 100
+DELAYS, VERSIONS = (0.05, 0.25, 1.0), ("worst", "even", "best")
 
 def p4(s): return int(round(float(s) * 10000))
 
@@ -20,21 +20,22 @@ def resting(tr):                      # side and price of the resting order in a
     return ("n", 10000 - tr[2]) if tr[4] == "y" else ("y", tr[2])
 
 def cancels(ev):
-    """For each book decrease: how much of it no trade explains. A trade explains decreases at its price within 100 ms, earlier or later."""
+    """For each book decrease: how much of it no trade explains. In Kalshi's feed a trade and the decrease it causes carry the same millisecond
+    (48,924 of 48,924 trades in the trial recording). Same size is matched first, then whatever is left at that price and millisecond."""
     left = defaultdict(list)
     for i, e in enumerate(ev):
-        if e[0] == "B" and e[4] < 0: left[e[2], e[3]].append([e[1], -e[4], i])
-    start = defaultdict(int); out = {}
+        if e[0] == "B" and e[4] < 0: left[e[2], e[3], e[1]].append([-e[4], i])
+    rest = []
     for e in ev:
         if e[0] != "T": continue
-        k = resting(e); need = e[3]; L = left.get(k, [])
-        while start[k] < len(L) and L[start[k]][0] < e[1] - MATCH_MS: start[k] += 1
-        for x in L[start[k]:]:
-            if x[0] > e[1] + MATCH_MS or need <= 1e-9: break
-            u = min(need, x[1]); x[1] -= u; need -= u
-    for L in left.values():
-        for ms, amt, i in L: out[i] = max(0.0, amt)
-    return out
+        L = left.get(resting(e) + (e[1],), [])
+        for x in L:
+            if abs(x[0] - e[3]) < 1e-6: x[0] = 0.0; break
+        else: rest.append((L, e[3]))
+    for L, need in rest:
+        for x in L:
+            u = min(need, x[0]); x[0] -= u; need -= u
+    return {i: max(0.0, amt) for L in left.values() for amt, i in L}
 
 class Book:
     def __init__(s): s.q = {"y": {}, "n": {}}; s.b = {"y": 0, "n": 0}; s.neg = 0
@@ -57,7 +58,7 @@ class Book:
 def run(ev, can, open_ms, d, version):
     """Returns fills [ms, side, price, contracts ahead on arrival] and arrivals [contracts ahead]."""
     D = int(round(d * 1000)); t0, t1 = open_ms + 60000, open_ms + 840000; bk = Book(); todo, seq = [], 0
-    order = {"y": None, "n": None}; hold = {"y": 0, "n": 0}; now = {"y": None, "n": None}; fills, arr = [], []      # order = [price, ahead, ahead on arrival]
+    order = {"y": None, "n": None}; hold = {"y": 0, "n": 0}; now = {"y": None, "n": None}; fills, arr = [], []; lag = {"y": 0.0, "n": 0.0}; cur = -1      # lag: traded contracts already gone from the book whose trade message has not come yet. order = [price, ahead, ahead on arrival]
     def apply(upto):
         while todo and todo[0][0] <= upto:
             ms, _, k, p = heapq.heappop(todo)
@@ -73,8 +74,10 @@ def run(ev, can, open_ms, d, version):
     for i, e in enumerate(ev):
         ms = e[1]; apply(ms - 1)
         if ms > t1: break
+        if ms != cur: cur = ms; lag["y"] = lag["n"] = 0.0
         if e[0] == "T":
             k, p = resting(e); o = order[k]
+            if o and p == o[0]: lag[k] -= e[3]
             if o and (p < o[0] or p == o[0]):
                 if p < o[0]: o[1] = -1.0
                 else: o[1] -= e[3]
@@ -84,10 +87,12 @@ def run(ev, can, open_ms, d, version):
         if e[0] == "S": bk.snap(e[2], e[3])
         else:
             _, _, k, p, ch = e; o = order[k]; was = bk.q[k].get(p, 0.0); bk.add(k, p, ch); c = can.get(i, 0.0)
-            if o and o[0] == p and c > 0 and o[1] > 0:
-                if version == "best": o[1] = max(0.0, o[1] - c)
-                elif version == "even" and was > 0: o[1] = max(0.0, o[1] - c * min(1.0, o[1] / was))
-                elif version == "worst": o[1] = min(o[1], bk.q[k].get(p, 0.0))
+            if o and o[0] == p and ch < 0:
+                before = was + lag[k]; lag[k] += -ch - c                                # before: contracts really waiting there before this change
+                if c > 0 and o[1] > 0:
+                    if version == "best": o[1] = max(0.0, o[1] - c)
+                    elif version == "even": o[1] = max(0.0, o[1] - c * min(1.0, o[1] / before)) if before > 0 else 0.0
+                    else: o[1] = max(0.0, min(o[1], before - c))
         for k, tg in zip("yn", bk.target()):
             if tg != now[k]: now[k] = tg; seq += 1; heapq.heappush(todo, (max(ms + D, t0), seq, k, tg))
     return fills, arr

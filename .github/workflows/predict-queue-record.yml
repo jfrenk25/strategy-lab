@@ -15,13 +15,14 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: predict-queue-record
-  cancel-in-progress: false
-
 jobs:
   record:
     runs-on: ubuntu-latest
+    concurrency:
+      group: predict-queue-record
+      cancel-in-progress: false
+    outputs:
+      go: ${{ steps.due.outputs.go }}
     timeout-minutes: 359
     steps:
       - uses: actions/checkout@v4
@@ -45,5 +46,20 @@ jobs:
           path: predict/queue/raw/
           retention-days: 60
           compression-level: 0
-      - if: always() && steps.due.outputs.go == 'yes'
-        run: timeout 600 python predict/queue/health.py || true
+
+  health:
+    needs: record
+    if: always() && needs.record.outputs.go == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: book-${{ github.run_id }}
+          path: predict/queue/raw/
+      - run: python predict/queue/health.py
+      - run: python predict/queue/verify10.py predict/queue/raw 2

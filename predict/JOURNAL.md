@@ -378,3 +378,5 @@ Append-only. Every rule tested is logged here with its verdict.
 - **What:** one week of Kalshi's live KXBTC15M order book and trades, to measure how near the front of the line a newcomer's single contract would get. Written in `RULES.md` before any recording.
 - **Key:** Jeff made a read-only Kalshi key and stored it in the repo's GitHub secrets. A test confirmed its only permission is "read". The feed ran 9 ms behind with no missed messages in 45 seconds.
 - **Counted period:** December 18 to 25, 2026 (UTC).
+- **Trial recording (21:45 to 22:00 UTC, not counted):** 685,119 book changes and 48,924 trades. Every trade on Kalshi's own list was there, with no missed message. Counts only; no fill or score was looked at.
+- **Fixed before the counted week, using the trial's counts:** every trade and the book change it causes share one millisecond, so trades and cancellations are now separated exactly (before: anything within 100 ms). Orders also now rest from second 60, as the rules say. Two programs agree on every fill in 8 made-up markets, and 23 hand-built cases pass.

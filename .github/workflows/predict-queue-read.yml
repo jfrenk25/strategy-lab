@@ -1,0 +1,38 @@
+name: predict-queue-read
+
+# Measurement 10's one reading, after the recording week ends (December 25, 2026 00:00 UTC). Commits predict/queue/out/.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: if [ "$(date -u +%s)" -lt "$(date -u -d '2026-12-25 00:16' +%s)" ]; then echo "Too early. The rules allow one reading, after the week ends."; exit 1; fi
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Score each recording
+        run: |
+          mkdir -p parts predict/queue/out
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" --jq '.artifacts[] | select(.name | startswith("book-")) | select(.expired | not) | "\(.name) \(.workflow_run.id)"' | sort -u > list.txt
+          cat list.txt
+          while read -r name run; do
+            mkdir -p raw && gh run download "$run" -n "$name" -D raw < /dev/null
+            python predict/queue/study10.py part raw "parts/part-$run.json" < /dev/null
+            rm -rf raw
+          done < list.txt
+      - run: python predict/queue/study10.py final parts
+      - run: |
+          cat parts/*.json | gzip -9 > predict/queue/out/markets10.json.gz
+          git config user.name "strategy-lab bot" && git config user.email "actions@users.noreply.github.com"
+          git add predict/queue/out && git commit -m "Prediction lab: Measurement 10 reading" && git pull --rebase origin main && git push origin HEAD:main
