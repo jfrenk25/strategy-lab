@@ -1,0 +1,91 @@
+name: predict-speed-data
+
+# Prediction-lab Study 8: downloads unseen KXBTC15M markets and Binance BTCUSDT trades, applies the registered
+# rules once to each market, and commits per-market totals plus raw data for 24 markets to predict/speed/data/.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/predict-speed-data.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: predict-speed-data
+  cancel-in-progress: false
+
+env:
+  KALSHI_RPS: "6"
+
+jobs:
+  markets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests numpy pandas numba
+      - run: python predict/speed/run8.py markets
+      - uses: actions/upload-artifact@v4
+        with:
+          name: markets
+          path: predict/speed/data/markets.csv
+
+  shard:
+    needs: markets
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests numpy pandas numba
+      - uses: actions/download-artifact@v4
+        with:
+          name: markets
+          path: predict/speed/data
+      - run: python predict/speed/run8.py shard --shard ${{ matrix.shard }} --nshards 18 --workers 5
+      - uses: actions/upload-artifact@v4
+        with:
+          name: s-${{ matrix.shard }}
+          path: predict/speed/data/raw/s_*.jsonl.gz
+
+  combine:
+    needs: shard
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests numpy pandas numba
+      - uses: actions/download-artifact@v4
+        with:
+          name: markets
+          path: predict/speed/data
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: s-*
+          merge-multiple: true
+          path: predict/speed/data/raw
+      - run: python predict/speed/run8.py combine
+      - run: rm -rf predict/speed/data/raw && du -sh predict/speed/data/*
+      - name: Commit the data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add predict/speed/data
+          git commit -m "Prediction lab: Study 8 data (per-market totals for 72 speed tests, raw data for 24 markets)" || exit 0
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 10; done
