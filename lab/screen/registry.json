@@ -1951,5 +1951,22 @@
   ],
   "timed": false,
   "universe": "fifteen"
+ },
+ {
+  "name": "signed_jump",
+  "hash": "a49b6bf8cd97",
+  "added": "2026-12-17",
+  "source": "Bollerslev, \"Realized Semi(co)variation: Signs That All Volatilities are Not Created Equal\", Journal of Financial Econometrics 20(2), 2022; finding from Bollerslev, Li and Zhao, JFQA 55(3), 2020",
+  "summary": "+1 when up-move variance minus down-move variance, as a share of total variance over n bars, is unusually high; -1 when unusually low.",
+  "variants": [
+   {
+    "n": 24
+   },
+   {
+    "n": 120
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
  }
 ]

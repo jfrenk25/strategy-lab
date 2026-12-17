@@ -1,0 +1,35 @@
+id: quantpedia_vixm_rsi
+title: "Timing Volatility with RSI - A Potential Crisis Hedge for Equities"
+authors: "Sona Beluska (Quantpedia)"
+published: "2026-12-16"
+url: "https://quantpedia.com/timing-volatility-with-rsi-a-potential-crisis-hedge-for-equities/"
+found: "2026-12-17"
+status: cant_test
+market: "VIXM (a fund holding mid-term VIX futures), alone or added to a constant holding of SPY"
+timeframe: "Daily bars; each trade lasts one trading day"
+data_needed:
+  - "daily prices of VIXM, January 2011 to September 2026"
+  - "daily prices of SPY for the combined version"
+testable_here: false
+why_not: "The signal and the trade are both on VIXM, a volatility fund. The lab holds no volatility product and its data starts in April 2021."
+missing_data: [etf_prices, volatility_etf_prices, history_before_2021]
+formulas:
+  - name: "RSI cross on VIXM"
+    definition: "signal(t) = 1 if RSI_n(t-1) < T and RSI_n(t) >= T, else 0, where RSI_n is the n-day relative strength index of VIXM's daily closes and T is the threshold."
+    variables: "n from 2 to 7 days; T of 80, 85, 90 or 95. The post's best cases are T = 80 with n = 6 and T = 85 with n = 5."
+rules:
+  entry_long: "On a day the RSI of VIXM crosses up through the threshold, buy VIXM. In the combined version SPY is held all the time and VIXM is added on signal days."
+  entry_short: ""
+  exit: "After one trading day."
+  holding_period: "One trading day"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "11 January 2011 to 30 September 2026"
+  markets: "VIXM and SPY"
+  headline: "Alone, the rule earns a positive return but less than SPY. Added to SPY it raises the yearly return, lifts the Sharpe ratio by more than 0.2 and cuts the largest drawdown. The exact figures are in tables the reader could not see."
+  costs_included: "No: costs and slippage are not mentioned"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Read in full as text; the tables and charts did not come through, so no exact figure is given. Whether the buy is at the signal day's close or the next open, and how much money goes into VIXM, are not stated. All 24 setting pairs were tried on the whole history with no held-back years and no costs, so the best pairs are picked with hindsight; the post calls its own explanations hypotheses. No trigger: an RSI threshold cross is the registered `ql_rsi14` with another number."

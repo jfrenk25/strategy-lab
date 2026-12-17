@@ -1,0 +1,35 @@
+id: ssrn_6728359
+title: "Everyone Is a Genius After the Bar Closes: Pre-Registered Tests of Failed Weekly Auction Reversion in Liquid Futures Markets"
+authors: "Desmon Perry"
+published: "2026-05-07"      # SSRN posting date; written 6 May 2026
+url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6728359"
+found: "2026-12-17"
+status: cant_test
+market: "E-mini S&P 500 futures; repeated on Nasdaq 100, gold and 10-year Treasury note futures"
+timeframe: "5-minute bars; setups built on a weekly volume profile"
+data_needed:
+  - "5-minute futures bars with real volume, January 2015 to May 2026"
+  - "a weekly value area and point of control built from that volume"
+testable_here: false
+why_not: "The rule is a three-step sequence that the paper itself says collapses on 1-hour bars (72% of valid setups are cancelled there, against 33% on 5-minute bars). It needs 5-minute futures bars with real volume from 2015; the lab's paper track has 1-hour CFD bars from April 2021."
+missing_data: [intraday_bars_under_1h, futures_volume, history_before_2021, unpublished_settings]
+formulas:
+  - name: "Failed auction sequence"
+    definition: "Three events in order: (1) price, having left the week's value area, comes back inside it; (2) price retests the boundary of the value area; (3) the trade aims at the point of control, the price with the most volume."
+    variables: "How the value area and point of control are computed, the retest tolerance, the stop and the unit R are not in the abstract."
+rules:
+  entry_long: "After price falls below the value area, returns inside and retests the lower boundary, buy toward the point of control."
+  entry_short: "After price rises above the value area, returns inside and retests the upper boundary, sell short toward the point of control."
+  exit: "At the point of control, or at a stop the abstract does not define."
+  holding_period: "Not in the abstract"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "January 2015 to May 2026"
+  markets: "S&P 500 futures; also Nasdaq 100, gold and 10-year note futures"
+  headline: "On S&P 500 futures: 1,017 trades, average +0.0595 R, bootstrap p 0.0141. With the three other markets combined, p 0.091, which the author says does not reject 'no effect'."
+  costs_included: "Not in the abstract"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Abstract only (SSRN's page, a stored copy). A registered-in-advance test with an honest, weak result: about 0.06 R a trade on one market and no joint significance on four. Costs are not mentioned in the abstract; 0.06 R is small enough that they matter. The lab's `value_area_80` and `naked_poc_touch` triggers are 1-hour cousins built on time at price, and both passed nothing that confirmed. Not approximated."

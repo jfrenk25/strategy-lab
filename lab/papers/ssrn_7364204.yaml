@@ -1,0 +1,36 @@
+id: ssrn_7364204
+title: "Volatility as a Signal Switch: Regime-dependent Intraday Mean Reversion in Nasdaq-100 Futures"
+authors: "Leander Seeck"
+published: "2026-08-29"      # SSRN posting date; written August 2026 (the page shows 2002, a slip)
+url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7364204"
+found: "2026-12-17"
+status: cant_test
+market: "E-mini Nasdaq-100 futures"
+timeframe: "Intraday; a trade lasts 30 minutes"
+data_needed:
+  - "intraday bars of Nasdaq-100 futures, 2010 to 2026, fine enough for a 30-minute exit"
+  - "the daily level of the VXN index (the Nasdaq's implied volatility)"
+  - "the previous session's close and the session times"
+testable_here: false
+why_not: "The band is built from the VXN index, which the lab does not hold, and the exit comes 30 minutes after entry, which 1-hour bars cannot show. The sample also starts in 2018 (2010 for the earlier check)."
+missing_data: [implied_volatility_index, intraday_bars_under_1h, history_before_2021]
+formulas:
+  - name: "Daily band"
+    definition: "upper = C_prev + VXN / 16 and lower = C_prev - VXN / 16, where C_prev is the previous session's close and VXN is the annualised implied volatility; dividing by 16 (about the square root of 252) gives one day's standard deviation."
+    variables: "Whether VXN / 16 is applied as a percentage of C_prev is implied but not spelled out in the abstract."
+rules:
+  entry_long: "When price breaks below the lower band, buy for a move back, but only when VXN is under 20 or at 30 and above."
+  entry_short: "When price breaks above the upper band, sell short for a move back, under the same VXN condition."
+  exit: "30 minutes after entry."
+  holding_period: "30 minutes"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "2018 to 2026 (fitted on 2018 to 2022, judged on 2023 to 2026); 2010 to 2017 as an earlier check"
+  markets: "E-mini Nasdaq-100 futures"
+  headline: "860 band breaks; price came back in the same session in 85.2% of them. The 30-minute exit had a positive Sharpe only with VXN under 20 (0.38) or at 30 and above (0.64). With that filter: Sharpe 0.47 on 2018 to 2022 (298 trades) and 1.29 on 2023 to 2026 (191 trades). Without the filter, 2010 to 2017 gave -0.94. Trading with the break was rejected."
+  costs_included: "Not in the abstract"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Abstract only (SSRN's page, a stored copy). The entry price and the bar size are not in the abstract. The VXN filter was chosen after seeing the four buckets, and the years before 2018 lose money without it, so the result leans on the filter. Not approximated with a band from the lab's own price history: that would be a different rule (`noise_band_break` is the nearest registered trigger and passed nothing)."
