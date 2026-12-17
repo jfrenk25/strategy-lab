@@ -356,3 +356,20 @@ Append-only. Every rule tested is logged here with its verdict.
   - XRP 14475 markets 306 days 2026-02-11 2026-12-15 trades 25214143 median 828.0 none 10 | contracts 706872487 kalshi 706872487 off>1% 0
 - **Code:** M3 is Study 8's, unchanged. On a made-up tape the simulator and the separate program agree.
 - **Next:** the one run of `study9.py`, then `verify9.py`.
+
+### 2026-12-17 · Study 9 result: bitcoin first in line PASSES, the other seven tests FAIL
+- **The run:** one run of `study9.py`. `verify9.py` rebuilt 13,277 fills on 24 raw markets and every t-stat: MATCH.
+- **Bar:** 3.70. Daily averages in cents per contract at 0.25 seconds, no fee.
+  - **BTC first in line (attempt 87): PASS.** +1.43¢, t = 4.13, 2,341,344 fills on 347 days. Halves +1.08¢ and +1.78¢. 1¢ worse: +0.43¢. Without the best month: +1.25¢. 10 of 12 months positive.
+  - BTC last in line: FAIL. −0.15¢, t = −0.47.
+  - ETH: first −0.27¢ (t = −0.60), last −1.47¢ (t = −3.22). Both FAIL.
+  - SOL: first −0.17¢ (t = −0.41), last −1.68¢ (t = −3.67). Both FAIL.
+  - XRP: first +0.09¢ (t = 0.30), last −1.21¢ (t = −3.82). Both FAIL.
+- **Other speeds, BTC first in line:** +1.46¢ at 0.05 s, +1.22¢ at 1 s (t = 3.45), −0.15¢ at 5 s.
+- **Go or no-go for measuring place in line:** go for BTC, no-go for ETH, SOL and XRP.
+- **Against Study 8:** the same rule made +1.27¢ first in line and −0.10¢ last in line there. The two samples agree.
+- **Against the expected result written beforehand:** bitcoin stayed positive but was not smaller, and the other coins did not earn more first in line. Both guesses were wrong.
+- **What this means:** the first pass in the prediction lab, and it is for whoever is first in line. By the rules it is not a trade. It supports one next step: a live measurement of place in line on KXBTC15M.
+- **Caution:** Study 7 found resting buyers at 60¢ or more about broke even when every contract counts. The edge here belongs to the first contract filled in each second, not to large orders.
+- **Data left:** the year's bitcoin markets are used up. Half of the ETH, SOL and XRP markets are untouched.
+- **Count:** 94 attempts used.
