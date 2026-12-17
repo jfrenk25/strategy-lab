@@ -380,3 +380,5 @@ Append-only. Every rule tested is logged here with its verdict.
 - **Counted period:** December 18 to 25, 2026 (UTC).
 - **Trial recording (21:45 to 22:00 UTC, not counted):** 685,119 book changes and 48,924 trades. Every trade on Kalshi's own list was there, with no missed message. Counts only; no fill or score was looked at.
 - **Fixed before the counted week, using the trial's counts:** every trade and the book change it causes share one millisecond, so trades and cancellations are now separated exactly (before: anything within 100 ms). Orders also now rest from second 60, as the rules say. Two programs agree on every fill in 8 made-up markets, and 23 hand-built cases pass.
+- **Guard added to the reading (22:05 UTC, before the counted week):** if first in line doesn't clearly beat last in line that week, or the score lands above 1, the reading is UNCLEAR.
+- **Recorder started 22:02 UTC.** It reruns itself through December 25, 00:16 UTC.

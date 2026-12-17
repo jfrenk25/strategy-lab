@@ -72,8 +72,11 @@ def final(d):
             n, a, b, k, h = add(ms, f"{v}|{dl}"); p = place(ms, v, dl); B = sorted(x for x in (place([m for _ in K for m in days[g.choice(K)]], v, dl) for _ in range(2000)) if x is not None)
             res["rows"][f"{v}|{dl}"] = dict(fills=n, per_market=round(n / max(len(ms), 1), 2), orders=k, filled_share=round(n / max(k, 1), 4), ahead=round(h / max(k, 1), 1), move10=round(a / max(n, 1), 3), settle=round(b / max(n, 1), 3),
                 place=None if p is None else round(p, 4), edge=None if p is None else round(LAST + SPAN * p, 4), place_range=[round(B[int(len(B) * z)], 3) for z in (.05, .95)] if B else None)
-    w, b = res["rows"]["worst|0.25"], res["rows"]["best|0.25"]
-    res["reading"] = "GO" if w["fills"] >= 300 and w["edge"] is not None and w["edge"] >= .30 else "STOP" if b["edge"] is not None and b["edge"] <= 0 else "UNCLEAR"
+    def gap(ms):
+        f, l = add(ms, "first|0.25"), add(ms, "last|0.25"); return f[1] / f[0] - l[1] / l[0] if f[0] and l[0] else 0.0
+    B = sorted(gap([m for _ in K for m in days[g.choice(K)]]) for _ in range(2000)); res["first_minus_last"] = [round(gap(ms), 3), round(B[100], 3), round(B[1900], 3)]
+    w, b = res["rows"]["worst|0.25"], res["rows"]["best|0.25"]; ruler = B[100] > 0 and w["place"] is not None and w["place"] <= 1; res["ruler_works"] = ruler
+    res["reading"] = "UNCLEAR" if not ruler else "GO" if w["fills"] >= 300 and w["edge"] >= .30 else "STOP" if b["edge"] is not None and b["edge"] <= 0 else "UNCLEAR"
     json.dump(res, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "result10.json"), "w"), indent=1); print(json.dumps(res, indent=1))
 
 if __name__ == "__main__": part(*sys.argv[2:4]) if sys.argv[1] == "part" else final(sys.argv[2])

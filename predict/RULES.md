@@ -779,6 +779,7 @@ Study 9 passed only for whoever is first in line. If a small newcomer rests one 
 - **GO** to tiny real orders: the worst version's estimated edge is +0.30 cents or more, on at least 300 fills.
 - **STOP:** the best version's estimated edge is zero or less.
 - **UNCLEAR:** anything else.
+- **Guard, added December 17 at 22:05 UTC, before the counted period and before any fill or score on real data was seen:** the score is only a ruler if first in line really beats last in line. So the reading is UNCLEAR, whatever the lines above say, when either is true: (a) the 5% low end of first − last, from resampling the days, is zero or less; (b) the worst version's place in line is above 1. A test on made-up order books showed the score can go above 1 when the pretend order and Study 8's fills happen at different moments.
 - One reading, after the week ends. Counts and recording health can be looked at during the week. Fills and scores cannot.
 
 ### Reported alongside
