@@ -795,6 +795,37 @@ Study 9 passed only for whoever is first in line. If a small newcomer rests one 
 ### Not modelled
 - The effect of our own order, rejected or slow orders, hidden size, and the feed's own delay (about 9 ms).
 
+## Measurement 11: real orders with a hard stop (written December 18, 2026, before any real order)
+
+### Question
+Where does a real one-contract order land in line on KXBTC15M, and does $75 hold up? Measurement 10's pretend orders can only give a range. This is a measurement, so it uses no attempt.
+
+### Who does what
+- Jeff switches it on by typing LIVE in the workflow form. Claude writes and tests it, and never starts it in LIVE mode.
+
+### The order
+- Study 8's favourite rule: the side's best bid is 60 to 95 cents, the spread is above 0 and at most 5 cents, from 60 to 840 seconds after the open.
+- One post-only order of 1 contract at a time, at the best bid. When the best bid moves, it is cancelled and placed again as fast as the bot can.
+- After any fill, no new order for 180 seconds. At most 3 contracts a market. Hold to settlement.
+
+### The limits
+- **Stop:** no order is placed if losing it, along with everything still open, would take the test's total loss past $25.
+- It ends 72 hours after it is switched on. Any unclear answer from Kalshi is counted as a purchase until Kalshi's own record says otherwise.
+- Every order expires by itself one second after 840 seconds. If Kalshi pauses trading, resting orders are cancelled.
+- Starting it again by hand gives it a fresh $25. One start is the test.
+
+### The reading
+- **Place in line**, scored as in Measurement 10: the 10-second price move after the real fills, between first and last in line on the same recorded markets. Estimated edge = −0.30 + 1.61 × place, in cents.
+- At least 200 filled contracts. Estimated edge of +0.30 cents or more: **worth going on**. Zero or less: **stop**. Otherwise **unclear**.
+- Kalshi's own count of contracts ahead of each order is compared with Measurement 10's worst, even and best versions, to see which one is true.
+- Profit can be watched at any time, because it is Jeff's money. It does not decide the reading: luck moves the total far more than the edge does.
+
+### Expected result, stated up front (a theory)
+- Up to about 860 contracts in three days. Expected profit between about −$3 and +$6. Luck alone swings the total by about $19 either way, so roughly a 1 in 5 chance of hitting the stop.
+
+### Differences from the pretend orders
+- 3 contracts a market with 180 seconds between fills, not every fill. Real delay, not 0.25 seconds.
+
 ## Counting
 - Attempts in the prediction lab start at 1 with Study 1. Every later rule raises the bar: required t-stat = the normal quantile at 1 - 0.01 / attempts.
 - Every run is logged in `predict/JOURNAL.md`. Entries are never edited or deleted.

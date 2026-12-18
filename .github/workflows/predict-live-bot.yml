@@ -1,0 +1,77 @@
+name: predict-live-bot
+
+# Prediction-lab Measurement 11. Rules and limits: predict/RULES.md.
+# PRACTICE uses the read-only key and pretend orders. LIVE places real orders: only Jeff types it.
+# To stop it: open the running job and press Cancel workflow. It cancels its own orders and does not restart.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Type LIVE for real money. Anything else is practice."
+        default: "PRACTICE"
+      minutes:
+        description: "Leave as is"
+        default: "335"
+      started:
+        description: "Leave empty"
+        default: ""
+      pnl:
+        description: "Leave empty"
+        default: ""
+      fills:
+        description: "Leave empty"
+        default: ""
+      markets:
+        description: "Leave empty"
+        default: ""
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: predict-live-bot
+  cancel-in-progress: false
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 359
+    env:
+      MODE: ${{ inputs.mode == 'LIVE' && 'LIVE' || 'PRACTICE' }}
+      MINUTES: ${{ inputs.minutes }}
+      STARTED: ${{ inputs.started }}
+      PNL: ${{ inputs.pnl }}
+      FILLS: ${{ inputs.fills }}
+      MARKETS: ${{ inputs.markets }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install websockets cryptography aiohttp
+      - name: Check the key and the account
+        run: python predict/live/bot.py --check
+        env: &keys
+          KALSHI_KEY_ID: ${{ inputs.mode == 'LIVE' && secrets.KALSHI_TRADE_KEY_ID || secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ inputs.mode == 'LIVE' && secrets.KALSHI_TRADE_PRIVATE_KEY || secrets.KALSHI_PRIVATE_KEY }}
+      - name: Run the bot
+        id: bot
+        run: exec python predict/live/bot.py
+        env: *keys
+      - name: Cancel any order left behind
+        if: always() && inputs.mode == 'LIVE'
+        run: python predict/live/bot.py --clean
+        env: *keys
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.mode == 'LIVE' && 'live' || 'practice' }}-${{ github.run_id }}
+          path: predict/live/log/
+          retention-days: 60
+      - name: Carry on
+        if: success() && inputs.mode == 'LIVE' && steps.bot.outputs.again == 'yes'
+        run: gh workflow run predict-live-bot.yml -R "$GITHUB_REPOSITORY" --ref main -f mode=LIVE -f minutes=335 -f started=${{ steps.bot.outputs.started }} -f pnl=${{ steps.bot.outputs.pnl }} -f fills=${{ steps.bot.outputs.fills }} -f markets=${{ steps.bot.outputs.markets }}
+        env:
+          GH_TOKEN: ${{ github.token }}

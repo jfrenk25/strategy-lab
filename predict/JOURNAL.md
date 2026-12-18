@@ -391,3 +391,8 @@ Append-only. Every rule tested is logged here with its verdict.
 - **Noise in the score:** resampling the 8 markets gives a standard error of 0.035 on the worst version's place. One full day would bring the sampling noise in the estimated edge to about 0.02 cents. More days guard against days being different, not against noise. The gap between worst and best does not shrink with more recording; only real orders can close it.
 - **The two programs** matched on 99.9% of fills in two overnight checks. On the practice markets the differences are the same fill at the same price, 1 to 159 milliseconds apart: ties decided by rounding on part-contract trades. Left as is.
 - The counted week is still unopened.
+
+### 2026-12-18 · Measurement 11 registered and the bot built (no attempt used)
+- **What:** a real-money test of one-contract orders on KXBTC15M with a $25 stop, written in `RULES.md` before any real order. Jeff asked for small trades to see whether his $75 holds up. He switches it on himself.
+- **Tests:** a fake exchange with real price-time lines that loses answers, drops fill messages, refuses requests and disconnects. Two runs, about 2,800 orders in the rough markets. Never more than 3 contracts a market, never two orders at once, never past the stop, nothing left resting, and the bot's profit matched the exchange's every time.
+- A first test was weak because the fake market was crashing quietly. Crashes there now fail the test.
