@@ -1968,5 +1968,24 @@
   ],
   "timed": false,
   "universe": "fifteen"
+ },
+ {
+  "name": "choch_break",
+  "hash": "f568ab7e11ef",
+  "added": "2026-12-18",
+  "source": "Mahadzva, \"Smart Money or Costly Folklore? A Systematic Evaluation of ICT/Smart-Money-Concepts Trading Rules in G10 FX\", SSRN 7430998 (2026, abstract only); Tradeify, \"Change of Character (CHoCH)\", https://tradeify.co/education/change-of-character-choch (2026)",
+  "summary": "+1 at the first close above the latest swing high while the last three swing highs and swing lows were each lower than the one before; -1 for the mirror image. Swings have `pivot` bars on each side.",
+  "variants": [
+   {
+    "pivot": 3,
+    "fvg": 0
+   },
+   {
+    "pivot": 2,
+    "fvg": 0
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
  }
 ]

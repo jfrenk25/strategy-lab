@@ -1,0 +1,38 @@
+id: ssrn_7435180
+title: "How Fast do Currencies Really Mean-revert? Ornstein-Uhlenbeck Half-lives and Bollinger-band Extremes Reconsidered: The Deflated Alpha Series"
+authors: "Shepherd Mahadzva"
+published: "2026-09-10"      # SSRN posting date; written 8 September 2026
+url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7435180"
+found: "2026-12-18"
+status: extracted
+market: "EURUSD, GBPUSD, USDJPY, AUDUSD"
+timeframe: "Bars from 5 minutes to 1 day"
+data_needed:
+  - "bars of the four currency pairs from 5 minutes to daily (the lab holds 1-hour and can build daily)"
+  - "the paper's lookbacks, z-score thresholds, exits and cost model: not in the abstract"
+testable_here: true
+why_not: ""
+missing_data: []
+formulas:
+  - name: "Half-life of mean reversion"
+    definition: "From a rolling AR(1) fit x_t = a + b * x_(t-1) + e_t on the price series, half-life = -ln(2) / ln(b) bars, for 0 < b < 1. This is the standard formula; the paper's window length is not in the abstract."
+    variables: "x_t is the price (or log price) at bar t; b is the fitted persistence."
+  - name: "Bollinger band"
+    definition: "middle = average of the last n closes; upper and lower = middle plus and minus k standard deviations of those closes. The paper's n and k are not in the abstract."
+    variables: ""
+rules:
+  entry_long: "Rule A: when the z-score of price against its rolling mean is far below zero, with the entry timed by the rolling half-life. Rule B: when price is beyond the lower Bollinger band (fixed-direction version buys; the free-direction version lets the walk-forward choose fade or follow). Thresholds not in the abstract."
+  entry_short: "The mirror image at the upper extreme."
+  exit: ""
+  holding_period: ""
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "Not in the abstract; out-of-sample folds plus a held-back period"
+  markets: "Four currency pairs, 5-minute to daily bars"
+  headline: "A null result. Median half-life 14.6 to 20.1 bars on every bar size. Half-life rule: all 10 pair-and-bar-size combinations with enough trades lost out of sample, -0.536R a trade on 758 trades (held-back: -0.614R on 827). Free-direction Bollinger rule: +0.022R on 2,231 trades out of sample, -0.044R on 1,833 held-back. Nothing passed the permutation test; deflated Sharpe ratio 0.00."
+  costs_included: "Called cost-realistic; the model is not in the abstract"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: pending
+may_stop_working: ""
+notes: "Abstract only (SSRN's page); the download link returned the abstract page again. The lab has the bars for the 1-hour and daily versions, but the settings are not in the abstract, so the rule cannot be coded as written; left as `extracted`. There is little reason to chase the full text: the author reports a loss on every count, and fading a band's edge on 1-hour bars is a closed class here (`channel_bounce`, `ql_bollinger`). The half-life formula above is the textbook one, stated so the file is complete; it is not quoted from the paper."

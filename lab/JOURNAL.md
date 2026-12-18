@@ -4324,3 +4324,9 @@ Attempt counter starts at 96.
 - Passed the screen: 14. Confirmed on unseen years: 0. Candidates: 0.
 - Totals under version 4: 29760 of 29760 catalogue ideas screened, 384 survivors (539 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
 - Every screened idea is in `lab/screen/log.csv`.
+
+### 2026-12-18 · screen batch · 320 ideas
+- New triggers registered: choch_break.
+- Passed the screen: 0. Confirmed on unseen years: 0. Candidates: 0.
+- Totals under version 4: 30080 of 30080 catalogue ideas screened, 384 survivors (539 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
+- Every screened idea is in `lab/screen/log.csv`.

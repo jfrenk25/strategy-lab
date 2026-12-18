@@ -1,0 +1,35 @@
+id: ssrn_7430998
+title: "Smart Money or Costly Folklore? A Systematic Evaluation of ICT/Smart-Money-Concepts Trading Rules in G10 FX"
+authors: "Shepherd Mahadzva"
+published: "2026-09-14"      # SSRN posting date; written 1 July 2026
+url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7430998"
+found: "2026-12-18"
+status: extracted
+market: "EURUSD, GBPUSD, AUDUSD, USDJPY"
+timeframe: "Intraday bars; the two headline results are on 1-hour bars"
+data_needed:
+  - "intraday bars (1-hour for the headline results) of the four currency pairs"
+  - "the paper's exact definitions of a change of character and a fair value gap, its stop and target, and its cost model: not in the abstract"
+testable_here: true
+why_not: ""
+missing_data: []
+formulas:
+  - name: "Change of character plus fair value gap (CHoCH+FVG)"
+    definition: "Described in words only in the abstract: a break of the latest swing point against the running direction (the change of character), together with a three-bar price gap (the fair value gap). The swing length, gap size and every other number are in the full text, which did not open."
+    variables: ""
+rules:
+  entry_long: "Headline rule, faded: when the pattern gives a bearish reversal reading, buy instead. Exact entry bar not in the abstract."
+  entry_short: "When the pattern gives a bullish reversal reading, sell short instead."
+  exit: ""
+  holding_period: ""
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "Not in the abstract; walk-forward folds plus a held-back period"
+  markets: "Four currency pairs; headline on EURUSD and AUDUSD, 1-hour bars"
+  headline: "No evidence that the six rules work as taught. Fading CHoCH+FVG on EURUSD 1-hour: permutation p 0.0192, held-back period +19.3% on 60 trades, profit factor 1.50. AUDUSD 1-hour: p 0.0074, called the more fragile of the two. Both fail the deflated Sharpe ratio at every trial count the author tried. Three sweep variants agree that a swept level tends to continue (65 of 66 fold choices)."
+  costs_included: "Costs are discussed (a fixed commission per lot against the edge in R); the cost model behind the headline numbers is not in the abstract"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: pending
+may_stop_working: ""
+notes: "Abstract only (SSRN's page, a stored copy of 17 December 2026); the download link returned the abstract page again. The lab holds 1-hour EURUSD and AUDUSD, so the data is there, but the rule cannot be coded as written until the full text opens: the pattern's numbers, the stop, the target and the entry bar are all missing, and filling them in would be the lab's rule, not the paper's. Left as `extracted`, not coded and not `cant_test`. The author's own verdict is that the result does not survive a correction for the number of tries, on 60 held-back trades. The lab's own nearby triggers (`fair_value_gap`, `order_block_retest`, the built-in sweep) confirmed nothing."

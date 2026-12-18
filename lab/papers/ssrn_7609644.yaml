@@ -1,0 +1,36 @@
+id: ssrn_7609644
+title: "Noise-band Intraday Momentum in Nasdaq-100 Futures"
+authors: "Justin Chuk"
+published: "2026-10-15"      # SSRN posting date; written 1 October 2026
+url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7609644"
+found: "2026-12-18"
+status: cant_test
+market: "Micro E-mini Nasdaq-100 futures, one contract"
+timeframe: "1-minute bars; trades open and close inside the session"
+data_needed:
+  - "1-minute bars of Nasdaq-100 futures, 2020 to July 2026"
+  - "session open times, for the noise area around the open"
+  - "session VWAP is named in the keywords; its role is not in the abstract"
+testable_here: false
+why_not: "The rule is defined and tested on 1-minute bars: the noise area, the break and the trailing stop all move inside the hour. The lab's paper track has 1-hour bars only."
+missing_data: [intraday_bars_under_1h]
+formulas:
+  - name: "Noise area"
+    definition: "Taken from Zarattini, Aziz and Barbon (2024), written for SPY: a band around the day's open whose width at each time of day is the average absolute move from the open to that time of day over recent days. This paper's own lookback and multipliers are not in the abstract."
+    variables: ""
+rules:
+  entry_long: "Buy when price breaks above the upper edge of the noise area. Exact bar and settings not in the abstract."
+  entry_short: "Sell short when price breaks below the lower edge."
+  exit: "A trailing stop; its rule is not in the abstract. The paper audits that stop for look-ahead."
+  holding_period: "Inside one session"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "2020 to July 2026, all of it in-sample by the author's own statement"
+  markets: "Nasdaq-100 micro futures"
+  headline: "+10.26 USD per trading day on one micro contract after costs (95% interval 3.27 to 17.25 by day-block bootstrap), daily Sharpe 1.14, positive in all seven calendar years (two only just). One index point of slippage on stop fills removes 22% of the edge. One of two survivors among 144 pre-registered tests."
+  costs_included: "Yes (net of costs); the cost model is not in the abstract"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Abstract only (SSRN's page). No held-back period is reported, and the rule is one of two left from 144 tries on the same data, so the interval is not corrected for the search. The lab's nearest relatives failed: the registered trigger `noise_band_break` (an hourly version, passed nothing) and the note on `ssrn_4824172` in STATE.md. `data_fut/` holds 1-minute Nasdaq futures bars, but they belong to the intraday studies, which need their own written rules and Jeff's approval; this file does not use them."

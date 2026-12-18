@@ -1,0 +1,35 @@
+id: ssrn_6143986
+title: "Can AAII Beat the Market? A Long-Horizon Backtest of Sentiment-Driven Strategies in E-mini S&P 500"
+authors: "Raúl Gómez-Martínez, María Luisa Medrano-García, Aref Mahdavi Ardekani, Damien Dupré"
+published: "2026-01-28"      # SSRN posting date
+url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6143986"
+found: "2026-12-18"
+status: cant_test
+market: "E-mini S&P 500 futures"
+timeframe: "Weekly signal; the holding time is not in the abstract"
+data_needed:
+  - "the weekly AAII investor sentiment survey (share of bullish and of bearish answers), about 25 years"
+  - "E-mini S&P 500 futures prices over the same years"
+testable_here: false
+why_not: "The signal is the AAII survey's bull-bear spread, which the lab does not hold, and the sample is 25 years of weekly data against the lab's history from April 2021."
+missing_data: [sentiment_survey, history_before_2021]
+formulas:
+  - name: "Bull-bear spread"
+    definition: "spread = B - Z, where B is the percentage of survey answers that are bullish that week and Z the percentage that are bearish."
+    variables: "The thresholds tested are symmetric (+x and -x); their values are not in the abstract."
+rules:
+  entry_long: "Contrarian: take a long position when the spread is at or below the negative threshold (retail investors very bearish). The exact level and the entry day are not in the abstract."
+  entry_short: "Contrarian: take the opposite position when the spread is at or above the positive threshold. Whether the rule really goes short or only stands aside is not in the abstract."
+  exit: ""
+  holding_period: ""
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "25 years of weekly data (the years are not named in the abstract)"
+  markets: "E-mini S&P 500 futures"
+  headline: "High-threshold versions made a net profit with a good average gain per trade and less drawdown per unit of profit, but none beat the Sharpe ratio of simply holding the future. No figures in the abstract."
+  costs_included: "Yes, the abstract says the backtest is adjusted for transaction costs; the cost level is not given"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Abstract only (SSRN's page, a stored copy of September 2026); the download link returned the abstract page again. Thresholds, entry day, exit and holding time are in the full text and were not read, so those fields are empty. The authors' own conclusion is that the rule does not beat buy and hold on a risk-adjusted basis. Not approximated with a price-based sentiment stand-in: that would be a different rule."
