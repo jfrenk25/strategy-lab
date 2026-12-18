@@ -405,3 +405,10 @@ Append-only. Every rule tested is logged here with its verdict.
 - **Live so far, 17:18 UTC:** 5 settled markets, 15 contracts, 10 won, -$1.20. 36 orders, no taker fills, never more than 3 a market.
 - **Noticed:** the bot's 180-second gap and 3-contract cap mean it buys at about minutes 1, 4 and 7 only. Look 12 checks on used data whether that matters. It was written after seeing the five live markets above, but before any split of past data by time.
 - The slow second version matched on 10,176 made-up fills.
+
+### 2026-12-18 · Look 12 result: the edge is early, not late (used data, no attempt, not proof)
+- 16,354 bitcoin markets on 347 days. Every market's totals equal what Studies 8 and 9 saved.
+- **Early (minutes 1 to 8) against late (8 to 14), cents a contract:** first in line +1.81 against +0.53 (difference -1.28, t -4.23). Last in line +0.26 against -0.89 (difference -1.15, t -3.71). Past the line of 2 set beforehand, both ways.
+- **The live bot's pattern** (3 buys, 180 seconds apart): first +1.33 (se 0.26), last -0.07 (se 0.26). All fills: +1.31 and -0.30. So the bot's early buys are not a handicap.
+- **Description only:** buys on the first side again +2.05 first, +0.76 last. Buys after a switch -0.22 first, -1.65 last. One of many cuts, so it needs its own test on markets where the favourite rule has never been run.
+- Nothing in Measurement 11 changes.
