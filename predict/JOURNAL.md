@@ -396,3 +396,6 @@ Append-only. Every rule tested is logged here with its verdict.
 - **What:** a real-money test of one-contract orders on KXBTC15M with a $25 stop, written in `RULES.md` before any real order. Jeff asked for small trades to see whether his $75 holds up. He switches it on himself.
 - **Tests:** a fake exchange with real price-time lines that loses answers, drops fill messages, refuses requests and disconnects. Two runs, about 2,800 orders in the rough markets. Never more than 3 contracts a market, never two orders at once, never past the stop, nothing left resting, and the bot's profit matched the exchange's every time.
 - A first test was weak because the fake market was crashing quietly. Crashes there now fail the test.
+- **Practice on the real feed (15:15 UTC market, pretend orders, read-only key):** 19 orders, 3 bought, +$0.79. Not evidence.
+- **Found before any real order:** Kalshi keeps cash separately on each exchange shard. KXBTC15M trades on shard 2 and the cash is on shard 0, so every order would have been refused. The bot checks this first and will not start until shard 2 has at least $3. Jeff moves the money himself.
+- The tests covered about 640 fake markets and 3,900 orders in the two full runs.
