@@ -412,3 +412,7 @@ Append-only. Every rule tested is logged here with its verdict.
 - **The live bot's pattern** (3 buys, 180 seconds apart): first +1.33 (se 0.26), last -0.07 (se 0.26). All fills: +1.31 and -0.30. So the bot's early buys are not a handicap.
 - **Description only:** buys on the first side again +2.05 first, +0.76 last. Buys after a switch -0.22 first, -1.65 last. One of many cuts, so it needs its own test on markets where the favourite rule has never been run.
 - Nothing in Measurement 11 changes.
+
+### 2026-12-18 · Study 13 registered (attempts 95 to 98)
+- **What:** the bot's pattern as it is, and a tighter version (first 8 minutes, one side only), on Study 7's 16,516 markets. Written before any download. Two versions of the code agree on 3,937 made-up buys.
+- **Live bot, 19:03 UTC:** 12 settled markets, 35 contracts, 28 won, +$2.55. 93 orders, no taker fills.

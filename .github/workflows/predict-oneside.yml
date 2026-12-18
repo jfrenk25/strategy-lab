@@ -1,0 +1,58 @@
+name: predict-oneside
+
+# Prediction-lab Study 13: buy the bitcoin favourite early and on one side only, on Study 7's markets. Rules: predict/RULES.md.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/predict-oneside.yml
+
+permissions:
+  contents: write
+
+env:
+  KALSHI_RPS: "6"
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests numpy pandas numba
+      - run: python predict/oneside/run13.py shard ${{ matrix.shard }} 16
+      - uses: actions/upload-artifact@v4
+        with:
+          name: s-${{ matrix.shard }}
+          path: predict/oneside/raw/
+
+  combine:
+    needs: shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests numpy pandas numba
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: s-*
+          merge-multiple: true
+          path: predict/oneside/raw
+      - run: mkdir -p predict/oneside/data && python predict/oneside/run13.py combine
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add predict/oneside/data predict/oneside/out && git commit -m "Prediction lab: Study 13 result"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 10; done

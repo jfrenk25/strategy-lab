@@ -844,6 +844,31 @@ Where does a real one-contract order land in line on KXBTC15M, and does $75 hold
 ### What it can change
 - Nothing in Measurement 11 while it runs. It can shape the next live test.
 
+## Study 13: early and on one side only (written December 18, 2026, before any download; attempts 95 to 98)
+
+### Where it comes from
+- Look 12, on used data: the favourite rule did better in minutes 1 to 8, and buys after the favourite switched lost money. This study checks that on other markets.
+
+### Data
+- The 16,516 bitcoin markets of 2026 that Study 7 used. None is in Study 8 or 9. The favourite rule has never been run on them.
+- **Not fully fresh:** Study 7 measured resting buyers at 60 cents or more on these markets as a group (about +0.14 cents, t 0.86). That is already known.
+
+### The rules, at 0.25 seconds, 1 contract a buy, held to settlement
+- **As is:** the live bot's pattern. Study 8's favourite rule, at most 3 buys a market, at least 180 seconds apart, from second 60 to 840.
+- **One side:** the same, but only before second 480, and after the first buy only that same side can be bought.
+- Each is run first in line and last in line: 4 attempts. Nothing else is run.
+
+### Verdicts
+- **Each of the 4:** the usual five checks. 300+ fills on 60+ days, t-stat of 3.71 or more, both halves positive, positive at 1 cent worse, positive without the best month.
+- **Adopt "one side" for the next live step** only if it beats "as is" in cents a contract with a t-stat of 2 or more, both first and last in line, and last in line is not negative.
+- A second, separately written version must match on 96 markets picked by a fixed rule.
+
+### What it can change
+- Not the live test now running. Only what comes after it.
+
+### Expected result, stated up front (a theory)
+- "One side" first in line passes. Last in line stays near zero to +0.5 cents and fails the t-stat. "As is" first in line lands near +1.3 cents.
+
 ## Counting
 - Attempts in the prediction lab start at 1 with Study 1. Every later rule raises the bar: required t-stat = the normal quantile at 1 - 0.01 / attempts.
 - Every run is logged in `predict/JOURNAL.md`. Entries are never edited or deleted.
