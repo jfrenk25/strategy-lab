@@ -20,6 +20,6 @@ jobs:
           python-version: "3.12"
       - run: |
           for r in 50162222764 50168302684; do gh run download $r -R "$GITHUB_REPOSITORY" -n "book-$r" -D raw/$r; done
-          python predict/queue/practice10.py raw
+          python predict/queue/practice10b.py raw
         env:
           GH_TOKEN: ${{ github.token }}
