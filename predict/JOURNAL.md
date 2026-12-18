@@ -383,3 +383,7 @@ Append-only. Every rule tested is logged here with its verdict.
 - **Guard added to the reading (22:05 UTC, before the counted week):** if first in line doesn't clearly beat last in line that week, or the score lands above 1, the reading is UNCLEAR.
 - **Recorder started 22:02 UTC.** It reruns itself through December 25, 00:16 UTC.
 - **Restart fixed (23:53 UTC, before the counted week):** GitHub's hourly timer had not fired once since the recorder was added, so each run now queues the next one itself. The same step starts the one reading after the week ends. A small test workflow proved a run can start another; it has been removed. Recording and scoring code unchanged.
+
+### 2026-12-18 · A look at the practice markets (no attempt used, not evidence)
+- Jeff asked how the pretend orders are doing. The counted week stays closed. Only the 8 markets recorded before it are scored, and the script refuses any counted market.
+- **Written before the look:** nothing seen here changes Measurement 10's rules, code or reading. Eight markets are two hours of trading, far too few to judge profit.

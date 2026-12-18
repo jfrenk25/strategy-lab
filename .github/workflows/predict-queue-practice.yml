@@ -1,0 +1,25 @@
+name: predict-queue-practice
+
+# Scores only the practice markets recorded before Measurement 10's counted week. The script refuses counted markets.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          for r in 50162222764 50168302684; do gh run download $r -R "$GITHUB_REPOSITORY" -n "book-$r" -D raw/$r; done
+          python predict/queue/practice10.py raw
+        env:
+          GH_TOKEN: ${{ github.token }}
