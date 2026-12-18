@@ -293,12 +293,15 @@ async def check():
         if p.endswith("balance"): bal = r
         if p.startswith("/markets"):
             m = r["market"]; i = m.get("exchange_index") or 0; B = {x["exchange_index"]: float(x["balance"]) for x in bal.get("balance_breakdown") or []}; have = B.get(i, 0.0) if B else float(bal.get("balance_dollars") or 0)
-            print("   market status", m.get("status"), "| smallest price steps", m.get("price_level_structure"), "| part contracts allowed", m.get("fractional_trading_enabled"), "| enough cash where this market trades:", have >= 3); ok &= have >= 3
+            print("   market status", m.get("status"), "| smallest price steps", m.get("price_level_structure"), "| part contracts allowed", m.get("fractional_trading_enabled"), "| this market's shard", m.get("exchange_index"), "| shards holding at least $3:", sorted(k for k, v in B.items() if v >= 3), "of", sorted(B), "| enough cash where this market trades:", have >= 3); ok &= have >= 3
         if p == "/account/endpoint_costs": print("  ", json.dumps(r)[:900])
         if p == "/account/limits": print("   tier", r.get("usage_tier"), "| write", r.get("write"))
         if p == "/api_keys":
             for x in r.get("api_keys") or []:
-                if x.get("api_key_id") == api.kid: sc = x.get("scopes") or []; print("   this key may:", sc); print("   WARNING: this key can also move money. A trade-only key is safer." if live and (not sc or "write" in sc or "write::transfer" in sc) else "")
+                if x.get("api_key_id") != api.kid: continue
+                sc = x.get("scopes") or []; print("   this key may:", sc)
+                if live and sc and not {"write", "write::trade"} & set(sc): print("   this key cannot trade: check the KALSHI_TRADE_KEY_ID and KALSHI_TRADE_PRIVATE_KEY secrets"); ok = False
+                print("   WARNING: this key can also move money. A trade-only key is safer." if live and (not sc or "write" in sc or "write::transfer" in sc) else "")
     await api.close(); print("ready" if ok else "NOT READY")
     if live and not ok: raise SystemExit(1)
 
