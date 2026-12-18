@@ -1,0 +1,268 @@
+{
+ "markets": 16354,
+ "errors": 0,
+ "days": 347,
+ "first": {
+  "all": {
+   "contracts": 4592885,
+   "edge": 1.306,
+   "se": 0.281
+  },
+  "early": {
+   "contracts": 2793568,
+   "edge": 1.809,
+   "se": 0.327
+  },
+  "late": {
+   "contracts": 1799317,
+   "edge": 0.525,
+   "se": 0.301
+  },
+  "by_minute": {
+   "1": {
+    "contracts": 319176,
+    "edge": 1.402,
+    "se": 0.468
+   },
+   "2": {
+    "contracts": 371270,
+    "edge": 1.85,
+    "se": 0.417
+   },
+   "3": {
+    "contracts": 400759,
+    "edge": 1.916,
+    "se": 0.406
+   },
+   "4": {
+    "contracts": 417495,
+    "edge": 1.564,
+    "se": 0.413
+   },
+   "5": {
+    "contracts": 427588,
+    "edge": 1.797,
+    "se": 0.402
+   },
+   "6": {
+    "contracts": 431875,
+    "edge": 1.956,
+    "se": 0.377
+   },
+   "7": {
+    "contracts": 425405,
+    "edge": 2.081,
+    "se": 0.38
+   },
+   "8": {
+    "contracts": 406315,
+    "edge": 1.499,
+    "se": 0.385
+   },
+   "9": {
+    "contracts": 377294,
+    "edge": 0.863,
+    "se": 0.392
+   },
+   "10": {
+    "contracts": 343816,
+    "edge": 0.481,
+    "se": 0.373
+   },
+   "11": {
+    "contracts": 288852,
+    "edge": 0.01,
+    "se": 0.402
+   },
+   "12": {
+    "contracts": 230226,
+    "edge": -0.53,
+    "se": 0.45
+   },
+   "13": {
+    "contracts": 152814,
+    "edge": -0.239,
+    "se": 0.502
+   }
+  },
+  "bot": {
+   "contracts": 47286,
+   "edge": 1.332,
+   "se": 0.261
+  },
+  "bot_buy1": {
+   "contracts": 16302,
+   "edge": 1.171,
+   "se": 0.375
+  },
+  "bot_buy2": {
+   "contracts": 16078,
+   "edge": 1.573,
+   "se": 0.337
+  },
+  "bot_buy3": {
+   "contracts": 14906,
+   "edge": 1.25,
+   "se": 0.321
+  },
+  "same_side_again": {
+   "contracts": 22374,
+   "edge": 2.046,
+   "se": 0.343
+  },
+  "after_a_switch": {
+   "contracts": 8610,
+   "edge": -0.217,
+   "se": 0.583
+  },
+  "late_minus_early": {
+   "edge": -1.284,
+   "se": 0.304,
+   "t": -4.23
+  },
+  "by_study": {
+   "8": {
+    "contracts": 2251541,
+    "edge": 1.039,
+    "se": 0.404
+   },
+   "9": {
+    "contracts": 2341344,
+    "edge": 1.562,
+    "se": 0.379
+   }
+  }
+ },
+ "last": {
+  "all": {
+   "contracts": 1489728,
+   "edge": -0.296,
+   "se": 0.259
+  },
+  "early": {
+   "contracts": 765619,
+   "edge": 0.262,
+   "se": 0.315
+  },
+  "late": {
+   "contracts": 724109,
+   "edge": -0.887,
+   "se": 0.287
+  },
+  "by_minute": {
+   "1": {
+    "contracts": 87364,
+    "edge": -0.25,
+    "se": 0.5
+   },
+   "2": {
+    "contracts": 95884,
+    "edge": 0.178,
+    "se": 0.447
+   },
+   "3": {
+    "contracts": 100407,
+    "edge": 0.325,
+    "se": 0.444
+   },
+   "4": {
+    "contracts": 105603,
+    "edge": -0.117,
+    "se": 0.437
+   },
+   "5": {
+    "contracts": 118569,
+    "edge": 0.071,
+    "se": 0.415
+   },
+   "6": {
+    "contracts": 125720,
+    "edge": 0.58,
+    "se": 0.389
+   },
+   "7": {
+    "contracts": 132072,
+    "edge": 0.786,
+    "se": 0.379
+   },
+   "8": {
+    "contracts": 132231,
+    "edge": -0.038,
+    "se": 0.386
+   },
+   "9": {
+    "contracts": 130258,
+    "edge": -0.474,
+    "se": 0.4
+   },
+   "10": {
+    "contracts": 135563,
+    "edge": -0.905,
+    "se": 0.384
+   },
+   "11": {
+    "contracts": 123268,
+    "edge": -1.165,
+    "se": 0.403
+   },
+   "12": {
+    "contracts": 112335,
+    "edge": -1.549,
+    "se": 0.461
+   },
+   "13": {
+    "contracts": 90454,
+    "edge": -1.492,
+    "se": 0.5
+   }
+  },
+  "bot": {
+   "contracts": 46384,
+   "edge": -0.07,
+   "se": 0.261
+  },
+  "bot_buy1": {
+   "contracts": 16222,
+   "edge": -0.347,
+   "se": 0.368
+  },
+  "bot_buy2": {
+   "contracts": 15846,
+   "edge": 0.2,
+   "se": 0.345
+  },
+  "bot_buy3": {
+   "contracts": 14316,
+   "edge": -0.053,
+   "se": 0.331
+  },
+  "same_side_again": {
+   "contracts": 21638,
+   "edge": 0.76,
+   "se": 0.347
+  },
+  "after_a_switch": {
+   "contracts": 8524,
+   "edge": -1.647,
+   "se": 0.581
+  },
+  "late_minus_early": {
+   "edge": -1.149,
+   "se": 0.31,
+   "t": -3.71
+  },
+  "by_study": {
+   "8": {
+    "contracts": 732997,
+    "edge": -0.415,
+    "se": 0.378
+   },
+   "9": {
+    "contracts": 756731,
+    "edge": -0.181,
+    "se": 0.354
+   }
+  }
+ },
+ "markets_that_differ_from_the_earlier_studies": 0
+}
