@@ -826,6 +826,24 @@ Where does a real one-contract order land in line on KXBTC15M, and does $75 hold
 ### Differences from the pretend orders
 - 3 contracts a market with 180 seconds between fills, not every fill. Real delay, not 0.25 seconds.
 
+## Look 12: early against late in a market (written December 18, 2026, before the split was computed)
+
+### Why
+- The live bot buys at about minutes 1, 4 and 7, then stops. Study 9 measured the favourite rule from second 60 to second 840. If the edge sits late in the market, the live test is looking in the wrong place.
+
+### What it is, and what it is not
+- All 16,387 bitcoin markets of Studies 8 and 9. **This data has been used**, so nothing here can pass a test or count as proof. It uses no attempt. Any new rule drawn from it needs unseen markets and its own attempt.
+
+### What is compared, fixed now
+- The favourite rule (M3) at 0.25 seconds, first and last in line, in cents a contract. Errors treat each day as one piece.
+- **Main question:** fills from minute 1 to 8 (early) against minute 8 to 14 (late). A difference is called real only if its t-stat is 2 or more either way, for both first and last in line.
+- **The bot's pattern:** at most 3 buys a market, at least 180 seconds apart. Its average against the average of all fills.
+- **Reported alongside, as description only:** each minute, the bot's 1st, 2nd and 3rd buy, and buys on the same side as the first against buys after a switch. These are many small cuts, so some will look good or bad by luck.
+- Check: every market's totals must equal what Studies 8 and 9 saved.
+
+### What it can change
+- Nothing in Measurement 11 while it runs. It can shape the next live test.
+
 ## Counting
 - Attempts in the prediction lab start at 1 with Study 1. Every later rule raises the bar: required t-stat = the normal quantile at 1 - 0.01 / attempts.
 - Every run is logged in `predict/JOURNAL.md`. Entries are never edited or deleted.

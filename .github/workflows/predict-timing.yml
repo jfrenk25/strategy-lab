@@ -1,0 +1,58 @@
+name: predict-timing
+
+# Prediction-lab Look 12: the bitcoin favourite rule early against late in a market, on markets already used. Rules: predict/RULES.md.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/predict-timing.yml
+
+permissions:
+  contents: write
+
+env:
+  KALSHI_RPS: "6"
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests numpy pandas numba
+      - run: python predict/timing/run12.py shard ${{ matrix.shard }} 16
+      - uses: actions/upload-artifact@v4
+        with:
+          name: t-${{ matrix.shard }}
+          path: predict/timing/raw/
+
+  combine:
+    needs: shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests numpy pandas numba
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: t-*
+          merge-multiple: true
+          path: predict/timing/raw
+      - run: mkdir -p predict/timing/data && python predict/timing/run12.py combine
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add predict/timing/data predict/timing/out && git commit -m "Prediction lab: Look 12 result (early against late)"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 10; done
