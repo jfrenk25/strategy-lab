@@ -29,6 +29,10 @@ async def main(hours):
         if res in ("yes", "no"): total += pl
         else: open_ += cost
         print(f"{t}: orders {m['orders']}, resting now {m['resting']}, bought {c:g} [{', '.join(line)}]" + (f", result {res}, {pl:+.2f}" if res in ("yes", "no") else ", not settled yet" if c else "") + ("  OVER THE CAP" if c > 3.001 else ""))
+    from datetime import datetime
+    sec = lambda x: datetime.fromisoformat(x.replace("Z", "+00:00")).timestamp()
+    for f in sorted(F, key=lambda f: f["created_time"]):
+        y = float(f["yes_price_dollars"]); a = sec(f["created_time"]); print(f"FILL {f['ticker'][-5:]} {f['created_time'][11:19]} {f['outcome_side']} {(y if f['outcome_side'] == 'yes' else 1 - y) * 100:.1f} x{f['count_fp']} second {a % 900:.0f} waited {a - sec(O[f['order_id']]['created_time']):.1f}s")
     print(f"TOTAL {total:+.2f} settled, {open_:.2f} still open, {won:g} of {n:g} contracts won, {len(O)} orders, {taker} taker fills, most resting in one market {max((m['resting'] for m in M.values()), default=0)}"); await api.close()
 
 if __name__ == "__main__": asyncio.run(main(float(sys.argv[1]) if len(sys.argv) > 1 else 6))
