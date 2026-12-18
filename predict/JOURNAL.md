@@ -416,3 +416,13 @@ Append-only. Every rule tested is logged here with its verdict.
 ### 2026-12-18 · Study 13 registered (attempts 95 to 98)
 - **What:** the bot's pattern as it is, and a tighter version (first 8 minutes, one side only), on Study 7's 16,516 markets. Written before any download. Two versions of the code agree on 3,937 made-up buys.
 - **Live bot, 19:03 UTC:** 12 settled markets, 35 contracts, 28 won, +$2.55. 93 orders, no taker fills.
+
+### 2026-12-18 · Study 13 result: all 4 FAIL (attempts 95 to 98)
+- 16,516 markets, 39 with no trades, no errors. The second program matched on 96 of 96. Bar 3.71.
+- **One side:** first +0.16 (t 0.44), last -1.32 (t -3.63). **As is (the live bot's pattern):** first +0.25 (t 0.92), last -1.24 (t -4.65). Daily averages in cents.
+- **"One side" is not adopted.** It is no better than "as is": -0.07 first (t -0.43), -0.06 last (t -0.32), in cents a contract.
+- **My expected result was wrong.** I expected "one side" to pass and "as is" near +1.3.
+- **The bot's pattern, cents a contract:** the half used in Studies 8 and 9 gave +1.33 first and -0.07 last. This half gave +0.28 and -1.19, about 3 standard errors lower both ways. The two programs agree on 1,200 made-up cases and the yes share is the same in both halves (49.4% and 49.7%), so no mistake was found. The likeliest reading (a theory) is that the first half flattered the rule.
+- **Both halves together:** first +0.80 (se 0.18), last -0.63 (se 0.18). At the practice places in line of 0.32, 0.46 and 0.59 that is about -0.17, +0.03 and +0.22 cents. The earlier month-by-month dollar projections used the flattering half only and are withdrawn.
+- **Count:** 98 attempts used.
+- **Live bot, 21:31 UTC:** 21 settled markets, 62 contracts, 45 won, +$0.62. 166 orders, no taker fills. The first session ended on time and the next one started by itself.
