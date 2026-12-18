@@ -387,3 +387,7 @@ Append-only. Every rule tested is logged here with its verdict.
 ### 2026-12-18 · A look at the practice markets (no attempt used, not evidence)
 - Jeff asked how the pretend orders are doing. The counted week stays closed. Only the 8 markets recorded before it are scored, and the script refuses any counted market.
 - **Written before the look:** nothing seen here changes Measurement 10's rules, code or reading. Eight markets are two hours of trading, far too few to judge profit.
+- **Practice look, 8 markets at 0.25 s (not evidence):** worst 1,581 fills, +$66.10 at settlement, place in line 0.32. Even 1,934 fills, +$85.97, place 0.46. Best 2,519 fills, +$113.46, place 0.59. About 4,300 contracts were ahead on arrival. Settlement profit swings about $32 a market, so two hours of it says almost nothing.
+- **Noise in the score:** resampling the 8 markets gives a standard error of 0.035 on the worst version's place. One full day would bring the sampling noise in the estimated edge to about 0.02 cents. More days guard against days being different, not against noise. The gap between worst and best does not shrink with more recording; only real orders can close it.
+- **The two programs** matched on 99.9% of fills in two overnight checks. On the practice markets the differences are the same fill at the same price, 1 to 159 milliseconds apart: ties decided by rounding on part-contract trades. Left as is.
+- The counted week is still unopened.
