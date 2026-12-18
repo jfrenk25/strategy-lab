@@ -1,0 +1,27 @@
+name: predict-live-status
+
+# Looks at the live bot's orders and results with the read-only key. Places nothing.
+
+on:
+  workflow_dispatch:
+    inputs:
+      hours:
+        default: "80"
+
+permissions:
+  contents: read
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q websockets cryptography aiohttp
+      - run: python predict/live/status.py ${{ inputs.hours }}
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
