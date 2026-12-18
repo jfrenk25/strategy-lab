@@ -399,3 +399,4 @@ Append-only. Every rule tested is logged here with its verdict.
 - **Practice on the real feed (15:15 UTC market, pretend orders, read-only key):** 19 orders, 3 bought, +$0.79. Not evidence.
 - **Found before any real order:** Kalshi keeps cash separately on each exchange shard. KXBTC15M trades on shard 2 and the cash is on shard 0, so every order would have been refused. The bot checks this first and will not start until shard 2 has at least $3. Jeff moves the money himself.
 - The tests covered about 640 fake markets and 3,900 orders in the two full runs.
+- **First switch-on (15:40 UTC) stopped itself before trading.** The key and cash checks passed. The bot then took one "too many requests" answer at start-up for a refusal and quit. No order was placed. Start-up reads now wait and retry, and the check also tests the live feed with the fill channel.

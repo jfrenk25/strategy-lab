@@ -26,6 +26,15 @@ class Api:
                 try: return r.status, json.loads(t) if t else {}
                 except ValueError: return r.status, {"message": t[:200]}
         except (aiohttp.ClientError, asyncio.TimeoutError) as e: raise Unknown(type(e).__name__)
+    async def read(s, path, q=None, tries=12):
+        """A read at start-up: waits its turn when Kalshi says to slow down."""
+        for k in range(tries):
+            try:
+                st, r = await s.call("GET", path, q=q)
+                if st != 429: return st, r
+            except Unknown: st, r = 0, {}
+            await asyncio.sleep(min(3, 0.5 * (k + 1)))
+        return st, r
     async def close(s):
         if s.http: await s.http.close()
 
@@ -273,12 +282,12 @@ async def main():
             try:
                 async with pub.get(BASE + V + "/markets/" + t, timeout=aiohttp.ClientTimeout(total=10)) as r: return (await r.json())["market"]["result"] if r.status == 200 else ""
             except (aiohttp.ClientError, asyncio.TimeoutError, KeyError, ValueError): return ""
-        if live:
-            st, r = await api.call("GET", "/portfolio/balance"); have = float(r.get("balance_dollars") or r.get("balance", 0) / 100) if st == 200 else 0
-            if st != 200: raise SystemExit(f"the trading key was refused ({st})")
-            if have < 3: raise SystemExit("not enough cash in the account for one market")
+        probe = api if live else Api(kid, key); st, r = await probe.read("/portfolio/balance"); have = float(r.get("balance_dollars") or r.get("balance", 0) / 100) if st == 200 else 0
+        if not live or st != 200 or have < 3: await probe.close()
+        if st != 200: raise SystemExit(f"Kalshi did not answer the first request properly ({st})")
+        if have < 3: raise SystemExit("not enough cash in the account for one market")
         say(f"{'LIVE, REAL MONEY' if live else 'PRACTICE, no real orders'}: {lim.size:g} contract an order, at most {lim.per_market:g} a market, stops before a ${lim.max_loss:.0f} loss, started {time.strftime('%b %d %H:%M UTC', time.gmtime(started))}, so far {led.pnl:+.2f}")
-        go, why = await session(api, kalshi_feed(kid, key, ["orderbook_delta", "trade"] + (["fill"] if live else [])), result, record.ticker, led, lim, lambda x: f.write(json.dumps(x, separators=(",", ":")) + "\n"), say, stop, started, minutes)
+        go, why = await session(api, kalshi_feed(kid, key, ["orderbook_delta", "trade", "fill"]), result, record.ticker, led, lim, lambda x: f.write(json.dumps(x, separators=(",", ":")) + "\n"), say, stop, started, minutes)
     f.close(); await api.close(); say((f"Still open when it stopped: ${sum(led.open.values()):.2f} at risk. " if sum(led.open.values()) > EPS else "") + f"Finished: {why}. Total {led.pnl:+.2f} over {led.markets} markets and {led.fills} fills.")
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as g: g.write(f"again={'yes' if go else 'no'}\nstarted={started:.0f}\npnl={led.pnl:.4f}\nfills={led.fills}\nmarkets={led.markets}\n")
@@ -288,13 +297,13 @@ async def check():
     import kalshi_auth as ka, record
     live = os.environ.get("MODE") == "LIVE"; api = Api(*ka.load()); t = record.ticker((int(time.time()) // 900 + 1) * 900); ok = True
     for p, q in (("/portfolio/balance", None), ("/portfolio/orders", {"ticker": t, "limit": 5}), ("/portfolio/fills", {"ticker": t, "limit": 5}), ("/portfolio/orders/queue_positions", {"market_tickers": t}), ("/markets/" + t, None), ("/account/limits", None), ("/account/endpoint_costs", None), ("/api_keys", None)):
-        st, r = await api.call("GET", p, q=q); print(p.replace(t, "<market>"), st, sorted(r)[:8]); ok &= st == 200 or p in ("/account/endpoint_costs", "/account/limits", "/api_keys")
+        await asyncio.sleep(0.4); st, r = await api.read(p, q); print(p.replace(t, "<market>"), st, sorted(r)[:8]); ok &= st == 200 or p in ("/account/endpoint_costs", "/account/limits", "/api_keys")
         if st != 200: continue
         if p.endswith("balance"): bal = r
         if p.startswith("/markets"):
             m = r["market"]; i = m.get("exchange_index") or 0; B = {x["exchange_index"]: float(x["balance"]) for x in bal.get("balance_breakdown") or []}; have = B.get(i, 0.0) if B else float(bal.get("balance_dollars") or 0)
             print("   market status", m.get("status"), "| smallest price steps", m.get("price_level_structure"), "| part contracts allowed", m.get("fractional_trading_enabled"), "| this market's shard", m.get("exchange_index"), "| shards holding at least $3:", sorted(k for k, v in B.items() if v >= 3), "of", sorted(B), "| enough cash where this market trades:", have >= 3); ok &= have >= 3
-        if p == "/account/endpoint_costs": print("  ", json.dumps(r)[:900])
+        if p == "/account/endpoint_costs": print("   default", r.get("default_cost"), "|", [(x["method"], x["path"].replace("/trade-api/v2", ""), x["cost"]) for x in r.get("endpoint_costs") or [] if "/portfolio/" in x["path"] and "margin" not in x["path"]])
         if p == "/account/limits": print("   tier", r.get("usage_tier"), "| write", r.get("write"))
         if p == "/api_keys":
             for x in r.get("api_keys") or []:
@@ -302,6 +311,10 @@ async def check():
                 sc = x.get("scopes") or []; print("   this key may:", sc)
                 if live and sc and not {"write", "write::trade"} & set(sc): print("   this key cannot trade: check the KALSHI_TRADE_KEY_ID and KALSHI_TRADE_PRIVATE_KEY secrets"); ok = False
                 print("   WARNING: this key can also move money. A trade-only key is safer." if live and (not sc or "write" in sc or "write::transfer" in sc) else "")
+    from collections import Counter
+    n = Counter(); why = ""
+    async for m in kalshi_feed(api.kid, api.key, ["orderbook_delta", "trade", "fill"])(t, time.time() + 4): n[m["type"]] += 1; why = m.get("why") or why
+    print("live feed, 4 seconds:", dict(n), why); ok &= n["orderbook_snapshot"] > 0 and n["subscribed"] == 3 and not n["down"]
     await api.close(); print("ready" if ok else "NOT READY")
     if live and not ok: raise SystemExit(1)
 
