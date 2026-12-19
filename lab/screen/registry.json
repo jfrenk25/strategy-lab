@@ -1987,5 +1987,22 @@
   ],
   "timed": false,
   "universe": "fifteen"
+ },
+ {
+  "name": "prospect_tk",
+  "hash": "4bb71386d208",
+  "added": "2026-12-19",
+  "source": "Barberis, Mukherjee and Wang, \"Prospect Theory and Stock Returns: An Empirical Test\", Review of Financial Studies 29(11), 2016 (formula from Tversky and Kahneman 1992)",
+  "summary": "+1 when the prospect theory value of the last n hourly returns is unusually high against its own past; -1 when unusually low.",
+  "variants": [
+   {
+    "n": 60
+   },
+   {
+    "n": 120
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
  }
 ]

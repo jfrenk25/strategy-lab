@@ -1,0 +1,36 @@
+id: ssrn_7589980
+title: "The Friday opening-range breakout: a simple, uncorrelated intraday strategy tested against data snooping"
+authors: "Shahmeer Subhani"
+published: "2026-10-09"      # SSRN posting date; written 30 July 2026, last revised 6 December 2026
+url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7589980"
+found: "2026-12-19"
+status: cant_test
+market: "The Nasdaq 100 fund QQQ; also checked by the author on Nasdaq 100 and S&P 500 futures"
+timeframe: "1-minute bars; a 30-minute opening range, one trade on Fridays, closed the same day"
+data_needed:
+  - "1-minute bars of QQQ, 2018 to 2026"
+  - "the first 30 minutes of the US cash session, to mark the opening range"
+  - "an exit at the session close"
+testable_here: false
+why_not: "The opening range is 30 minutes long and the stop orders, the stop and the exit at the close are worked on 1-minute bars. The paper track has 1-hour bars only, and a 30-minute range cannot be read from them."
+missing_data: [intraday_bars_under_1h, etf_prices]
+formulas:
+  - name: "Opening range"
+    definition: "R_high, R_low = the high and low of the first 30 minutes of the session; W = R_high - R_low"
+    variables: "W: the range width, which is also the stop distance. The clock times and time zone are not in the abstract."
+rules:
+  entry_long: "On a Friday: a buy stop order at R_high."
+  entry_short: "On a Friday: a sell stop order at R_low."
+  exit: "A stop one range width (W) from the entry; otherwise close at the session close. No filters. Whether both sides can trade on one day is not in the abstract."
+  holding_period: "Inside one session, Fridays only"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "2018 to 2026"
+  markets: "QQQ; Nasdaq 100 futures and S&P 500 futures as a check"
+  headline: "+0.199R a trade after costs, t = 3.05; Sharpe 1.06 at 3% risk a trade against 0.89 for holding QQQ. Leverage above 4 times on most trades; the 95th-percentile simulated drawdown is 51.3%. Chosen from 17 logged trials; the author reports it clears permutation tests and White's Reality Check, and that Friday is the only weekday to survive a false-discovery control. On Nasdaq futures Friday is again the strongest weekday (t = 2.89) but only after 2018; on S&P 500 futures it is not significant."
+  costs_included: "Yes, 'net of measured costs'; the cost model is not in the abstract"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Abstract only: the download link returned the abstract page, so the clock times, the trade count and the weekday tables were not read. The author tested option expiry and dealer hedging as causes and found support for neither; the abstract says the cause is open, so there is no stated reason and no stated loser. Outside check read the same day: a newsletter (Thinridge, 4 September 2026) ran a Friday-only opening-range break on Nasdaq futures over 18 years and 925 trades; it made money, but Friday was the best of five weekday slices, the author's own gate put the odds of luck near 1 in 16 and rejected it, and adding a stop removed the result. The lab's own opening-range studies (intraday studies 1 to 4) and the pre-registered test in `quantconnect_orb_nq_prereg` all failed on unseen years. `data_1m/` and `data_fut/` hold 1-minute Nasdaq bars, but they belong to the intraday studies, which need their own written rules and Jeff's approval; this file does not use them."

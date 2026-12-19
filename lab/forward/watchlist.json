@@ -1249,5 +1249,30 @@
    "need_t": 3.73
   },
   "verdict": null
+ },
+ {
+  "id": "2060282e3c",
+  "name": "prospect_tk_n120.follow.low_vol.ny.stop3_rr2.5",
+  "spec": {
+   "trigger": "plugin:prospect_tk",
+   "params": {
+    "n": 120
+   },
+   "direction": "follow",
+   "regime": "low_vol",
+   "session": "ny",
+   "exit": 3,
+   "universe": "fifteen"
+  },
+  "why": "near miss",
+  "registered": "2026-12-19",
+  "start": "2026-12-20",
+  "confirm": {
+   "trades": 405,
+   "pf": 1.255,
+   "t": 2.09,
+   "need_t": 3.74
+  },
+  "verdict": null
  }
 ]

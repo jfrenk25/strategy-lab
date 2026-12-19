@@ -1,0 +1,38 @@
+id: finana_17_1_198
+title: "Point and Figure charting: A computational methodology and trading rule performance in the S&P 500 futures market"
+authors: "John A. Anderson, Robert W. Faff"
+published: "2008-01-31"      # International Review of Financial Analysis 17(1), pages 198-217; the day is approximate
+url: "https://ideas.repec.org/a/eee/finana/v17y2008i1p198-217.html"
+found: "2026-12-19"
+status: cant_test
+market: "S&P 500 futures, nearest contract, rolled, with the roll gaps taken out"
+timeframe: "Tick data; a chart column can last minutes or days; positions are held until the opposite signal"
+data_needed:
+  - "tick-by-tick prices of S&P 500 futures, 1990 to 1998"
+  - "a box size in dollars per contract (100 or 200 USD, which is 0.4 or 0.8 index points)"
+testable_here: false
+why_not: "The chart is built from every traded price with boxes of 0.4 or 0.8 index points, and orders fill as stop orders at the price that completes a pattern. The lab has 1-hour bars from 2021, on which a box that small is passed many times inside one bar, and it has no data for the paper's years."
+missing_data: [tick_data, longer_history]
+formulas:
+  - name: "Point and figure chart"
+    definition: "Prices are rounded to multiples of the box size PPB (rising prices down, falling prices up). A column of X's grows while price makes new highs by at least one box; a column of O's grows on new lows. A new column starts when price turns back by REV boxes from the column's extreme."
+    variables: "PPB: box size, 100 or 200 USD a contract. REV: reversal size in boxes, 3, 4 or 5."
+  - name: "Double top and double bottom (B1, S1)"
+    definition: "Buy when price rises one box above the high of the previous X column. Sell when it falls one box below the low of the previous O column."
+    variables: ""
+rules:
+  entry_long: "Eight buy patterns from Davis (1965) and Zieg and Kaufman (1975): B1 double top; B2 double top with a rising bottom; B3 triple top break; B4 ascending triple top; B5 spread triple top; B6 break up from a triangle; B7 and B8 breaks above a bullish or bearish resistance line. Entry by stop order, one contract a signal; signals stack."
+  entry_short: "The eight mirror patterns S1 to S8."
+  exit: "The opposite pattern of the same pair closes and reverses the position; for the rare pairs each long is closed on the first S1 and each short on the first B1. Everything is closed at the end of each year."
+  holding_period: "Until the opposite signal"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "1990 to 1998"
+  markets: "S&P 500 futures"
+  headline: "After 100 USD a round trip: all eight pairs together made between -583,100 USD (box 100, reversal 3; 34,977 trades) and +1,125,623 USD (box 200, reversal 4; 5,124 trades). Five of six settings are positive after costs; about 40% of trades win. The text says net profit differs from zero at reversals of 4 and 5 and not at 3. The double top and bottom pair carries most of the trades and most of the profit."
+  costs_included: "Yes, 100 USD a round trip per contract"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Read on 2026-12-19 as a preliminary draft (Anderson alone, hosted on a forum's file server); the first half word for word, the results as a summary, and the appendices with the exact pattern definitions not at all. The published version may differ. Whether the results table is yearly averages or period totals could not be settled from what was read. The paper gives no reason for the profit and names no loser; it frames the result as a test of market efficiency. The sample ends in 1998, so every year since is after it. Not made into a trigger: on one market's hourly bars the double top is a break of the last swing high after a pullback of a set size, which the registered `dow_swing` and `ql_renko` already cover (ruled out on 2026-11-22)."
