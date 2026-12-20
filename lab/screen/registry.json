@@ -2004,5 +2004,22 @@
   ],
   "timed": false,
   "universe": "fifteen"
+ },
+ {
+  "name": "williams_vix_fix",
+  "hash": "94e25fa48deb",
+  "added": "2026-12-20",
+  "source": "Larry Williams, \"The VIX Fix\", Active Trader, December 2007, as described at https://www.luxalgo.com/library/concept/williams-vix-fix/ (spike rule from the open-source script that page cites)",
+  "summary": "+1 at the start (or, second variant, the end) of a spike in the percent drop from the 22-bar closing high; -1 for the mirror spike in the rise from the 22-bar closing low.",
+  "variants": [
+   {
+    "when": 0
+   },
+   {
+    "when": 1
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
  }
 ]

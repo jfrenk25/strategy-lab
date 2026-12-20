@@ -1,0 +1,36 @@
+id: quantpedia_airline_holidays
+title: "Do Airline Stocks Take Off Around U.S. Holidays?"
+authors: "Margaréta Pauchlyová (Quantpedia blog post)"
+published: "2026-09-18"
+url: "https://quantpedia.com/do-airline-stocks-take-off-around-u-s-holidays/"
+found: "2026-12-20"
+status: cant_test
+market: "The airline fund JETS (U.S. Global Jets ETF); in one rule also the oil fund USO as the short side"
+timeframe: "Daily closes; each trade is held from a few days before a US market holiday to a few days after"
+data_needed:
+  - "daily adjusted closes of JETS, May 2015 to May 2026"
+  - "daily adjusted closes of USO (rule c only)"
+  - "the dates of the US market holidays (the eight core ones, plus Juneteenth from 2022)"
+testable_here: false
+why_not: "Every rule buys the airline fund JETS, which the lab does not hold. The lab's oil bars could stand in for USO only on the short side of one rule, and that would be an approximation of half a trade."
+missing_data: [etf_prices]
+formulas:
+  - name: "Day count"
+    definition: "D = the holiday; D-k and D+k = the k-th trading day before and after it"
+    variables: "Rule c earns the JETS daily return minus the USO daily return."
+rules:
+  entry_long: "Rule a: buy JETS at the close of D-5. Rule b: the same entry. Rule c: buy JETS at the close of D-4."
+  entry_short: "Rule c only: sell USO short at the close of D-4."
+  exit: "Rule a: sell at the close of D-1. Rule b: sell at the close of D+8; the Christmas and New Year windows overlap and are held as one position. Rule c: close both sides at the close of D+3."
+  holding_period: "4 trading days (a), 13 (b), 7 (c), around each of 8 or 9 holidays a year"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "1 May 2015 to 29 May 2026"
+  markets: "JETS and USO (data from EODHD)"
+  headline: "Yearly return, volatility, worst drawdown, Sharpe: rule a 7.14%, 9.40%, -14.61%, 0.76; rule b 16.00%, 17.21%, -32.81%, 0.93 (the post's best); rule c 8.37%, 17.71%, -31.36%, 0.47. Moving rule c's exit to D+5 raised the return a little and lowered the Sharpe."
+  costs_included: "No. The post says trading costs are left out."
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Read as a report of the page by the page-reading helper on 2026-12-20, not word for word. The post's chart caption for rule c says D-1 to D+3 while its rule text says entry at D-4; the rule text is used here. The day windows were read off the same 11 years they are scored on, so the results are in-sample. About 9 trades a year: on the lab's history that would be some 27 trades in three test years, far under the 150 a check needs, even if the fund's prices were on hand. No trigger: `pre_holiday` already covers the days before a holiday on one market and passed nothing."

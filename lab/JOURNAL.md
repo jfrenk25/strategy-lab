@@ -4418,3 +4418,9 @@ Attempt counter starts at 96.
 ### 2026-12-19 · forward watch · 1 ideas registered
 - `prospect_tk_n120.follow.low_vol.ny.stop3_rr2.5`
 - Forward trades count from 2026-12-20 00:00 UTC. Verdict at 200 trades. Rules: "Forward watch" in `LAB_RULES.md`.
+
+### 2026-12-20 · screen batch · 320 ideas
+- New triggers registered: williams_vix_fix.
+- Passed the screen: 0. Confirmed on unseen years: 0. Candidates: 0.
+- Totals under version 4: 30720 of 30720 catalogue ideas screened, 397 survivors (552 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
+- Every screened idea is in `lab/screen/log.csv`.

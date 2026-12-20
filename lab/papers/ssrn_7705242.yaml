@@ -1,0 +1,35 @@
+id: ssrn_7705242
+title: "Historical Performance Evaluation of a Mechanical 15-Minute Opening Range Breakout Strategy in the XAU/USD Market During the New York Session (2016-2025)"
+authors: "Ali Eman"
+published: "2026-11-18"      # SSRN posting date; written 14 November 2026
+url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7705242"
+found: "2026-12-20"
+status: cant_test
+market: "Spot gold (XAU/USD)"
+timeframe: "1-minute bid and ask bars for fills; a 15-minute opening range and 15-minute trigger bars; trades inside the New York session"
+data_needed:
+  - "1-minute bid and ask bars of gold, 2016 to 2025 (the author uses Dukascopy)"
+  - "New York clock times, to mark the 9:30 to 9:45 bar"
+testable_here: false
+why_not: "The opening range is one 15-minute bar and the entry is the 1-minute open after a 15-minute close beyond it. The paper track has 1-hour bars only; a 15-minute range and trigger cannot be read from them. The sample also starts in 2016, before the lab's bars."
+missing_data: [intraday_bars_under_1h, bid_ask_quotes]
+formulas:
+  - name: "Opening range"
+    definition: "R_high, R_low = the high and low of the 15-minute bar from 9:30 to 9:45 New York time"
+    variables: "Risk R = the distance from the entry price to the far side of the range."
+rules:
+  entry_long: "After the opening range, the first 15-minute bar that closes above R_high: buy at the open of the next 1-minute bar (at the ask)."
+  entry_short: "The mirror: a 15-minute close below R_low, sell at the next 1-minute open (at the bid). The abstract does not say outright that both sides are traded."
+  exit: "Stop at the opposite side of the opening range. Target at 2.3 times the initial risk. A time exit at the end of the session, and the number of trades allowed per day, are not in the abstract."
+  holding_period: "Inside one New York session"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "3 January 2016 to 31 December 2025"
+  markets: "XAU/USD"
+  headline: "2,457 trades, win rate 29.51%, average -0.02989R a trade after the spread, total -73.44R; t = -0.98 (p = 0.33), 95% interval -0.090R to +0.030R. The author concludes the rule showed no positive average result."
+  costs_included: "The spread, through separate bid and ask prices; commission is not mentioned in the abstract"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Abstract only (a stored copy of the SSRN page); the full text was not opened. Left unclear by the abstract: whether both sides trade, whether there is one trade a day, which later 15-minute bar counts when several close outside the range, and any end-of-session exit. The author's own finding is a null result, which agrees with the lab's opening-range studies (intraday studies 1 to 4) and with `ssrn_7428398`. `data_1m/` holds 1-minute gold bars for the book watch, but with no bid and ask, and they belong to studies with their own written rules; this file does not use them."
