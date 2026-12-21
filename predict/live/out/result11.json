@@ -1,0 +1,66 @@
+{
+ "markets_with_fills": 152,
+ "recorded_whole": 145,
+ "left_out": {},
+ "not_recorded": 7,
+ "move10_cents": {
+  "live": {
+   "contracts": 427.0,
+   "per_contract": -0.739
+  },
+  "first": {
+   "contracts": 60824.0,
+   "per_contract": 0.247
+  },
+  "last": {
+   "contracts": 23281.0,
+   "per_contract": -0.821
+  },
+  "worst": {
+   "contracts": 37111.0,
+   "per_contract": -0.471
+  },
+  "even": {
+   "contracts": 45357.0,
+   "per_contract": -0.346
+  },
+  "best": {
+   "contracts": 58757.0,
+   "per_contract": -0.173
+  }
+ },
+ "place_in_line": 0.077,
+ "place_range_90": [
+  -0.28,
+  0.416
+ ],
+ "pretend_places": {
+  "worst": 0.328,
+  "even": 0.445,
+  "best": 0.607
+ },
+ "first_minus_last": [
+  1.068,
+  0.996,
+  1.144
+ ],
+ "edge_registered": -0.176,
+ "edge_range_registered": [
+  -0.751,
+  0.369
+ ],
+ "edge_with_whole_year": -0.52,
+ "edge_range_whole_year": [
+  -1.031,
+  -0.036
+ ],
+ "reading": "stop",
+ "kalshi_queue": {
+  "orders_placed": 907,
+  "orders_with_a_kalshi_count": 246,
+  "ahead_on_arrival_median": 9301.77,
+  "kalshi_ahead_half_second_later_median": 7774.14,
+  "share_with_none_ahead": 0.0,
+  "share_where_fewer_ahead_than_on_arrival": 0.797
+ }
+}
