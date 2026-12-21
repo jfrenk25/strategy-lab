@@ -1,0 +1,181 @@
+{
+ "markets": 266,
+ "of": 288,
+ "left_out": {
+  "outside the week": 8
+ },
+ "rows": {
+  "first|0.05": {
+   "fills": 114456,
+   "move10": 0.311,
+   "settle": 0.158
+  },
+  "last|0.05": {
+   "fills": 38725,
+   "move10": -0.833,
+   "settle": -2.099
+  },
+  "worst|0.05": {
+   "fills": 95221,
+   "per_market": 357.97,
+   "orders": 392704,
+   "filled_share": 0.2425,
+   "ahead": 3773.3,
+   "move10": -0.506,
+   "settle": -2.378,
+   "place": 0.2864,
+   "edge": 0.1611,
+   "place_range": [
+    0.264,
+    0.314
+   ]
+  },
+  "even|0.05": {
+   "fills": 132730,
+   "per_market": 498.98,
+   "orders": 418318,
+   "filled_share": 0.3173,
+   "ahead": 3753.6,
+   "move10": -0.385,
+   "settle": -1.926,
+   "place": 0.3924,
+   "edge": 0.3318,
+   "place_range": [
+    0.365,
+    0.425
+   ]
+  },
+  "best|0.05": {
+   "fills": 187205,
+   "per_market": 703.78,
+   "orders": 469469,
+   "filled_share": 0.3988,
+   "ahead": 3788.8,
+   "move10": -0.206,
+   "settle": -1.412,
+   "place": 0.5481,
+   "edge": 0.5824,
+   "place_range": [
+    0.525,
+    0.575
+   ]
+  },
+  "first|0.25": {
+   "fills": 109879,
+   "move10": 0.209,
+   "settle": 0.087
+  },
+  "last|0.25": {
+   "fills": 42787,
+   "move10": -0.857,
+   "settle": -2.129
+  },
+  "worst|0.25": {
+   "fills": 66563,
+   "per_market": 250.24,
+   "orders": 341267,
+   "filled_share": 0.195,
+   "ahead": 3897.4,
+   "move10": -0.517,
+   "settle": -1.742,
+   "place": 0.3182,
+   "edge": 0.2123,
+   "place_range": [
+    0.309,
+    0.329
+   ]
+  },
+  "even|0.25": {
+   "fills": 81651,
+   "per_market": 306.96,
+   "orders": 354514,
+   "filled_share": 0.2303,
+   "ahead": 3936.7,
+   "move10": -0.385,
+   "settle": -1.388,
+   "place": 0.4424,
+   "edge": 0.4122,
+   "place_range": [
+    0.43,
+    0.456
+   ]
+  },
+  "best|0.25": {
+   "fills": 106319,
+   "per_market": 399.7,
+   "orders": 374919,
+   "filled_share": 0.2836,
+   "ahead": 4004.1,
+   "move10": -0.204,
+   "settle": -0.886,
+   "place": 0.6121,
+   "edge": 0.6855,
+   "place_range": [
+    0.601,
+    0.624
+   ]
+  },
+  "first|1.0": {
+   "fills": 93966,
+   "move10": -0.15,
+   "settle": -0.146
+  },
+  "last|1.0": {
+   "fills": 44906,
+   "move10": -1.062,
+   "settle": -1.935
+  },
+  "worst|1.0": {
+   "fills": 31204,
+   "per_market": 117.31,
+   "orders": 286289,
+   "filled_share": 0.109,
+   "ahead": 3842.6,
+   "move10": -0.539,
+   "settle": -1.114,
+   "place": 0.5735,
+   "edge": 0.6233,
+   "place_range": [
+    0.54,
+    0.605
+   ]
+  },
+  "even|1.0": {
+   "fills": 35772,
+   "per_market": 134.48,
+   "orders": 288987,
+   "filled_share": 0.1238,
+   "ahead": 3893.8,
+   "move10": -0.387,
+   "settle": -0.877,
+   "place": 0.7395,
+   "edge": 0.8906,
+   "place_range": [
+    0.72,
+    0.758
+   ]
+  },
+  "best|1.0": {
+   "fills": 42790,
+   "per_market": 160.86,
+   "orders": 289427,
+   "filled_share": 0.1478,
+   "ahead": 3942.8,
+   "move10": -0.2,
+   "settle": -0.463,
+   "place": 0.9453,
+   "edge": 1.2219,
+   "place_range": [
+    0.933,
+    0.956
+   ]
+  }
+ },
+ "first_minus_last": [
+  1.066,
+  1.034,
+  1.104
+ ],
+ "ruler_works": true,
+ "reading": "UNCLEAR"
+}
