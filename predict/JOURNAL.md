@@ -439,3 +439,4 @@ Append-only. Every rule tested is logged here with its verdict.
 - The real orders landed behind even Measurement 10's worst pretend order (0.33). Kalshi's own count: median about 9,300 contracts ahead when placed, about 7,800 half a second later.
 - Settlement profit +$2.44 over the run is luck: the standard error over 152 markets is about $12.
 - Fill times came from Kalshi's `ts` field in whole seconds, so each 10-second mark may start up to one second early. Not enough to change the reading.
+- **Ended at Jeff's request (02:06 UTC December 21):** no bot run active, no resting orders, nothing open. The `predict-live-bot` and `predict-queue-record` workflows are switched off on GitHub.
