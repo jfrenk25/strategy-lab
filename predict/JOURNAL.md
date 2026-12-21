@@ -431,3 +431,11 @@ Append-only. Every rule tested is logged here with its verdict.
 - **Live bot:** stopped itself at 07:37 UTC December 20 when Kalshi stopped answering order reads. No resting order was left. Kalshi's records: 152 settled markets, 447 contracts, 315 won, +$2.44, 964 orders, no taker fills.
 - **Measurement 10's end moved to 00:00 UTC December 21,** as Jeff was told on December 18. That change never reached the repo until now. No counted fill or score has been seen.
 - Jeff asked for Measurement 11's reading now. How it is scored is written in `RULES.md` first.
+
+### 2026-12-21 · Measurement 11 reading: STOP
+- 152 markets with real fills; 145 recorded whole (7 fell in recorder handoffs). 427 contracts scored.
+- **10-second move, cents a contract:** real fills -0.74. Study 8 first in line +0.25, last in line -0.82 on the same markets (gap 1.07, 90% range 1.00 to 1.14, so the ruler works).
+- **Place in line 0.08** (90% range -0.28 to 0.42). Estimated edge -0.18 cents with the registered figures, -0.52 with Study 13's whole-year figures. Reading: **stop**.
+- The real orders landed behind even Measurement 10's worst pretend order (0.33). Kalshi's own count: median about 9,300 contracts ahead when placed, about 7,800 half a second later.
+- Settlement profit +$2.44 over the run is luck: the standard error over 152 markets is about $12.
+- Fill times came from Kalshi's `ts` field in whole seconds, so each 10-second mark may start up to one second early. Not enough to change the reading.
