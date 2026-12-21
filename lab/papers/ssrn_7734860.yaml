@@ -1,0 +1,39 @@
+id: ssrn_7734860
+title: "Cross-Commodity Statistical Arbitrage in Crude Oil Futures: A Rolling Cointegration and Mean-Reversion Approach"
+authors: "Cristian Buccelli"
+published: "2026-11-20"
+url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7734860"
+found: "2026-12-21"
+status: cant_test
+market: "Brent crude (ICE) against WTI crude (NYMEX), front-month continuous futures"
+timeframe: "Daily bars; a trade lasts until the spread comes back"
+data_needed:
+  - "daily prices of the Brent front-month future from 2008"
+  - "daily prices of the WTI front-month future from 2008"
+  - "roll dates and roll costs of both contracts"
+testable_here: false
+why_not: "The rule trades the gap between Brent and WTI. The lab holds one oil market (WTI) and no Brent, and its history starts in 2021 against a sample from 2008."
+missing_data: [brent_futures_daily, longer_history]
+formulas:
+  - name: "Hedge ratio"
+    definition: "b(t) = slope of an ordinary least squares fit of one oil price on the other over a rolling window ending at t"
+    variables: "The window length is not in the abstract."
+  - name: "Spread z-score"
+    definition: "z(t) = e(t) / sd(e), where e(t) is the out-of-sample residual of the fit: one price minus b times the other, using only earlier data"
+    variables: "sd(e) = the residual's standard deviation over the window"
+rules:
+  entry_long: "When z falls below minus a threshold: buy the spread (long the cheap leg, short the dear leg, sized by b). The threshold is not in the abstract."
+  entry_short: "When z rises above the threshold: sell the spread."
+  exit: "Close when the spread has reverted (the level is not in the abstract). Also a daily loss stop and a stop on all trading after a 30% drawdown of the account."
+  holding_period: "Not stated"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "Three start dates: 18 January 2008, March 2010 and March 2022, to 2026"
+  markets: "Brent and WTI front-month futures (Yahoo symbols BZ=F and CL=F)"
+  headline: "From March 2010: net profit 90,764 USD on 100,000 USD, Sharpe 0.38. From March 2022: Sharpe 0.63. From January 2008: the drawdown stop trips in 2008 to 2009 and the net result is -17,355 USD. A 32-fold walk-forward gives about -24,900 USD out of sample."
+  costs_included: "Yes: commissions, slippage, roll costs and margin limits."
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Abstract only, read as a report by the page-reading helper on 2026-12-21; the full text was not opened (SSRN's download links return the abstract page). The entry and exit z-scores, the window and the daily loss stop are therefore unknown. The author's own walk-forward loses money and the result flips with the start date, so the paper reads as a careful report of a weak rule. No trigger: it needs two markets."

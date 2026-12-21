@@ -1,0 +1,37 @@
+id: quantpedia_tech_leadership
+title: "Can Technology Sector Leadership Be Systematically Exploited?"
+authors: "Sona Beluska (Quantpedia blog post)"
+published: "2025-10-16"
+url: "https://quantpedia.com/can-technology-sector-leadership-be-systematically-exploited/"
+found: "2026-12-21"
+status: cant_test
+market: "The 12 Fama-French US industry portfolios; technology is the Business Equipment portfolio"
+timeframe: "Monthly returns; one decision a month, held one month"
+data_needed:
+  - "monthly returns of the 12 Fama-French industry portfolios, July 1926 to June 2025"
+testable_here: false
+why_not: "Every rule ranks or pairs twelve US industry portfolios. The lab holds no industry portfolio, and its history starts in 2021 against a sample that starts in 1926."
+missing_data: [industry_portfolio_returns, longer_history]
+formulas:
+  - name: "Industry momentum"
+    definition: "mom_k(i, t) = return of industry i over the k months up to month t, with k from 3 to 12"
+    variables: "i = one of the 12 industries; t = the month just ended"
+  - name: "Tech spread"
+    definition: "S(t) = running value of (tech return minus the average return of the other 11 industries)"
+    variables: "Compared with its own moving average of 3 to 12 months"
+rules:
+  entry_long: "Best rule by the post's own account (rolling basis, long-short): at each month end buy the one industry with the highest mom_k. Other versions: (a) buy tech when S is above its moving average, else buy the other 11; (b) buy whichever of tech and the rest has the higher mom_k; (c) long only, the top industry alone."
+  entry_short: "Rolling basis, long-short: short the other 11 industries in equal parts. Version (a) and the long-short form of (b) short the side not bought."
+  exit: "Redo the choice at the next month end. Two filtered versions hold the average of the long-short rules only while its own running value is at a 12-month high, or above its 12-month average, and stay out otherwise. What cash earns while out is not stated."
+  holding_period: "One month"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "July 1926 to June 2025"
+  markets: "12 Fama-French industry portfolios (index returns, not traded funds)"
+  headline: "In words only: rules that time tech alone are volatile and mostly do not beat the benchmarks; buying the best industry of the last 8 to 12 months and shorting the rest shows alpha, and the post calls the 12-month version the best. The numbers are in tables shown as images, which were not read."
+  costs_included: "Not mentioned; the data are index returns."
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Read as a report of the page by the page-reading helper on 2026-12-21, not word for word. An older post (2025), picked up because a search for new Quantpedia posts returned it. The winning lookbacks were chosen on the same 99 years they are scored on, and the short side is 11 industry portfolios that cannot be traded as such. Cross-industry momentum is the same family as the cross-market rules that failed in position mode here (`xs_contrarian`, `ts_momentum`); that is context, not a test of this rule. No trigger: nothing in it is an event on one market's chart."

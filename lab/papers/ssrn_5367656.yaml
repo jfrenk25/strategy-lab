@@ -1,0 +1,35 @@
+id: ssrn_5367656
+title: "Momentum in Large-Cap Equities: Does the Classic 12-1 Strategy Still Work?"
+authors: "Darshan Sathish Kumar"
+published: "2025-08-12"
+url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5367656"
+found: "2026-12-21"
+status: cant_test
+market: "The stocks of the S&P 500, with past members included"
+timeframe: "Monthly; one rebalance a month"
+data_needed:
+  - "monthly returns of every S&P 500 member, March 2006 to December 2024"
+  - "the index's membership through time"
+testable_here: false
+why_not: "The rule ranks about 500 single stocks against each other every month. The lab holds indices, not their members."
+missing_data: [single_stock_prices, index_membership]
+formulas:
+  - name: "12-1 momentum"
+    definition: "M(i, t) = return of stock i from 12 months before t to 1 month before t (the latest month is skipped)"
+    variables: "i = a stock in the index at t; t = the month end"
+rules:
+  entry_long: "At each month end buy the tenth of the stocks with the highest M, in equal parts."
+  entry_short: "At the same time short the tenth with the lowest M, in equal parts."
+  exit: "Rebalance at the next month end."
+  holding_period: "One month"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "March 2006 to December 2024"
+  markets: "S&P 500 constituents, free of survivorship bias"
+  headline: "After costs: -2.79% a year, Sharpe -0.23, worst drawdown -81%. Long side +7.9% a year, short side -9.1%. Alpha against five factors plus momentum -4.0% a year (t -3.23). One-way turnover 53.6% a month."
+  costs_included: "Yes: 10 basis points per side on turnover, about 0.05% a month."
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Abstract only, read as a report by the page-reading helper on 2026-12-21; the full text was not opened. First posted August 2025, revised February 2026. The paper's own finding is that the classic rule lost money in large US stocks over 2006 to 2024, so this is a published negative result, written up because the rule is fully stated. No trigger: it compares stocks with each other."
