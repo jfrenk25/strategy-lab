@@ -6,7 +6,7 @@ import bisect, datetime as dt, glob, json, os, random, sys, time, urllib.request
 from multiprocessing import Pool
 from zoneinfo import ZoneInfo
 import sim10 as s
-A, Z = (int(dt.datetime(2026, 12, d, tzinfo=dt.timezone.utc).timestamp()) for d in (18, 25)); LAST, SPAN = -0.30, 1.61
+A, Z = (int(dt.datetime(2026, 12, d, tzinfo=dt.timezone.utc).timestamp()) for d in (18, 21)); LAST, SPAN = -0.30, 1.61
 
 def open_s(t): return int(dt.datetime.strptime(t.split("-")[1].title(), "%y%b%d%H%M").replace(tzinfo=ZoneInfo("America/New_York")).timestamp()) - 900
 

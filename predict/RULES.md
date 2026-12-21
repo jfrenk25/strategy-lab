@@ -869,6 +869,12 @@ Where does a real one-contract order land in line on KXBTC15M, and does $75 hold
 ### Expected result, stated up front (a theory)
 - "One side" first in line passes. Last in line stays near zero to +0.5 cents and fails the t-stat. "As is" first in line lands near +1.3 cents.
 
+### Measurement 10 and 11 readings (added December 21, 2026 at 02:00 UTC, before any fill or score was computed)
+- **Measurement 10's end, as told to Jeff on December 18:** markets opening before 00:00 UTC December 21. The change was started on December 18 but never reached the repo. It is applied now, unchanged, before any counted result has been seen.
+- **Measurement 11 stopped itself** at 07:37 UTC December 20, when Kalshi stopped answering order reads. It left no resting order. Jeff asked for the reading with 447 contracts, more than the 200 required. It is read now, once.
+- **How Measurement 11 is scored, filling in what its rules left open:** fill times and prices come from Kalshi's own fill list. Only fills in markets recorded whole by Measurement 10's recorder count. Each fill's 10-second move is set against Study 8's first- and last-in-line fills at 0.25 seconds on the same markets, weighted by contracts. The range comes from resampling markets, since there are only three days.
+- **Reported alongside, not the reading:** the same place in line turned into an edge with Study 13's whole-year figures for the bot's pattern (last −0.63, first +0.80 cents), and Measurement 10's worst, even and best pretend orders on the same markets.
+
 ## Counting
 - Attempts in the prediction lab start at 1 with Study 1. Every later rule raises the bar: required t-stat = the normal quantile at 1 - 0.01 / attempts.
 - Every run is logged in `predict/JOURNAL.md`. Entries are never edited or deleted.

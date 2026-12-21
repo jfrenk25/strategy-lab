@@ -5,7 +5,7 @@ import argparse, asyncio, datetime as dt, gzip, json, os, time
 from zoneinfo import ZoneInfo
 import websockets
 import kalshi_auth as ka
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "raw"); END = dt.datetime(2026, 12, 25, 0, 16, tzinfo=dt.timezone.utc).timestamp(); Q = 900
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "raw"); END = dt.datetime(2026, 12, 21, 0, 16, tzinfo=dt.timezone.utc).timestamp(); Q = 900
 WS = "wss://external-api-ws.kalshi.com"; PATH = "/trade-api/ws/v2"
 
 def ticker(close_ts):

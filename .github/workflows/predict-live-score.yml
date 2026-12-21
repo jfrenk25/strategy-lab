@@ -1,0 +1,37 @@
+name: predict-live-score
+
+# Measurement 11's one reading. Rules: predict/RULES.md. Read-only key; places nothing.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install websockets cryptography aiohttp
+      - name: Download the recordings and the bot's logs
+        run: |
+          for r in 50261934444 50373904811 50411389840 50445957825 50477251934 50507097594 50550659078 50566885840; do gh run download $r -R "$GITHUB_REPOSITORY" -n "book-$r" -D book/$r; done
+          for r in 50329892263 50389886028 50433488631 50464155975 50494727511 50528524192 50561054466 50590083308; do gh run download $r -R "$GITHUB_REPOSITORY" -n "live-$r" -D logs/$r; done
+          du -sh book logs
+      - run: python predict/live/score11.py book logs
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add predict/live/out && git commit -m "Prediction lab: Measurement 11 reading"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 10; done

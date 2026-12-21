@@ -5,7 +5,7 @@ name: predict-queue-read
 on:
   workflow_dispatch:
   schedule:
-    - cron: "23 3 25 12 *"
+    - cron: "23 3 21 12 *"
 
 permissions:
   contents: write
@@ -18,7 +18,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - run: if [ "$(date -u +%s)" -lt "$(date -u -d '2026-12-25 00:16' +%s)" ]; then echo "Too early. The rules allow one reading, after the week ends."; exit 1; fi
+      - run: if [ "$(date -u +%s)" -lt "$(date -u -d '2026-12-21 00:16' +%s)" ]; then echo "Too early. The rules allow one reading, after the week ends."; exit 1; fi
       - uses: actions/checkout@v4
       - run: if [ -f predict/queue/out/result10.json ]; then echo "Already read once. The rules allow one reading."; exit 1; fi
       - uses: actions/setup-python@v5

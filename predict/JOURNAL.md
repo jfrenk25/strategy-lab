@@ -426,3 +426,8 @@ Append-only. Every rule tested is logged here with its verdict.
 - **Both halves together:** first +0.80 (se 0.18), last -0.63 (se 0.18). At the practice places in line of 0.32, 0.46 and 0.59 that is about -0.17, +0.03 and +0.22 cents. The earlier month-by-month dollar projections used the flattering half only and are withdrawn.
 - **Count:** 98 attempts used.
 - **Live bot, 21:31 UTC:** 21 settled markets, 62 contracts, 45 won, +$0.62. 166 orders, no taker fills. The first session ended on time and the next one started by itself.
+
+### 2026-12-21 · Measurements 10 and 11 to be read (written before either is computed)
+- **Live bot:** stopped itself at 07:37 UTC December 20 when Kalshi stopped answering order reads. No resting order was left. Kalshi's records: 152 settled markets, 447 contracts, 315 won, +$2.44, 964 orders, no taker fills.
+- **Measurement 10's end moved to 00:00 UTC December 21,** as Jeff was told on December 18. That change never reached the repo until now. No counted fill or score has been seen.
+- Jeff asked for Measurement 11's reading now. How it is scored is written in `RULES.md` first.
