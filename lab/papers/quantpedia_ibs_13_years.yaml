@@ -1,0 +1,38 @@
+id: quantpedia_ibs_13_years
+title: "Buy the Panic, Skip the Euphoria: The Internal Bar Strength Effect Thirteen Years Later (2013-2026)"
+authors: "Cyril Dujava (Quantpedia)"
+published: "2026-12-21"      # date of the blog post
+url: "https://quantpedia.com/buy-the-panic-skip-the-euphoria-the-internal-bar-strength-effect-thirteen-years-later-2013-2026/"
+found: "2026-12-22"
+status: cant_test
+market: "Fifteen stock ETFs listed in the US: QQQ, IWM, EWJ, EWH, FXI, EWU, EWG, EWQ, EWP, EWA, EPI, EWD, EWS, EWI, EWY"
+timeframe: "Daily bars; a position lasts one day, from one close to the next"
+data_needed:
+  - "daily open, high, low and close of the fifteen ETFs, adjusted for payouts, from each fund's start to October 2026"
+  - "the high and low of the exchange's own trading day, since the measure is where the close sits inside that day's range"
+testable_here: false
+why_not: "The rule runs on fifteen exchange-traded funds, thirteen of them single-country funds. The lab holds none of them. It holds a round-the-clock Nasdaq 100 contract, whose daily high and low include the overnight hours and so give a different reading than the fund's own trading day."
+missing_data: [etf_daily_prices]
+formulas:
+  - name: "Internal bar strength"
+    definition: "IBS(t) = (C(t) - L(t)) / (H(t) - L(t))"
+    variables: "C, H, L = close, high and low of day t. It runs from 0 (close at the low) to 1 (close at the high). A day with H = L is skipped."
+  - name: "Portfolio weight"
+    definition: "w(i, t) = 1 / N(t) for every fund i that has a valid close on the day before"
+    variables: "N(t) = number of funds with data on day t. A fund with no signal holds cash at 0%, so the book is mostly in cash."
+rules:
+  entry_long: "Long book: buy the fund at the close of a day on which IBS < 0.10."
+  entry_short: "Short book, reported separately: sell the fund short at the close of a day on which IBS > 0.90."
+  exit: "Close the position at the next day's close."
+  holding_period: "One trading day"
+reported_results:
+  sample_period: "Before: each fund's start to 12 May 2013 (the end of the 2013 study it follows up). After: 13 May 2013 to 16 October 2026."
+  markets: "The fifteen ETFs, equal weights, rebalanced daily"
+  headline: "Long book: 18.19% a year, Sharpe 2.24, largest drawdown 11.08% before; 5.05% a year, Sharpe 1.11, largest drawdown 6.28% after. Short book: 14.36% a year, Sharpe 1.97 before; 1.77% a year, Sharpe 0.38, largest drawdown 20.88% after. Holding the funds outright had a Sharpe of 0.54 after."
+  costs_included: "No. The tables are labelled as free of costs, and the conclusion repeats it."
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Read in full through the page reader on 2026-12-22. A follow-up to Pagonidis, 'The IBS Effect: Mean Reversion in Equity ETFs' (2013), using that study's last day as the start of the unseen years. The post's own numbers show the effect shrinking: the long side keeps about a quarter of its yearly gain and half of its Sharpe, and the short side is close to nothing. A second table sweeps a different rule (hold the fund unless IBS is above 0.80 to 0.95; Sharpe 0.66 to 0.82 after) on a basis the post does not explain. Not given: the number of trades, the gain per trade, results per fund, so the gain cannot be set against a daily round trip's cost. Stated reason: a close at the day's low is forced selling that the buyer is paid to absorb overnight; no losing side is named beyond that. On QQQ the post says the long rule earns less than holding the fund. The lab's earlier single-market try on hourly bars (`ibs_reversion`, profit factor 0.83) was a different rule. Not approximated with the lab's index contracts."

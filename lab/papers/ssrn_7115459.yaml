@@ -1,0 +1,37 @@
+id: ssrn_7115459
+title: "Risk-Managed Time-Series Momentum in Crypto Majors: Crash-State De-Risking and Drawdown Control"
+authors: "Joseph Howden, Maksim Aleksandrovich Andreev"
+published: "2026-07-30"      # posted on SSRN; written 14 July 2026, last revised 16 November 2026
+url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7115459"
+found: "2026-12-22"
+status: cant_test
+market: "Seven large coins: BTC, ETH, BNB, XRP, ADA, SOL, DOGE. Long or cash only."
+timeframe: "Lookback of 30 days; the bar size and how often the book is rebalanced are not stated in the abstract (daily is implied)"
+data_needed:
+  - "daily prices of the seven coins over six years"
+testable_here: false
+why_not: "The book holds seven coins and its brake is set off by the drawdown of the whole group. The lab has bitcoin and ether only."
+missing_data: [crypto_basket_prices]
+formulas:
+  - name: "Trend signal"
+    definition: "S(i, t) = 1 if ln(P(i, t) / P(i, t - 30 days)) > 0, else 0"
+    variables: "P(i, t) = price of coin i at time t. S = 1 means hold the coin, S = 0 means hold cash for that coin's share."
+  - name: "Crash brake"
+    definition: "g(t) = 0.5 if M(t) < 0.85 * max of M up to t, else 1"
+    variables: "M(t) = value of the whole coin market (how it is built, and over what window the peak is taken, are not in the abstract). g multiplies the exposure of the whole book."
+rules:
+  entry_long: "Hold a coin while its 30-day log return is positive. Weights are equal among the coins held (stated in the authors' follow-up, ssrn_7718839). When the market is more than 15% under its earlier peak, halve the whole book."
+  entry_short: ""
+  exit: "Move a coin's share to cash when its 30-day log return is zero or negative."
+  holding_period: "Not fixed; follows the signal"
+reported_results:
+  sample_period: "Six years, dates not given in the abstract; the unseen part of the walk-forward is said elsewhere to start in December 2021"
+  markets: "The seven coins"
+  headline: "Unseen years, after 25 basis points of costs, 30-day lookback: Sharpe 1.41 against 0.70 for holding the coins, largest drawdown 44.6% against 84.4%. Whole six years with the brake: Sharpe about 1.53, drawdown cut from about 45% to about 28%. A version with no look-ahead: Sharpe 1.46, largest drawdown 29%."
+  costs_included: "Yes: 25 basis points in the walk-forward, 50 basis points a side in the whole-sample test"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Written from the SSRN abstract page (page reader, 2026-12-22); the full text was not opened, so the market measure M, the peak window and the rebalance time are left empty. The authors' own cautions: they call it drawdown control and claim no market-neutral gain; the seven coins were picked as survivors; the 30-day lookback is a sharp, fragile setting; sizing add-ons added nothing. Their follow-up (ssrn_7718839, read the same day, no new rule) reports a walk-forward Sharpe of 0.335 at full size from December 2021 against 1.52 on the whole sample, six pre-registered variants that all lost, and a forward paper portfolio retired in August 2026 before a verdict. No losing side is named. Apart from the missing coins, this is a long-or-cash trend rule, the class that failed twice in the lab's position mode (`ts_momentum`, `valeyre_ema_trend`). Not approximated with bitcoin and ether alone."

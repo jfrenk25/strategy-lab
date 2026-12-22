@@ -2021,5 +2021,51 @@
   ],
   "timed": false,
   "universe": "fifteen"
+ },
+ {
+  "name": "alexander_three_bar_close",
+  "hash": "70c6b21e3c2c",
+  "added": "2026-12-22",
+  "source": "Colin Alexander, \"Timing Techniques for Commodity Futures Markets\", chapter 4, rule 1 (Three-Bar Close), as set out at https://sacredtraders.com/price-rules-by-colin-alexander/",
+  "summary": "+1 at the first top-quarter close that follows n or more closes in a row in the upper half of their bars; -1 at the first bottom-quarter close after n or more in the lower half.",
+  "variants": [
+   {
+    "n": 3
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
+ },
+ {
+  "name": "fvg_inversion",
+  "hash": "6c2256bde6b7",
+  "added": "2026-12-22",
+  "source": "ICT Trading Concepts, \"IFVG (Inversion Fair Value Gap): A Broken FVG Read in Reverse\", https://ictradingconcepts.com/ict/ifvg/ (2026); LuxAlgo library, \"Inversion FVG\", https://www.luxalgo.com/library/concept/inversion-fvg/",
+  "summary": "-1 when a bar closes below the far edge of a rising three-bar gap formed within the last max_age bars; +1 when it closes above the far edge of a falling one.",
+  "variants": [
+   {
+    "max_age": 24
+   },
+   {
+    "max_age": 120
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
+ },
+ {
+  "name": "lindahl_formation",
+  "hash": "45c145f014c6",
+  "added": "2026-12-22",
+  "source": "Colin Alexander, \"Timing Techniques for Commodity Futures Markets\", chapter 4, rule 5 (Lindahl buy and sell), as set out at https://sacredtraders.com/price-rules-by-colin-alexander/",
+  "summary": "+1 when, within nine bars of a low, a bar has topped the low bar's high, the previous bar undercut the bar before it, and this bar tops the previous bar's high and closes above its close and its own open; -1 for the mirror image within eight bars of a high.",
+  "variants": [
+   {
+    "buy_bars": 9,
+    "sell_bars": 8
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
  }
 ]
