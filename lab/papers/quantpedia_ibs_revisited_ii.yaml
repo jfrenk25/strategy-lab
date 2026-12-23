@@ -1,0 +1,42 @@
+id: quantpedia_ibs_revisited_ii
+title: "The Internal Bar Strength Effect Revisited II: Calendar and Trend Robustness of the IBS After 2013"
+authors: "Cyril Dujava (Quantpedia)"
+published: "2026-12-22"      # date of the blog post
+url: "https://quantpedia.com/the-internal-bar-strength-effect-revisited-ii-calendar-and-trend-robustness-of-the-ibs-after-2013/"
+found: "2026-12-23"
+status: cant_test
+market: "Sixteen stock ETFs listed in the US: QQQ, SPY, IWM, EWJ, EWH, FXI, EWU, EWG, EWQ, EWP, EWA, EPI, EWD, EWS, EWI, EWY"
+timeframe: "Daily bars; a position lasts one day, from one close to the next"
+data_needed:
+  - "daily open, high, low and close of the sixteen ETFs, adjusted for payouts, January 1993 to October 2026"
+  - "the high and low of the exchange's own trading day for each fund"
+  - "SPY daily closes for a 200-day average"
+testable_here: false
+why_not: "The rule runs on sixteen exchange-traded funds, thirteen of them single-country funds, and on SPY's 200-day average. The lab holds none of them. Its round-the-clock index contracts have a daily high and low that include the overnight hours, which is a different reading than a fund's own trading day."
+missing_data: [etf_daily_prices]
+formulas:
+  - name: "Internal bar strength"
+    definition: "IBS(t) = (C(t) - L(t)) / (H(t) - L(t))"
+    variables: "C, H, L = close, high and low of day t. 0 means a close at the low, 1 a close at the high."
+  - name: "Trend state"
+    definition: "up(t) = 1 if SPY close(t) > average of the last 200 SPY closes, else 0"
+    variables: "Read at the close of day t and applied to the position held over day t+1. The first 200 days are spent in cash."
+  - name: "Portfolio weight"
+    definition: "w(i, t) = 1 / N(t) for each fund i that has started trading"
+    variables: "N(t) = number of funds with data on day t. A fund with no signal sits in cash at 0%."
+rules:
+  entry_long: "Long book: buy a fund at the close of a day on which its IBS < 0.10. Filtered version: only if SPY closed above its 200-day average that day (a second version takes only days below it)."
+  entry_short: "Short book, reported separately: sell a fund short at the close of a day on which its IBS > 0.90, with the same two filtered versions."
+  exit: "Close the position at the next day's close."
+  holding_period: "One trading day"
+reported_results:
+  sample_period: "29 January 1993 to 27 October 2026. Before: to 10 May 2013 (5,107 days). After: 13 May 2013 to 27 October 2026 (3,386 days)."
+  markets: "The sixteen ETFs, equal weights"
+  headline: "Long book after 2013: no filter 5.00% a year, Sharpe 1.09, drawdown 6.28%; SPY above its average 3.86%, Sharpe 1.17, drawdown 5.39% (in the market 85% of days); below it 1.10%, Sharpe 0.36. Before 2013 the three were Sharpe 2.03, 2.18 and 1.04. Short book after 2013: Sharpe 0.35, 0.27 and 0.21, drawdown up to 20.53%."
+  costs_included: "No. The post calls its results frictionless."
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Read in full through the page reader on 2026-12-23 (a stored copy of 22 December). Second part of the post written up as `quantpedia_ibs_13_years`; the base rule is Pagonidis (2013), unchanged. New here: the SPY 200-day filter, and gain-per-day tables by weekday and by day around the turn of the month. The filter barely moves the long book's Sharpe after 2013 (1.09 to 1.17) and mostly cuts time in the market. The weekday and turn-of-month tables give no rule: the author calls the weekday result a mild tilt, 18 of 21 turn-of-month slots pay less after 2013, and the short book loses every significant cell. The post contradicts itself in two places: the long book's Sharpe after 2013 is 1.09 in the table and 1.11 in the text, and 6 of 26 cells survive in the summary against 8 of 26 in the conclusion. Not given: trades, gain per trade, results per fund, so the gain cannot be set against a daily round trip's cost. Not approximated with the lab's index contracts; the lab's own close-location try on hourly bars (`ibs_reversion`) failed."

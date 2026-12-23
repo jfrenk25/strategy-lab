@@ -2067,5 +2067,21 @@
   ],
   "timed": false,
   "universe": "fifteen"
+ },
+ {
+  "name": "rbreaker_reversal",
+  "hash": "a138c1614e20",
+  "added": "2026-12-23",
+  "source": "\"R-Breaker Strategy\", alltick.io blog, https://alltick.io/blog/r-breaker-strategy (no author credited; common parameter set 0.35, 1.07, 0.07)",
+  "summary": "-1 when, after the session's high has reached yesterday's high plus a x (close - low), a bar closes back below (k/2)(H+L) - cL; +1 for the mirror image below yesterday's low.",
+  "variants": [
+   {
+    "a": 0.35,
+    "k": 1.07,
+    "c": 0.07
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
  }
 ]

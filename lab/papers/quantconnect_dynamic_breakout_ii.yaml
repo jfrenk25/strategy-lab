@@ -1,0 +1,40 @@
+id: quantconnect_dynamic_breakout_ii
+title: "The Dynamic Breakout II Strategy"
+authors: "QuantConnect strategy library (no author named), after G. Pruitt and J. Hill, 'Building Winning Trading Systems' (2012 edition, p. 126)"
+published: "2018-01-01"      # the page shows no date; its test ends in 2016 and the year here is a placeholder, see notes
+url: "https://www.quantconnect.com/tutorials/strategy-library/the-dynamic-breakout-ii-strategy"
+found: "2026-12-23"
+status: extracted
+market: "EURUSD and GBPUSD (the page says the method is also used on futures and stocks)"
+timeframe: "Daily bars; a position is held until the close crosses a moving average"
+data_needed:
+  - "daily high, low and close of EURUSD and GBPUSD, 2010 to 2016"
+testable_here: true
+why_not: ""
+missing_data: []
+formulas:
+  - name: "Lookback N"
+    definition: "N(t) = round( N(t-1) * (1 + (sd(t) - sd(t-1)) / sd(t)) ), starting at N = 20"
+    variables: "sd(t) = standard deviation of closing prices up to day t. The text says over the past 30 days; the code shown uses the last N closes. The text says N is held between 20 and 60; the code shown has no such limit."
+  - name: "Bollinger bands"
+    definition: "upper = MA_N(close) + 2 * sd_N(close); lower = MA_N(close) - 2 * sd_N(close)"
+    variables: "MA_N = moving average of the last N closes (the text says a moving average, the code uses an exponential one); sd_N = their standard deviation."
+  - name: "Exit average"
+    definition: "SMA_N = plain average of the last N closes"
+    variables: ""
+rules:
+  entry_long: "Yesterday's close is above the upper band and today's price is above the highest high of the last N days."
+  entry_short: "Yesterday's close is below the lower band and today's price is below the lowest low of the last N days."
+  exit: "Close a long when the price is below SMA_N; close a short when it is above."
+  holding_period: "Not fixed"
+reported_results:
+  sample_period: "About 2010 to 2016"
+  markets: "EURUSD and GBPUSD, each on its own"
+  headline: "EURUSD: 2.3% a year, Sharpe 0.31, largest drawdown about 14%, profitable 2010 to 2014 only. GBPUSD: a negative yearly return, drawdown about 19%."
+  costs_included: "Not stated"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: pending
+may_stop_working: ""
+notes: "Found on 2026-12-23 during the trigger search and read through the page reader (a stored copy of that day). The lab holds both pairs and can build daily bars, so the data is not what stops a test. It is not coded for three reasons. (1) It is a trend-following breakout held until an average is crossed, which only position mode could hold, and trend following in position mode has failed twice here (`ts_momentum`, `valeyre_ema_trend`); the lab's notes say not to test a third. (2) The page does not state one rule: text and code disagree on the volatility window (30 days against N), on the 20-to-60 limit and on the kind of average in the bands, so any coding would pick a reading. (3) The page's own result is a Sharpe of 0.31 on one pair and a loss on the other, against the 0.8 the lab asks for. The page shows no posting date: `published` is a placeholder and must be checked before any before-and-after split. Pruitt's original system (Futures Magazine, 1996) and the book were not opened. Not made a trigger either: it is the built-in breakout with a moving window plus the registered `ql_bollinger` condition."

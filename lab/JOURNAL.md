@@ -4430,3 +4430,27 @@ Attempt counter starts at 96.
 - Passed the screen: 0. Confirmed on unseen years: 0. Candidates: 0.
 - Totals under version 4: 31360 of 31360 catalogue ideas screened, 397 survivors (552 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
 - Every screened idea is in `lab/screen/log.csv`.
+
+### 2026-12-23 · screen survivor 553 · `rbreaker_reversal_a0.35_c0.07_k1.07.fade.high_vol.london.stop2_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 1d578187cb). No stated reason.
+- Screen years: 162 trades, profit factor 1.36, t-stat 1.80
+- Confirm years: 125 trades, profit factor 1.01, +1.3R, t-stat 0.07 (needed 3.74); markets 7 of 15; double-cost profit factor 0.94; beats 71% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.74 (bar for survivor 553)
+
+### 2026-12-23 · screen survivor 554 · `rbreaker_reversal_a0.35_c0.07_k1.07.fade.high_vol.london.stop3_rr1.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id c224671938). No stated reason.
+- Screen years: 162 trades, profit factor 1.41, t-stat 2.18
+- Confirm years: 125 trades, profit factor 0.82, -14.4R, t-stat -1.06 (needed 3.74); markets 6 of 15; double-cost profit factor 0.78; beats 28% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.74 (bar for survivor 554)
+
+### 2026-12-23 · screen survivor 555 · `rbreaker_reversal_a0.35_c0.07_k1.07.fade.high_vol.london.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id f6c38c0b16). No stated reason.
+- Screen years: 162 trades, profit factor 1.41, t-stat 1.99
+- Confirm years: 124 trades, profit factor 0.82, -17.7R, t-stat -1.04 (needed 3.75); markets 7 of 15; double-cost profit factor 0.78; beats 28% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.75 (bar for survivor 555)
+
+### 2026-12-23 · screen batch · 160 ideas
+- New triggers registered: rbreaker_reversal.
+- Passed the screen: 3. Confirmed on unseen years: 0. Candidates: 0.
+- Totals under version 4: 31520 of 31520 catalogue ideas screened, 400 survivors (555 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
+- Every screened idea is in `lab/screen/log.csv`.
