@@ -1,0 +1,38 @@
+id: ssrn_6759282
+title: "Information-Geometric Phase Transitions in Currency Markets: Curvature-Driven Detection and Early Warning of Carry Trade Crashes in USD/JPY"
+authors: "Arham Shah, Isha Solanki"
+published: "2026-05-16"      # posted on SSRN; written 15 April 2026
+url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6759282"
+found: "2026-12-24"
+status: cant_test
+market: "USDJPY"
+timeframe: "Daily data; how often the position is reviewed is not stated in the abstract"
+data_needed:
+  - "daily USDJPY prices from 2010"
+  - "eight daily macro and market series that feed the curvature signal (the abstract does not list them)"
+testable_here: false
+why_not: "Both signals are built from eight macro and market series next to the exchange rate. The lab has price bars only, and only from April 2021."
+missing_data: [macro_series, daily_history_before_2021]
+formulas:
+  - name: "Curvature signal K(t)"
+    definition: "A curvature measure taken from a rolling principal-component analysis of eight macro-financial variables"
+    variables: "The eight variables, the rolling window and the curvature formula are not in the abstract."
+  - name: "Composite index GXCI-JPY"
+    definition: "A composite stress index for the yen built alongside K(t)"
+    variables: "Its parts and weights are not in the abstract."
+rules:
+  entry_long: "Hold USDJPY long while K(t) > -1.5 and GXCI-JPY < 1.0."
+  entry_short: "Otherwise flat or short; the abstract does not say which applies when."
+  exit: "Leave the long when either condition fails."
+  holding_period: "Not fixed; follows the two signals"
+reported_results:
+  sample_period: "Daily data January 2010 to November 2025; strategy returns 2011 to November 2025"
+  markets: "USDJPY"
+  headline: "Cumulative return 1,920%, Sharpe 2.34, Calmar 19.8; said to beat carry, value and momentum benchmarks"
+  costs_included: "Not stated in the abstract"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Written from the SSRN abstract page (page reader, 2026-12-24); the full text was not opened, so the inputs, the window and the flat-or-short choice are left empty. Cautions: the abstract mentions no unseen period, no costs and no t-stat, and the two thresholds (-1.5 and 1.0) read as fitted to the same 2011 to 2025 years the return is measured on. A Sharpe above 2 on one currency pair from a daily macro signal is far outside what published currency rules show; treat it as an in-sample figure. USDJPY rose for most of 2012 to 2024, so a mostly-long rule starts with the drift on its side. No losing side is named. Not approximated with a price-only stand-in."

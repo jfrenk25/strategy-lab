@@ -1,0 +1,37 @@
+id: ssrn_6703978
+title: "Reversal in Cryptocurrency Returns"
+authors: "Patrick Kiefer, Michael Nowotny"
+published: "2026-05-03"      # posted on SSRN; last revised 1 June 2026
+url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6703978"
+found: "2026-12-24"
+status: cant_test
+market: "Binance spot pairs quoted in USDT, in seven universes of coins; long losers and short winners"
+timeframe: "Formation windows of 8 to 10 weeks; the bar size, holding period and rebalance day are not stated in the abstract"
+data_needed:
+  - "prices of a wide set of Binance coins, 2021 to 2026, with delisted coins kept"
+testable_here: false
+why_not: "The rule ranks many coins against each other. The lab has bitcoin and ether only."
+missing_data: [crypto_basket_prices]
+formulas:
+  - name: "Formation return"
+    definition: "R(i, t) = P(i, t) / P(i, t - J) - 1, with J between 8 and 10 weeks"
+    variables: "P(i, t) = price of coin i at time t. Coins are sorted on R; the cut-offs for 'loser' and 'winner' are not in the abstract."
+  - name: "Volatility condition"
+    definition: "The contrarian book is held (or judged) in periods that follow high past volatility"
+    variables: "How volatility is measured and the level that counts as high are not in the abstract."
+rules:
+  entry_long: "Buy the coins with the lowest return over the last 8 to 10 weeks."
+  entry_short: "Sell short the coins with the highest return over the same window."
+  exit: "Positions are held in overlapping portfolios in the manner of Jegadeesh and Titman; the holding length is not in the abstract."
+  holding_period: "Not stated in the abstract"
+reported_results:
+  sample_period: "2021 to 2026"
+  markets: "Binance USDT spot pairs, seven universes"
+  headline: "Sharpe 1.19 to 1.35 after high-volatility periods (t up to 3.31); 1.38 (t 3.44) without the largest coins; a block bootstrap puts 95% of Sharpe values above 0.67"
+  costs_included: "Not stated in the abstract"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Written from the SSRN abstract page (page reader, 2026-12-24); the full text was not opened, so the cut-offs, the holding length and the volatility measure are left empty. Cautions: the short side needs coins that can be borrowed or perpetuals with funding costs, and the abstract says nothing on costs; the best figure leaves out the largest coins, which are the cheapest to trade; five years is a short sample for an 8 to 10 week sort. An older paper on 2,000 coins (ssrn_3913263, 2014 to 2020, logged the same day) finds the same turn from momentum to reversal past one month. The authors' reason (high volatility conditioning) points to overreaction; no losing side is named in the abstract. Not approximated with bitcoin and ether alone."

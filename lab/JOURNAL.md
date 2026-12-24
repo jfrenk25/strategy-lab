@@ -4454,3 +4454,9 @@ Attempt counter starts at 96.
 - Passed the screen: 3. Confirmed on unseen years: 0. Candidates: 0.
 - Totals under version 4: 31520 of 31520 catalogue ideas screened, 400 survivors (555 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
 - Every screened idea is in `lab/screen/log.csv`.
+
+### 2026-12-24 · screen batch · 160 ideas
+- New triggers registered: sushi_roll.
+- Passed the screen: 0. Confirmed on unseen years: 0. Candidates: 0.
+- Totals under version 4: 31680 of 31680 catalogue ideas screened, 400 survivors (555 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
+- Every screened idea is in `lab/screen/log.csv`.

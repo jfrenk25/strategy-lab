@@ -2083,5 +2083,20 @@
   ],
   "timed": false,
   "universe": "fifteen"
+ },
+ {
+  "name": "sushi_roll",
+  "hash": "3bac9202209c",
+  "added": "2026-12-24",
+  "source": "Mark Fisher, \"The Logical Trader\" (2002), sushi roll reversal, as set out at angelone.in/knowledge-center/online-share-trading/sushi-roll-reversal-pattern; also Billy Williams, technical.traders.com/tradersonline/display.asp?art=6783",
+  "summary": "+1 when the last five bars make a higher high and a lower low than the five before them and this bar closes in the top quarter of their range, -1 when it closes in the bottom quarter; first bar only.",
+  "variants": [
+   {
+    "n": 5,
+    "edge": 0.25
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
  }
 ]
