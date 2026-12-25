@@ -1,0 +1,35 @@
+id: ssrn_7290621
+title: "Out-of-Sample Evaluation of an Intraday Momentum Strategy for the S&P 500 ETF (SPY)"
+authors: "Sheimy Paz"
+published: "2026-08-19"      # posted on SSRN; written 2 June 2026
+url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7290621"
+found: "2026-12-25"
+status: cant_test
+market: "SPY, the S&P 500 fund, in regular US trading hours"
+timeframe: "1-minute bars; the rule it re-tests decides every 30 minutes and holds nothing overnight"
+data_needed:
+  - "1-minute prices and volume of SPY in regular hours (the paper uses IQFeed)"
+  - "the 09:30 open and the 16:00 close of every day"
+testable_here: false
+why_not: "It re-runs the noise-band rule of ssrn_4824172, which checks price every half hour against a band and a volume-weighted average price built from 1-minute cash-session bars. The lab holds 1-hour bars of an index contract."
+missing_data: ["intraday_bars_under_1h", "vwap", "session_open_close"]
+formulas:
+  - name: "Noise band (from the original paper, see ssrn_4824172; not restated in this abstract)"
+    definition: "UB = max(Open(t), Close(t-1)) * (1 + sigma); LB = min(Open(t), Close(t-1)) * (1 - sigma); sigma(t, HH:MM) = average over the last 14 days of | Close(d, HH:MM) / Open(d, 09:30) - 1 |"
+    variables: "t is today; HH:MM is a time of day; Open is the 09:30 price; Close(t-1) is yesterday's 16:00 price. Taken from the lab's file on the original paper, since this abstract only points to it."
+rules:
+  entry_long: "As in the original: at a half-hour mark, long if price is above the upper band."
+  entry_short: "As in the original: at a half-hour mark, short if price is below the lower band."
+  exit: "As in the original: a trailing stop at the band or the day's VWAP, a reverse on the opposite band, and everything closed at 16:00. This abstract does not restate it."
+  holding_period: "Minutes to hours, inside one session"
+reported_results:
+  sample_period: "Replication 2015 to 2024; new data May 2024 to March 2026"
+  markets: "SPY"
+  headline: "Replication Sharpe 1.34 (the original reports 19.6% a year and Sharpe 1.33 for 2007 to 2024). On the new data: 9.4% in total against 29.5% for holding SPY, Sharpe 0.39; the author calls the fall statistically significant."
+  costs_included: "Not stated in the abstract"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Written from the SSRN abstract page (page reader, 2026-12-25); the full text was not opened, so the exact settings used, the costs and the test behind 'significant' are unknown. Why it matters here: STATE.md records that no independent re-test of ssrn_4824172 could be read when Jeff asked about downloading S&P 1-minute bars for it. This is one, and it says the rule earned about a third of the index's gain, at a Sharpe of 0.39, in the 23 months after the original sample. That fits the lab's own results on its cousins (noise_band_break, the opening-range studies) and supports the standing advice not to buy data for it. The author's suggested causes are changes in market structure and the growth of same-day options; no losing side is named. One student paper with one author and 23 months of new data: weak evidence, but it points the same way as everything else."

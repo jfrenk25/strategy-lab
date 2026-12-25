@@ -1,0 +1,35 @@
+id: ssrn_7669918
+title: "The flow, not the headline: point-in-time LLM sentiment and the cross-section of cryptocurrency returns"
+authors: "Aleksandr Senkevich"
+published: "2026-11-03"      # posted on SSRN; written 25 October 2026, revised 17 December 2026
+url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7669918"
+found: "2026-12-25"
+status: cant_test
+market: "A cross-section of cryptocurrencies, traded through perpetual futures"
+timeframe: "Daily; a coin is held until its signal leaves its group"
+data_needed:
+  - "time-stamped crypto news headlines (211,663 of them, October 2024 to October 2026) scored by a language model within minutes of publication"
+  - "daily returns, volume and volatility for many coins"
+testable_here: false
+why_not: "The signal is built from scored news headlines and ranks many coins against each other. The lab has price bars for bitcoin and ether only, and no news."
+missing_data: ["news", "crypto_basket_prices"]
+formulas:
+  - name: "Daily sentiment index"
+    definition: "S(i, d) = standardised sum over the day of the model's scores for headlines about coin i"
+    variables: "i is a coin, d a day. Each score is fixed when the headline appears and never revised. How the scores are summed and standardised is not in the abstract."
+rules:
+  entry_long: "Each day sort coins on S; buy the top group (thirds in the headline result, fifths in another)."
+  entry_short: "Sell short the bottom group."
+  exit: "Close a coin when its signal leaves its group."
+  holding_period: "Not fixed; one day or more"
+reported_results:
+  sample_period: "October 2024 to October 2026"
+  markets: "Cryptocurrencies (the number of coins is not in the abstract)"
+  headline: "Top third beats bottom third by 21.0 basis points the next day (t 2.39) and 36.1 over two days; the long-short book earns 21.0 basis points a day before costs, Sharpe 2.21"
+  costs_included: "No. The author gives a break-even of 14.5 basis points per side on perpetual futures and a capacity of about 0.5 million USD."
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Written from the SSRN abstract page (page reader, 2026-12-25); the full text was not opened, so the entry time, the coin list and the index formula are left empty. Cautions from the abstract itself: the result shown is the best of 84 ways of building the signal (the author reports a deflated Sharpe for that reason), the t-stat of 2.39 is far under this lab's bar, the sample is two years, and the capacity is tiny. The author works at a firm (katelabs). No reason or losing side is given in the abstract beyond slow reaction to news. Not approximated with bitcoin and ether alone."

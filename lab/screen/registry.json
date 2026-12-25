@@ -2098,5 +2098,38 @@
   ],
   "timed": false,
   "universe": "fifteen"
+ },
+ {
+  "name": "davey_inout_momentum",
+  "hash": "4b3e5e0f93a6",
+  "added": "2026-12-25",
+  "source": "K. Davey, \"15 BEST Price Action Trading Patterns\", patterns 12 and 13, https://kjtradingsystems.com/15-algo-trading-price-patterns.html",
+  "summary": "An inside bar followed by an outside bar (outside_last=1), or an outside bar followed by an inside bar (outside_last=0): +1 if the close is above the close mom bars ago, -1 if below.",
+  "variants": [
+   {
+    "outside_last": 1,
+    "mom": 1
+   },
+   {
+    "outside_last": 0,
+    "mom": 1
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
+ },
+ {
+  "name": "harris_3lr",
+  "hash": "3438f934af1e",
+  "added": "2026-12-25",
+  "source": "P. Pezzutti, \"Short-Term Pattern: 3L-R\" (after M. Harris, Stock Trading Techniques Based on Price Patterns, 2001), Traders.com Advantage, 9 November 2005, http://technical.traders.com/tradersonline/display.asp?art=2739",
+  "summary": "+1 when the lows of the two bars before fell in a row and this bar's high is above the high of three bars back; -1 when the highs of the two bars before rose in a row and this bar's low is below the low of three bars back.",
+  "variants": [
+   {
+    "back": 3
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
  }
 ]

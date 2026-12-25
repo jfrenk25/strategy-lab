@@ -4460,3 +4460,27 @@ Attempt counter starts at 96.
 - Passed the screen: 0. Confirmed on unseen years: 0. Candidates: 0.
 - Totals under version 4: 31680 of 31680 catalogue ideas screened, 400 survivors (555 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
 - Every screened idea is in `lab/screen/log.csv`.
+
+### 2026-12-25 · screen survivor 556 · `davey_inout_momentum_mom1_outside_last1.fade.with_trend.ny.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id aa87e43aae). No stated reason.
+- Screen years: 748 trades, profit factor 1.14, t-stat 1.67
+- Confirm years: 518 trades, profit factor 0.88, -49.1R, t-stat -1.36 (needed 3.75); markets 6 of 15; double-cost profit factor 0.83; beats 10% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.75 (bar for survivor 556)
+
+### 2026-12-25 · screen survivor 557 · `davey_inout_momentum_mom1_outside_last1.fade.high_vol.asia.stop2_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id a7cd02c352). No stated reason.
+- Screen years: 984 trades, profit factor 1.14, t-stat 1.87
+- Confirm years: 607 trades, profit factor 1.02, +8.2R, t-stat 0.21 (needed 3.75); markets 7 of 15; double-cost profit factor 0.95; beats 87% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.75 (bar for survivor 557)
+
+### 2026-12-25 · screen survivor 558 · `davey_inout_momentum_mom1_outside_last1.fade.high_vol.asia.stop2_rr1.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 6638297aea). No stated reason.
+- Screen years: 1000 trades, profit factor 1.13, t-stat 1.89
+- Confirm years: 617 trades, profit factor 0.98, -9.4R, t-stat -0.30 (needed 3.75); markets 6 of 15; double-cost profit factor 0.90; beats 87% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.75 (bar for survivor 558)
+
+### 2026-12-25 · screen batch · 480 ideas
+- New triggers registered: davey_inout_momentum, harris_3lr.
+- Passed the screen: 3. Confirmed on unseen years: 0. Candidates: 0.
+- Totals under version 4: 32160 of 32160 catalogue ideas screened, 403 survivors (558 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
+- Every screened idea is in `lab/screen/log.csv`.
