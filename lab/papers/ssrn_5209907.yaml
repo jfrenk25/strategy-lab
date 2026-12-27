@@ -1,0 +1,35 @@
+id: ssrn_5209907
+title: "Catching Crypto Trends; A Tactical Approach for Bitcoin and Altcoins"
+authors: "Carlo Zarattini, Alberto Pagani, Andrea Barbon"
+published: "2025-05-06"      # posted on SSRN; written 8 April 2025
+url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5209907"
+found: "2026-12-27"
+status: cant_test
+market: "The 20 most liquid cryptocurrencies at each date, from every coin traded since 2015"
+timeframe: "Not stated in the abstract (Donchian channels of several lengths; a trend rule held for days to weeks)"
+data_needed:
+  - "prices and traded volume of every cryptocurrency since 2015, including coins that later died"
+  - "a liquidity ranking at each date to pick the top 20"
+testable_here: false
+why_not: "The rule is a rotating portfolio of the 20 most liquid coins from a survivorship-free set. The lab holds two coins, from April 2021."
+missing_data: ["many_crypto_prices", "delisted_coins", "longer_history"]
+formulas:
+  - name: "Donchian channel"
+    definition: "Upper(n) = highest high of the last n bars; Lower(n) = lowest low of the last n bars"
+    variables: "n is the lookback. The abstract says several lookbacks are combined into one signal and does not list them."
+rules:
+  entry_long: "Long a coin when the combined Donchian trend signal is up; size from the coin's volatility. Lookbacks and the combining rule are not in the abstract."
+  entry_short: ""
+  exit: "Not in the abstract."
+  holding_period: ""
+reported_results:
+  sample_period: "From 2015; end date not in the abstract"
+  markets: "Top 20 coins by liquidity, rebalanced"
+  headline: "Sharpe above 1.5 and 10.8% a year of alpha against Bitcoin, after fees"
+  costs_included: "Yes, fees; the rate is not in the abstract"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Written from the SSRN abstract page (page reader, 2026-12-27); the PDF link returned the abstract page again, so the lookbacks, exits, sizing formula and cost rate are unknown. An old paper (2025) that a search for new SSRN work returned. Even with the settings it could not be run here: on BTC and ETH alone it would be a trend rule on two markets that move together, and trend following in position mode has failed twice in this lab with the note not to test a third (ts_momentum, valeyre_ema_trend). The built-in breakout trigger is the same Donchian event on single markets and confirmed nothing. No losing side is named in the abstract."

@@ -1,0 +1,40 @@
+id: ssrn_7778440
+title: "Invested All Day, Trading All Morning Combining QQQ buy-and-Hold with Intraday TQQQ Opening-range Trading"
+authors: "Andrew Aziz, Carlo Zarattini"
+published: "2026-12-12"      # posted on SSRN; written 2 December 2026
+url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7778440"
+found: "2026-12-27"
+status: cant_test
+market: "QQQ (the Nasdaq 100 fund), held every day, and TQQQ (its three-times leveraged fund), day-traded"
+timeframe: "5-minute bars; one day trade a day at most, closed the same day; QQQ held throughout"
+data_needed:
+  - "5-minute prices and volume of TQQQ in regular US hours"
+  - "the session's volume-weighted average price (VWAP)"
+  - "the opening 5-minute volume of each of the last 20 days"
+  - "daily prices of QQQ"
+testable_here: false
+why_not: "The signal is the first 5-minute candle of the cash session in a leveraged fund, filtered on real opening volume and VWAP. The lab holds 1-hour bars of an index contract with no usable volume."
+missing_data: ["intraday_bars_under_1h", "vwap", "exchange_volume", "leveraged_etf_prices"]
+formulas:
+  - name: "Simple version (direction of the first candle)"
+    definition: "side = +1 if Close(09:35) > Open(09:30), -1 if Close(09:35) < Open(09:30)"
+    variables: "Open(09:30) and Close(09:35) are the open and close of the first 5-minute TQQQ candle of the day."
+  - name: "Selective version (three filters on the same candle)"
+    definition: "trade only if V1 > mean(V1 over the last 20 days) AND (side = +1 and price > VWAP, or side = -1 and price < VWAP) AND |Close - Open| >= 0.5 * (High - Low)"
+    variables: "V1 is the volume of the first 5-minute candle; VWAP is the session's volume-weighted average price; Open, High, Low, Close are those of the first candle."
+rules:
+  entry_long: "First 5-minute candle closes above its open: buy TQQQ (the abstract does not give the entry price; the authors' 2023 rule, which it says it follows, buys at the next candle's open)."
+  entry_short: "First 5-minute candle closes below its open: sell TQQQ short."
+  exit: "Not in the abstract beyond the day's result being moved into QQQ at the close. A stop is mentioned (results are in R, and the random test keeps 'stops') but its size is not given."
+  holding_period: "Inside one session"
+reported_results:
+  sample_period: "January 2016 to November 2026"
+  markets: "QQQ and TQQQ"
+  headline: "Simple: 25,000 USD becomes 1,800,014 against 168,906 for QQQ alone; 2,701 trades, 24% winners, 0.12R a trade; 612,115 with one cent of slippage a side. Selective: 547 trades, 36% winners, 0.48R a trade, 1,464,606, Sharpe 1.44, largest drawdown 29.4% (QQQ 35.1%); 1,279,958 with the same slippage. Real direction beats 996 of 1,000 coin-flip runs (1,000 of 1,000 selective)."
+  costs_included: "Commissions (233,615 USD in the simple version); slippage of one cent a side shown separately"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Written from the SSRN abstract page (page reader, stored copy of 2026-12-27); the full text was not opened, so stop size, target, leverage and position sizing are unknown. Cautions: one cent of slippage a side cuts the simple version's end value by two thirds, so the result leans on fills; the three filters were chosen on the same eleven years; most of the end value comes from holding QQQ with day-trade gains compounded into it (the abstract puts the portfolio's beta near 1). The same authors' 2023 opening-range paper is the family the lab's intraday studies 1 to 4 tested on index bars and rejected, and an independent re-test of their band rule (ssrn_7290621) found it fading after its sample. No losing side is named."

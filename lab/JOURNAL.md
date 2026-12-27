@@ -4484,3 +4484,33 @@ Attempt counter starts at 96.
 - Passed the screen: 3. Confirmed on unseen years: 0. Candidates: 0.
 - Totals under version 4: 32160 of 32160 catalogue ideas screened, 403 survivors (558 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
 - Every screened idea is in `lab/screen/log.csv`.
+
+### 2026-12-27 · screen survivor 559 · `cooper_boomer_ext_n60_wait3.follow.high_vol.any.stop2_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 9b5419b837). No stated reason.
+- Screen years: 563 trades, profit factor 1.18, t-stat 1.76
+- Confirm years: 409 trades, profit factor 1.00, -0.9R, t-stat -0.03 (needed 3.75); markets 9 of 15; double-cost profit factor 0.93; beats 78% of random entries
+- Failed: profit factor >= 1.15; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.75 (bar for survivor 559)
+
+### 2026-12-27 · screen survivor 560 · `cooper_boomer_ext_n60_wait3.follow.high_vol.ny.stop2_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 02b5b2a8d4). No stated reason.
+- Screen years: 243 trades, profit factor 1.31, t-stat 1.91
+- Confirm years: 164 trades, profit factor 0.96, -4.8R, t-stat -0.23 (needed 3.75); markets 6 of 15; double-cost profit factor 0.90; beats 61% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.75 (bar for survivor 560)
+
+### 2026-12-27 · screen survivor 561 · `cooper_boomer_ext_n60_wait3.follow.high_vol.any.stop3_rr1.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 771bf7382e). No stated reason.
+- Screen years: 555 trades, profit factor 1.16, t-stat 1.68
+- Confirm years: 406 trades, profit factor 1.14, +33.7R, t-stat 1.33 (needed 3.75); markets 9 of 15; double-cost profit factor 1.08; beats 99% of random entries
+- Failed: profit factor >= 1.15; t-stat >= 3.75 (bar for survivor 561)
+
+### 2026-12-27 · screen survivor 562 · `cooper_boomer_ext_n60_wait3.follow.high_vol.ny.stop3_rr1.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id dc6847838b). No stated reason.
+- Screen years: 240 trades, profit factor 1.29, t-stat 1.95
+- Confirm years: 162 trades, profit factor 1.02, +2.2R, t-stat 0.14 (needed 3.75); markets 8 of 15; double-cost profit factor 0.97; beats 72% of random entries
+- Failed: profit factor >= 1.15; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.75 (bar for survivor 562)
+
+### 2026-12-27 · screen batch · 160 ideas
+- New triggers registered: cooper_boomer_ext.
+- Passed the screen: 4. Confirmed on unseen years: 0. Candidates: 0.
+- Totals under version 4: 32320 of 32320 catalogue ideas screened, 407 survivors (562 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
+- Every screened idea is in `lab/screen/log.csv`.

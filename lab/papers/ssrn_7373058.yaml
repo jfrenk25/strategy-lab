@@ -1,0 +1,34 @@
+id: ssrn_7373058
+title: "Timing the Market: A Skewed Perspective"
+authors: "Pak Yin Anson Chan"
+published: "2026-09-01"      # posted on SSRN; written 28 August 2026
+url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7373058"
+found: "2026-12-27"
+status: cant_test
+market: "MSCI country stock indices of six developed markets (the abstract names the US, Japan, the UK and Germany)"
+timeframe: "Not stated; savings invested over 2000 to 2025"
+data_needed:
+  - "MSCI country index levels for six developed markets, 2000 to 2025"
+testable_here: false
+why_not: "The comparison is between ways of investing savings over 25 years in country indices. The lab holds about five and a half years, and of the six markets only US and German index contracts."
+missing_data: ["longer_history", "country_index_prices"]
+formulas:
+  - name: "Dip buyer's trigger"
+    definition: "invest when Index(t) / max(Index up to t) - 1 <= -20%"
+    variables: "Index(t) is the country index level. The abstract states the 20% fall; that it is measured from the running high is the usual meaning of drawdown, not spelled out."
+rules:
+  entry_long: "Dip buyer: hold cash until the index is 20% below its high, then invest. Hype chaser: a second rule, not described in the abstract. Benchmark: invest a fixed amount on a schedule."
+  entry_short: ""
+  exit: "None stated: these are buying rules for a saver, with no sale."
+  holding_period: "To the end of the sample"
+reported_results:
+  sample_period: "2000 to 2025"
+  markets: "Six MSCI developed-market country indices"
+  headline: "Waiting for a 20% fall beat staying invested in Japan, the UK and Germany; in the US the dip buyer ended below all 10,000 randomly timed investors. Correlation between a market's return and the cost of waiting: -0.82."
+  costs_included: "Not stated"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Written from the SSRN abstract page (page reader, stored copy of 2026-10-24); only the abstract was available. This is a study of when to put savings in, not a strategy with entries and exits: there is no sale and no short side, and six markets give six outcomes. Its finding is the plain one that waiting for a fall costs most where the market rose most. Kept because the abstract states a mechanical trigger; found while looking for a dip-buying digest in ml-quant.com's issue No. 145 (SSRN 7813878), whose own page could not be opened. Related null results logged the same day: SSRN 6831242 (Estrada) and 3835376."

@@ -2131,5 +2131,20 @@
   ],
   "timed": false,
   "universe": "fifteen"
+ },
+ {
+  "name": "cooper_boomer_ext",
+  "hash": "363edce6afbb",
+  "added": "2026-12-27",
+  "source": "P. Pezzutti, \"Extended Level Boomers Setup For GM\", Traders.com Advantage, 17 October 2005, http://technical.traders.com/tradersonline/display.asp?art=2697, after Jeff Cooper, \"Hit and Run Trading II\"",
+  "summary": "+1 when a bar made a new 60-bar high, the next two bars stayed inside it, and this bar is the first within a few bars to trade above its high (none having traded below its low); -1 for the mirror image from a new 60-bar low.",
+  "variants": [
+   {
+    "n": 60,
+    "wait": 3
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
  }
 ]

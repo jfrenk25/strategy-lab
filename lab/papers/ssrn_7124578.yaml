@@ -1,0 +1,35 @@
+id: ssrn_7124578
+title: "Opening-Range Reversal in Dow Jones Futures: Evidence Consistent with 0DTE Hedging Pressure"
+authors: "Lance Ladia"
+published: "2026-07-29"      # posted on SSRN; written 15 July 2026
+url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7124578"
+found: "2026-12-27"
+status: cant_test
+market: "E-mini Dow futures"
+timeframe: "Intraday, around the cash open; bar size not stated"
+data_needed:
+  - "intraday bars of the Dow future around the open, finer than 1 hour"
+  - "the author's entry timing, range definition, stop and target sizes, which the abstract says are withheld"
+testable_here: false
+why_not: "The author withholds the exact settings, so there is no rule to code, and an opening-range pattern needs bars shorter than the lab's 1-hour bars."
+missing_data: ["rule_parameters_withheld", "intraday_bars_under_1h"]
+formulas:
+  - name: "Payoff"
+    definition: "stop distance = target distance (1 to 1), results in R"
+    variables: "R is the stop distance. Nothing else is given as a formula."
+rules:
+  entry_long: ""
+  entry_short: "Sell short on a reversal of the opening range. The range, the trigger and the timing are not given."
+  exit: "Stop and target at equal distance; sizes not given."
+  holding_period: "Inside one session"
+reported_results:
+  sample_period: "January 2023 to March 2026; a rebuilt earlier sample of about 2021 to 2022"
+  markets: "E-mini Dow futures"
+  headline: "194 trades, 59.79% winners, +0.196R a trade before costs. First three timing buckets 65.56% winners, last two 39.53%. Earlier sample: 115 trades, 45.22% winners (Fisher's exact test against the later sample, p 0.0135)."
+  costs_included: "No: the expectancy is stated before costs"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Written from the SSRN abstract page (page reader, stored copy of 2026-12-26); only the abstract was available. The author's suggested cause is hedging of same-day options, whose volume grew from 2023, and the abstract itself says this does not show dealers are the cause. Cautions: 194 trades, short side only, before costs; the rule lost in the earlier sample, so the claim rests on a break the author dates after seeing the data; a win rate that depends on 'timing buckets' is a second split of a small sample. The lab's Dow bars are hourly, and its opening-range studies on 1-minute index bars (studies 1 to 4, 10 and 11) found nothing on either side."
