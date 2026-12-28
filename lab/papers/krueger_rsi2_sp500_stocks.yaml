@@ -1,0 +1,42 @@
+id: krueger_rsi2_sp500_stocks
+title: "RSI(2) Dip Buying on S&P 500 Stocks: Confirmed Locally in the Holdout, Not Globally"
+authors: "Timon Krueger (KruegerAlgorithms)"
+published: "2026-10-23"
+url: "https://kruegeralgorithms.com/en/research/rsi2-dip-buying-sp500-stocks-confirmed-locally-not-globally"
+found: "2026-12-28"
+status: cant_test
+market: "Single stocks in the S&P 500 (943 names that were members on the signal day), priced as CFDs; long only"
+timeframe: "Daily bars; held 3.8 days on average, 10 days at most"
+data_needed:
+  - "daily prices of every S&P 500 member, including delisted ones"
+  - "the index's member list on each day"
+  - "a fill at the day's closing price"
+testable_here: false
+why_not: "The rule trades hundreds of single stocks at the daily closing auction. The lab holds index bars, not stocks."
+missing_data: ["daily_stock_prices", "index_membership_history"]
+formulas:
+  - name: "RSI(2)"
+    definition: "RSI = 100 - 100 / (1 + U / D)"
+    variables: "U and D are the average rise and the average fall of the daily close over 2 days. The page does not say which averaging (Wilder's or simple) is used."
+  - name: "Signal"
+    definition: "RSI(2) < 10 AND Close > SMA(Close, 200), with at least 250 days of history"
+    variables: "SMA is the simple average of daily closes. A second version uses RSI(2) < 5."
+  - name: "Exit"
+    definition: "first day with Close > SMA(Close, 5), or the 10th trading day, whichever comes first"
+    variables: ""
+rules:
+  entry_long: "Buy at the close of the signal day (main version), or at the next open (second version). One position a stock."
+  entry_short: ""
+  exit: "Sell at the first close above the 5-day average, and no later than 10 trading days after entry."
+  holding_period: "Up to 10 trading days"
+reported_results:
+  sample_period: "Search years 2005 to 2018; holdout 2 January 2019 to 16 October 2026, run once"
+  markets: "S&P 500 member stocks; the same rule on SPY as a side check"
+  headline: "Holdout, close entry: 24,750 trades, +20.84 basis points a trade after costs, t 2.00, 7 of 8 years up (2022 -54.3). Next-open entry: -6.95, t -0.61. Search years: +17.21, t 2.07 (next open -9.69). On SPY: +17.92 on 110 trades, t 0.94. Among the author's 110 holdout tests the rule's adjusted q is 0.22: 'confirmed locally, not globally'. As a 10-stock portfolio: +4.4% a year, largest fall -31.2%, Sharpe 0.44."
+  costs_included: "0.02 USD a share a side, 5 basis points of spread a round trip, overnight financing; about 19 to 24 basis points a trade"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Written from the page itself (stored copy of 2026-12-28); the 9-page German PDF was not opened. A vendor's research page, not a journal paper, but pre-registered with a single holdout run and honest about its limits. Cautions from the page: the edge exists only with a fill at the closing price and turns negative at the next open, so it sits in the step from the close to the next morning; it fails the author's own multiple-test correction; it is weak when the VIX is low and many stocks signal together in stress; missing delisted names flatter it. No losing side is named. The index version is NOT to be coded here: an index dip above a long average is a closed class (`rsi2_reversion` and Connors' Double 7's), and the page's own SPY check has t 0.94."

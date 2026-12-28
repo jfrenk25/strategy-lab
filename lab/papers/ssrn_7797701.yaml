@@ -1,0 +1,38 @@
+id: ssrn_7797701
+title: "A Profitable Short-Dated Calendar Spread System"
+authors: "Russell Rhoads"
+published: "2026-12-08"      # posted on SSRN; written 7 December 2026
+url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7797701"
+found: "2026-12-28"
+status: cant_test
+market: "Options on the Nasdaq 100 index (NDX), one and two days to expiry"
+timeframe: "Daily; opened at the close, ended the next trading day"
+data_needed:
+  - "daily prices of at-the-money NDX calls and puts expiring in one and in two trading days"
+  - "the NDX settlement value each day"
+testable_here: false
+why_not: "The trade is made of four index options. The lab holds price bars of the index only, and no option prices."
+missing_data: ["options"]
+formulas:
+  - name: "Position"
+    definition: "at the close of day t: +1 straddle(K, t+1) and -1 straddle(K, t+2), where straddle(K, T) = call(K, T) + put(K, T)"
+    variables: "K is the at-the-money strike at the close of day t (the abstract does not say how it is picked when the index sits between strikes); T is the expiry day."
+  - name: "Result of one trade, in index points"
+    definition: "P = |S(t+1) - K| - cost1 + price2(t) - price2(t+1) - 4"
+    variables: "S(t+1) is the settlement value on day t+1, which pays the bought straddle; cost1 is what the one-day straddle cost; price2 is the market price of the two-day straddle, sold on day t and bought back on day t+1; 4 is the authors' slippage in index points for the whole trade. This line is the lab's reading of the abstract's description, not a formula printed in it."
+rules:
+  entry_long: "At each close buy the at-the-money straddle that expires the next trading day and sell the at-the-money straddle that expires the day after."
+  entry_short: ""
+  exit: "The bought straddle is held to cash settlement. The sold straddle is bought back in the market on that day."
+  holding_period: "One trading day"
+reported_results:
+  sample_period: "January 2023 to September 2026"
+  markets: "NDX index options"
+  headline: "7,648.18 index points in total, 8.70 points a trade, 56.54% winners; by year 2023 -22.96, 2024 +2,588.35, 2025 +2,356.81, 2026 to September +2,725.98; largest one-day loss 363.02 points"
+  costs_included: "Four NDX points of slippage per combined trade; no commission and no margin cost"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Written from the SSRN abstract page (page reader, stored copy of 2026-12-26); the 14-page text was not opened. Not stated there: how the strike is chosen, position size, any filter, the number of trades (about 880 if the total is divided by the average), and any Sharpe ratio or t-statistic. Cautions: the sample is under four years and 2023 lost; an average of 8.7 points on an index near 20,000 is about 0.04% of the index a trade, so the result leans on the four-point slippage figure being right for four option legs; the author leaves margin and other cost assumptions to later work. The author's reason is that one-day straddles have tended to be priced low and that the two legs differ in gamma and time decay; no losing side is named. Study 17 tested same-day S&P option sellers here on outside data and both failed."

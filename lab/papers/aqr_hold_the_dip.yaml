@@ -1,0 +1,38 @@
+id: aqr_hold_the_dip
+title: "Hold the Dip (AQR Alternative Thinking, 2025 Issue 4)"
+authors: "Jeff Cao, Nathan Chong, Dan Villalon (AQR Portfolio Solutions Group)"
+published: "2025-11-03"      # no date is printed; the newest reference in it is dated 3 November 2025 and its data end 30 September 2025
+url: "https://www.aqr.com/-/media/AQR/Documents/Alternative-Thinking/AQR-Alternative-Thinking---Hold-the-Dip.pdf?sc_lang=en"
+found: "2026-12-28"
+status: cant_test
+market: "The S&P 500 index against cash (3-month Treasury bills); long or flat"
+timeframe: "Daily returns; held 1 month to 5 years after each signal"
+data_needed:
+  - "daily S&P 500 index values from 1965 (total return from 1989)"
+  - "a Treasury bill return series"
+testable_here: false
+why_not: "The test covers 60 years and holds for up to five years. The lab's index bars start in April 2021, which gives three test years."
+missing_data: ["long_daily_index_history", "cash_rate_history"]
+formulas:
+  - name: "Dip signal"
+    definition: "P(t) / P(t - L) - 1 <= -d"
+    variables: "P is the index level; L is the dip length (1, 2 or 3 weeks, 1, 3 or 6 months, 1 year); d is the depth (5%, 10%, 15% or 20%)."
+  - name: "Position"
+    definition: "hold the index for H after a signal, otherwise hold cash"
+    variables: "H is the holding period (1, 2, 3 or 6 months, 1, 3 or 5 years). 4 depths x 7 lengths x 7 holding periods = 196 versions."
+rules:
+  entry_long: "Buy the index when it has fallen by the set depth over the set length."
+  entry_short: ""
+  exit: "Sell after the set holding period. No stop and no target. The text does not say what happens when a new signal arrives during a holding period."
+  holding_period: "1 month to 5 years"
+reported_results:
+  sample_period: "1 January 1965 to 30 September 2025; comparisons with trend following use 2000 to 2025"
+  markets: "S&P 500 index; an appendix repeats it on seven large technology stocks"
+  headline: "The authors find it does NOT work: the average Sharpe ratio of the 196 versions is 0.04 below holding the index over 1965 to 2025 and 0.27 below from October 1989; over 60% of versions trail the index; average alpha about 0.5% a year, t 1.1; 16 of 196 pass t 1.96 and none passes their multiple-test bar of about 3.52. Average beta 0.41."
+  costs_included: "None: fees and trading costs are not modelled, and the authors say they would make the results worse"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Written from the full PDF (page reader, read in two parts). A practitioner white paper from a firm that sells trend-following funds; it says so and compares dip buying, before costs, with a trend index after fees. No split into fitting and test years: all 196 versions are shown, which is why none is singled out. The authors' reason for the failure: a dip buyer bets on a turn within weeks, while price trends tend to last weeks to months and value-style turns take years, so the rule stands against momentum; its returns are mostly a 0.41 share of the index's own. Agrees with `ssrn_7373058` (waiting for a 20% fall trails steady investing) and with the lab's own failed index dip rules. A fixed-percent fall is also zmove with a fixed scale, so it is not a new trigger."
