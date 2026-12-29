@@ -1,0 +1,26 @@
+name: predict-pair-probe
+
+# Format check for the same-close study (Kalshi 15-minute bitcoin against the hourly market). Prices and results are hidden. Commits nothing.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - predict/pair/probe14.py
+      - .github/workflows/predict-pair-probe.yml
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python predict/pair/probe14.py
