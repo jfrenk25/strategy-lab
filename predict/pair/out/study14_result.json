@@ -1,0 +1,246 @@
+{
+ "bar": 3.719,
+ "hours": 8293,
+ "A": {
+  "minutes": 108849,
+  "above_0": 0.497,
+  "cent_or_more": 0.162,
+  "quantiles_cents": {
+   "0.01": -91.35,
+   "0.5": -13.16,
+   "0.9": -2.47,
+   "0.99": -0.32,
+   "0.999": 1.68
+  },
+  "average_when_above_0_cents": 1.16,
+  "largest_cents": 16.93,
+  "hours_with_above_0": 4.22,
+  "hours_with_cent_or_more": 1.46,
+  "cent_or_more_still_there_next_minute": {
+   "cases": 159,
+   "share": 23.3
+  },
+  "by_month": {
+   "2026-01": {
+    "minutes": 7365,
+    "above_0": 0.326,
+    "cent_or_more": 0.149
+   },
+   "2026-02": {
+    "minutes": 8262,
+    "above_0": 0.315,
+    "cent_or_more": 0.109
+   },
+   "2026-03": {
+    "minutes": 8887,
+    "above_0": 0.574,
+    "cent_or_more": 0.18
+   },
+   "2026-04": {
+    "minutes": 9301,
+    "above_0": 0.839,
+    "cent_or_more": 0.29
+   },
+   "2026-05": {
+    "minutes": 9753,
+    "above_0": 1.087,
+    "cent_or_more": 0.41
+   },
+   "2026-06": {
+    "minutes": 9505,
+    "above_0": 0.663,
+    "cent_or_more": 0.116
+   },
+   "2026-07": {
+    "minutes": 9493,
+    "above_0": 0.579,
+    "cent_or_more": 0.147
+   },
+   "2026-08": {
+    "minutes": 9526,
+    "above_0": 0.766,
+    "cent_or_more": 0.336
+   },
+   "2026-09": {
+    "minutes": 9551,
+    "above_0": 0.471,
+    "cent_or_more": 0.126
+   },
+   "2026-10": {
+    "minutes": 9360,
+    "above_0": 0.128,
+    "cent_or_more": 0.043
+   },
+   "2026-11": {
+    "minutes": 9377,
+    "above_0": 0.064,
+    "cent_or_more": 0.0
+   },
+   "2026-12": {
+    "minutes": 8469,
+    "above_0": 0.024,
+    "cent_or_more": 0.0
+   }
+  },
+  "by_minute": {
+   "1": {
+    "minutes": 8279,
+    "above_0": 0.266,
+    "cent_or_more": 0.157
+   },
+   "2": {
+    "minutes": 8278,
+    "above_0": 0.278,
+    "cent_or_more": 0.157
+   },
+   "3": {
+    "minutes": 8276,
+    "above_0": 0.35,
+    "cent_or_more": 0.181
+   },
+   "4": {
+    "minutes": 8274,
+    "above_0": 0.399,
+    "cent_or_more": 0.218
+   },
+   "5": {
+    "minutes": 8268,
+    "above_0": 0.411,
+    "cent_or_more": 0.145
+   },
+   "6": {
+    "minutes": 8263,
+    "above_0": 0.484,
+    "cent_or_more": 0.109
+   },
+   "7": {
+    "minutes": 8254,
+    "above_0": 0.436,
+    "cent_or_more": 0.109
+   },
+   "8": {
+    "minutes": 8242,
+    "above_0": 0.437,
+    "cent_or_more": 0.121
+   },
+   "9": {
+    "minutes": 8205,
+    "above_0": 0.402,
+    "cent_or_more": 0.073
+   },
+   "10": {
+    "minutes": 8132,
+    "above_0": 0.652,
+    "cent_or_more": 0.184
+   },
+   "11": {
+    "minutes": 7999,
+    "above_0": 0.65,
+    "cent_or_more": 0.225
+   },
+   "12": {
+    "minutes": 7697,
+    "above_0": 0.793,
+    "cent_or_more": 0.143
+   },
+   "13": {
+    "minutes": 6822,
+    "above_0": 0.762,
+    "cent_or_more": 0.22
+   },
+   "14": {
+    "minutes": 3860,
+    "above_0": 0.959,
+    "cent_or_more": 0.311
+   }
+  }
+ },
+ "B": {
+  "0.25": {
+   "fills": 3950,
+   "orders": 4856,
+   "days": 340,
+   "avg": 3.0699,
+   "se": 1.0979,
+   "t": 2.7963,
+   "pooled": 2.2271,
+   "h1": 3.7029,
+   "h2": 2.4369,
+   "without_best": 2.4341,
+   "checks": [
+    true,
+    0.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verdict": "FAIL",
+   "both": 865,
+   "one": 3085,
+   "neither": 906,
+   "dollars_total": 107.24,
+   "dollars_full_pairs": 56.24,
+   "dollars_single_sides": 50.99,
+   "average_gap_seen_cents": 2.35,
+   "median_smaller_size": 5.78,
+   "by_month": {
+    "2026-01": 4.36,
+    "2026-02": 18.29,
+    "2026-03": 10.36,
+    "2026-04": -0.83,
+    "2026-05": 14.46,
+    "2026-06": 3.95,
+    "2026-07": 13.04,
+    "2026-08": 17.69,
+    "2026-09": 34.97,
+    "2026-10": 9.1,
+    "2026-11": 8.2,
+    "2026-12": -26.35
+   }
+  },
+  "1.0": {
+   "fills": 3656,
+   "orders": 4856,
+   "days": 339,
+   "avg": 3.0115,
+   "se": 1.1722,
+   "t": 2.569,
+   "pooled": 1.8832,
+   "h1": 3.1884,
+   "h2": 2.8357,
+   "without_best": 2.6553,
+   "checks": [
+    true,
+    0.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verdict": "FAIL",
+   "both": 592,
+   "one": 3064,
+   "neither": 1200,
+   "dollars_total": 80.0,
+   "dollars_full_pairs": 38.95,
+   "dollars_single_sides": 41.05,
+   "average_gap_seen_cents": 2.35,
+   "median_smaller_size": 5.0,
+   "by_month": {
+    "2026-01": 2.49,
+    "2026-02": 16.93,
+    "2026-03": 9.06,
+    "2026-04": -0.74,
+    "2026-05": 6.3,
+    "2026-06": 3.54,
+    "2026-07": 9.22,
+    "2026-08": 9.1,
+    "2026-09": 18.99,
+    "2026-10": 17.58,
+    "2026-11": 4.93,
+    "2026-12": -17.4
+   }
+  }
+ },
+ "skipped": 323,
+ "errors": 0
+}
