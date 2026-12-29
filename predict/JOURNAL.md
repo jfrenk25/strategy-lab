@@ -446,3 +446,4 @@ Append-only. Every rule tested is logged here with its verdict.
 - **Probe (GitHub job 52430163163, prices and results hidden):** both markets settle on the same 60-second BRTI average, both carry the standard fee, and the strikes near the target trade most minutes.
 - **Checks on made-up data:** hand-built cases pass. A fair pair of markets fails both speeds. A planted lasting gap is found. A first version of the planted gap (one market 8 seconds late) did not pass, so the test was changed to a lasting gap. The rules were not touched. A second program agrees on 3,744 orders.
 - **Next:** a pipeline trial on the two excluded days, counts only, then the one run.
+- **Trial (job 52431098013):** 12 of 12 hours paired, 306,670 trades, 155 of 168 minutes with quotes, no errors. At least one side won in every pair.

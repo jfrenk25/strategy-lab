@@ -1,0 +1,67 @@
+name: predict-pair-data
+
+# Prediction-lab Study 14: every hour of 2026, the 15-minute bitcoin market against the hourly strikes that close with it.
+# Rules: predict/RULES.md. Applies the registered rules once and commits the result.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/predict-pair-data.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: predict-pair-data
+  cancel-in-progress: false
+
+env:
+  KALSHI_RPS: "6"
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests numpy pandas numba
+      - run: python predict/pair/pair14.py shard ${{ matrix.shard }} 18
+      - uses: actions/upload-artifact@v4
+        with:
+          name: s-${{ matrix.shard }}
+          path: predict/pair/raw/
+
+  combine:
+    needs: shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests numpy pandas numba
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: s-*
+          merge-multiple: true
+          path: predict/pair/raw
+      - run: python predict/pair/pair14.py combine
+      - run: python predict/pair/verify14.py
+      - name: Commit the result
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add predict/pair/data predict/pair/out
+          git commit -m "Prediction lab: Study 14 result" || exit 0
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 10; done
