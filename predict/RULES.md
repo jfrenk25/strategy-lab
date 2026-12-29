@@ -875,6 +875,69 @@ Where does a real one-contract order land in line on KXBTC15M, and does $75 hold
 - **How Measurement 11 is scored, filling in what its rules left open:** fill times and prices come from Kalshi's own fill list. Only fills in markets recorded whole by Measurement 10's recorder count. Each fill's 10-second move is set against Study 8's first- and last-in-line fills at 0.25 seconds on the same markets, weighted by contracts. The range comes from resampling markets, since there are only three days.
 - **Reported alongside, not the reading:** the same place in line turned into an edge with Study 13's whole-year figures for the bot's pattern (last −0.63, first +0.80 cents), and Measurement 10's worst, even and best pretend orders on the same markets.
 
+## Study 14: two bitcoin markets, one close (written December 28, 2026, before any price, trade or result was downloaded; attempts 99 and 100)
+
+### Question
+At the top of every hour Kalshi's 15-minute bitcoin market (KXBTC15M) and its hourly "above $X" markets (KXBTCD) close at the same second. How often do their prices disagree by more than both fees, and could a small trader have bought the gap?
+
+### Where it comes from
+- An article by 0xKorens (X, December 22, 2026) about Polymarket's 5- and 15-minute markets. He gives no results. Jeff approved the Kalshi version on December 28, 2026.
+
+### Why at least one side always pays
+- Both settle on the average of CF Benchmarks' BRTI over the same 60 seconds before the close (rules text read in the probe).
+- K is the 15-minute market's target: YES if the average is at least K. H is an hourly strike: YES if the average is above H.
+- **H at or above K:** buy 15-minute YES and hourly NO. **H below K:** buy 15-minute NO and hourly YES. At least one pays $1, and both pay if the average lands between them.
+- So a pair bought for less than $1 after fees can't lose, if both sides fill.
+
+### Who would be losing
+- Whoever left an old price in one of the two markets.
+
+### What has been seen before writing this
+- A probe (GitHub job 52430163163) with prices and results hidden: rules text, strikes, fee fields, and trade counts for ten closes on March 1 and October 1, 2026.
+- Studies 7, 8, 9 and 13 used these 15-minute markets for other rules. No study has used KXBTCD inside the last hour, or compared the two.
+
+### Sample
+- Every hour from January 1 to December 27, 2026 (UTC) where both markets closed at that second and settled yes or no, leaving out March 1 and October 1.
+- In each hour, six pairs: the three hourly strikes nearest at or above K, and the three nearest below.
+- Fee on every purchase: 0.07 x price x (1 - price), both markets.
+
+### Part A: the count (a measurement, no attempt)
+- At the end of minutes 1 to 14, from Kalshi's one-minute candles, take the closing quote of both markets. YES costs the YES ask. NO costs $1 minus the YES bid.
+- **Gap** = $1 minus both prices minus both fees. The hour's best gap at each minute is the largest of the six pairs. A minute counts only if at least one pair has both quotes.
+- Reported: the share of minutes and of hours with a gap above 0 and of 1 cent or more, the average size, by month and by minute, and how often it is still there one minute later.
+
+### Part B: could it be bought? (2 attempts: 0.25 and 1 second)
+- **Trigger:** from second 10 to 885, after any trade in either market: the price at which a taker last bought each side, both at most 1 second old, leaves 1 cent or more after both fees.
+- **Order:** one contract of each side, sent together, limit at the last seen price, reaching Kalshi 0.25 or 1 second later. Each side fills at the first later trade within 3 seconds where a taker buys that side, if its price is at or under the limit. Otherwise that side does not fill.
+- At most one order every 10 seconds in an hour. On a tie, the strike nearest K goes first.
+- If only one side fills, it is held to settlement.
+
+### Pass (each speed separately, all must hold)
+1. At least 300 orders with a fill, on at least 60 days.
+2. Average daily profit per contract above zero with a t-stat of at least 3.72.
+3. Above zero in both halves of the days.
+4. Above zero with every fill 1 cent worse.
+5. Above zero without the best calendar month.
+
+### What a result means
+- **PASS at 1 second:** worth recording both live books to see the real size on offer. Not a reason to trade yet.
+- **PASS at 0.25 seconds only:** it belongs to fast traders. No next step for a small account.
+- **FAIL at both:** the idea is closed, whatever Part A shows. It is not re-run with another trigger or more strikes on these hours.
+
+### Reported alongside
+- Triggers per day, how often both, one or neither side filled, profit on full pairs and on single sides, the smaller of the two trade sizes behind each full pair, and profit by month.
+
+### Checks
+- Before the run: hand-built cases, a made-up fair pair of markets where nothing should pass, and one with a planted gap that must be found.
+- On the real data: at least one side of every pair must have won, in every hour. Any miss is a mistake in the pairing and stops the study.
+- After the run: a separately written program rebuilds both parts on 24 hours picked by a fixed rule.
+
+### Expected result, stated up front (a theory)
+- Gaps after fees show up in under 1% of minutes. Part B fails at both speeds, mostly because one side fills and the other is gone.
+
+### Not modelled
+- Real size on offer, fee rounding on small orders, the two markets' order queues, and outages. A side only fills if someone else really traded there, so quiet strikes can miss fills that were possible.
+
 ## Counting
 - Attempts in the prediction lab start at 1 with Study 1. Every later rule raises the bar: required t-stat = the normal quantile at 1 - 0.01 / attempts.
 - Every run is logged in `predict/JOURNAL.md`. Entries are never edited or deleted.

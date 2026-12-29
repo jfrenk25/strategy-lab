@@ -440,3 +440,9 @@ Append-only. Every rule tested is logged here with its verdict.
 - Settlement profit +$2.44 over the run is luck: the standard error over 152 markets is about $12.
 - Fill times came from Kalshi's `ts` field in whole seconds, so each 10-second mark may start up to one second early. Not enough to change the reading.
 - **Ended at Jeff's request (02:06 UTC December 21):** no bot run active, no resting orders, nothing open. The `predict-live-bot` and `predict-queue-record` workflows are switched off on GitHub.
+
+### 2026-12-29 · Study 14 registered (attempts 99 and 100)
+- **What:** the 15-minute bitcoin market against the hourly strikes that close at the same second. Part A counts how often their quotes leave a gap after both fees. Part B asks whether a small trader could have bought it at 0.25 and 1 second. Written in `RULES.md` before any price, trade or result was downloaded.
+- **Probe (GitHub job 52430163163, prices and results hidden):** both markets settle on the same 60-second BRTI average, both carry the standard fee, and the strikes near the target trade most minutes.
+- **Checks on made-up data:** hand-built cases pass. A fair pair of markets fails both speeds. A planted lasting gap is found. A first version of the planted gap (one market 8 seconds late) did not pass, so the test was changed to a lasting gap. The rules were not touched. A second program agrees on 3,744 orders.
+- **Next:** a pipeline trial on the two excluded days, counts only, then the one run.
