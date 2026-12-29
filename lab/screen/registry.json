@@ -2146,5 +2146,28 @@
   ],
   "timed": false,
   "universe": "fifteen"
+ },
+ {
+  "name": "amax_bubble",
+  "hash": "3c1643d885a0",
+  "added": "2026-12-29",
+  "source": "Whitehouse, Harvey and Leybourne, \"Real-Time Monitoring of Bubbles and Crashes\", Oxford Bulletin of Economics and Statistics 85(3), 2023; and \"Real-time monitoring procedures for early detection of bubbles\", International Journal of Forecasting 41(3), 2025",
+  "summary": "+1 when the linearly weighted sum of the last k log changes, divided by its own size, sets a 200-bar high; -1 when it sets a 200-bar low.",
+  "variants": [
+   {
+    "k": 10,
+    "train": 200
+   },
+   {
+    "k": 5,
+    "train": 200
+   },
+   {
+    "k": 15,
+    "train": 200
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
  }
 ]

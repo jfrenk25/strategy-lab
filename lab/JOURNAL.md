@@ -4514,3 +4514,85 @@ Attempt counter starts at 96.
 - Passed the screen: 4. Confirmed on unseen years: 0. Candidates: 0.
 - Totals under version 4: 32320 of 32320 catalogue ideas screened, 407 survivors (562 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
 - Every screened idea is in `lab/screen/log.csv`.
+
+### 2026-12-29 · screen survivor 563 · `amax_bubble_k15_train200.follow.with_trend.asia.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 031a39cb5d). No stated reason.
+- Screen years: 481 trades, profit factor 1.33, t-stat 2.87
+- Confirm years: 304 trades, profit factor 1.13, +27.0R, t-stat 0.94 (needed 3.75); markets 9 of 15; double-cost profit factor 1.06; beats 84% of random entries
+- Failed: profit factor >= 1.15; beats 95% of random entries; t-stat >= 3.75 (bar for survivor 563)
+
+### 2026-12-29 · screen survivor 564 · `amax_bubble_k10_train200.fade.with_trend.ny.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id d33ae7fe92). No stated reason.
+- Screen years: 462 trades, profit factor 1.23, t-stat 2.06
+- Confirm years: 291 trades, profit factor 0.83, -39.7R, t-stat -1.50 (needed 3.75); markets 3 of 15; double-cost profit factor 0.78; beats 8% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.75 (bar for survivor 564)
+
+### 2026-12-29 · screen survivor 565 · `amax_bubble_k10_train200.follow.high_vol.asia.stop2_rr1.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 78393bc8a0). No stated reason.
+- Screen years: 382 trades, profit factor 1.24, t-stat 2.07
+- Confirm years: 261 trades, profit factor 1.00, +0.5R, t-stat 0.03 (needed 3.75); markets 8 of 15; double-cost profit factor 0.92; beats 81% of random entries
+- Failed: profit factor >= 1.15; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.75 (bar for survivor 565)
+
+### 2026-12-29 · screen survivor 566 · `amax_bubble_k10_train200.follow.with_trend.asia.stop2_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 0154c01515). No stated reason.
+- Screen years: 413 trades, profit factor 1.22, t-stat 1.89
+- Confirm years: 281 trades, profit factor 1.06, +11.7R, t-stat 0.42 (needed 3.75); markets 7 of 15; double-cost profit factor 0.97; beats 81% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.75 (bar for survivor 566)
+
+### 2026-12-29 · screen survivor 567 · `amax_bubble_k10_train200.follow.high_vol.asia.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 761f009e93). No stated reason.
+- Screen years: 378 trades, profit factor 1.21, t-stat 1.68
+- Confirm years: 256 trades, profit factor 1.23, +40.5R, t-stat 1.52 (needed 3.75); markets 9 of 15; double-cost profit factor 1.17; beats 97% of random entries
+- Failed: t-stat >= 3.75 (bar for survivor 567)
+
+### 2026-12-29 · screen survivor 568 · `amax_bubble_k15_train200.follow.with_trend.asia.stop3_rr1.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id a31ec72622). No stated reason.
+- Screen years: 492 trades, profit factor 1.27, t-stat 2.61
+- Confirm years: 312 trades, profit factor 1.04, +7.2R, t-stat 0.33 (needed 3.75); markets 9 of 15; double-cost profit factor 0.97; beats 74% of random entries
+- Failed: profit factor >= 1.15; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.75 (bar for survivor 568)
+
+### 2026-12-29 · screen survivor 569 · `amax_bubble_k15_train200.follow.none.asia.stop3_rr1.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id e3eb3e2297). No stated reason.
+- Screen years: 872 trades, profit factor 1.17, t-stat 2.27
+- Confirm years: 589 trades, profit factor 1.01, +2.7R, t-stat 0.09 (needed 3.75); markets 9 of 15; double-cost profit factor 0.94; beats 79% of random entries
+- Failed: profit factor >= 1.15; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.75 (bar for survivor 569)
+
+### 2026-12-29 · screen survivor 570 · `amax_bubble_k15_train200.follow.with_trend.asia.stop2_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 4d44627c23). No stated reason.
+- Screen years: 490 trades, profit factor 1.20, t-stat 1.84
+- Confirm years: 316 trades, profit factor 1.13, +30.6R, t-stat 1.03 (needed 3.75); markets 10 of 15; double-cost profit factor 1.04; beats 93% of random entries
+- Failed: profit factor >= 1.15; beats 95% of random entries; t-stat >= 3.75 (bar for survivor 570)
+
+### 2026-12-29 · screen survivor 571 · `amax_bubble_k10_train200.follow.with_trend.asia.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id f226f8e950). No stated reason.
+- Screen years: 401 trades, profit factor 1.26, t-stat 2.14
+- Confirm years: 279 trades, profit factor 1.05, +10.1R, t-stat 0.37 (needed 3.75); markets 6 of 15; double-cost profit factor 0.99; beats 65% of random entries
+- Failed: profit factor >= 1.15; profitable in half the markets that traded; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.75 (bar for survivor 571)
+
+### 2026-12-29 · screen survivor 572 · `amax_bubble_k15_train200.follow.none.asia.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id d3d903981e). No stated reason.
+- Screen years: 849 trades, profit factor 1.20, t-stat 2.42
+- Confirm years: 575 trades, profit factor 1.03, +11.7R, t-stat 0.31 (needed 3.75); markets 8 of 15; double-cost profit factor 0.97; beats 76% of random entries
+- Failed: profit factor >= 1.15; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.75 (bar for survivor 572)
+
+### 2026-12-29 · screen survivor 573 · `amax_bubble_k15_train200.follow.high_vol.asia.stop3_rr1.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id b0bda74dc1). No stated reason.
+- Screen years: 465 trades, profit factor 1.22, t-stat 2.12
+- Confirm years: 283 trades, profit factor 1.04, +6.9R, t-stat 0.33 (needed 3.75); markets 8 of 15; double-cost profit factor 0.98; beats 81% of random entries
+- Failed: profit factor >= 1.15; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.75 (bar for survivor 573)
+
+### 2026-12-29 · screen survivor 574 · `amax_bubble_k15_train200.follow.high_vol.asia.stop3_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 395a471171). No stated reason.
+- Screen years: 449 trades, profit factor 1.27, t-stat 2.26
+- Confirm years: 275 trades, profit factor 1.17, +31.7R, t-stat 1.17 (needed 3.75); markets 8 of 15; double-cost profit factor 1.11; beats 94% of random entries
+- Failed: beats 95% of random entries; t-stat >= 3.75 (bar for survivor 574)
+
+### 2026-12-29 · screen batch · 480 ideas
+- New triggers registered: amax_bubble.
+- Passed the screen: 12. Confirmed on unseen years: 0. Candidates: 0.
+- Totals under version 4: 32800 of 32800 catalogue ideas screened, 419 survivors (574 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
+- Every screened idea is in `lab/screen/log.csv`.
+
+### 2026-12-29 · forward watch · 1 ideas registered
+- `amax_bubble_k10_train200.follow.high_vol.asia.stop3_rr2.5`
+- Forward trades count from 2026-12-30 00:00 UTC. Verdict at 200 trades. Rules: "Forward watch" in `LAB_RULES.md`.

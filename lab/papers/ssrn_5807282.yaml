@@ -1,0 +1,38 @@
+id: ssrn_5807282
+title: "Does overnight return predict the first half-hour return for U.S. market indices?"
+authors: "Yasuhiro Iwanaga, Ryuta Sakemoto"
+published: "2025-12-13"      # posted on SSRN; revised 25 August 2026; printed in the North American Journal of Economics and Finance 86, 2026
+url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5807282"
+found: "2026-12-29"
+status: cant_test
+market: "US stock market indices, with index funds of other countries as a comparison"
+timeframe: "Half-hour bars inside the cash session; the signal is the overnight move, the trade lasts the first half hour"
+data_needed:
+  - "the cash-session close of the day before and the cash-session open of today, for the overnight return"
+  - "the index price 30 minutes after the open"
+testable_here: false
+why_not: "The return being predicted runs from the 09:30 New York open to 10:00. The lab's bars are one hour long and are an index contract's, so neither the cash open nor the price half an hour later is in them."
+missing_data: ["intraday_bars_under_1h", "session_open_close"]
+formulas:
+  - name: "Overnight return"
+    definition: "r_on(t) = Open(t) / Close(t-1) - 1"
+    variables: "Close(t-1) is yesterday's cash close, Open(t) today's cash open. This is the usual definition; the abstract names the overnight return and does not print a formula."
+  - name: "First half-hour return"
+    definition: "r_1(t) = P(t, open + 30 minutes) / Open(t) - 1"
+    variables: "P is the index price half an hour after the open."
+rules:
+  entry_long: "Not stated in the abstract. The finding implies buying at the open after a low overnight return."
+  entry_short: "Not stated in the abstract. The finding implies selling at the open after a high overnight return."
+  exit: "Not stated in the abstract; by the finding, half an hour after the open."
+  holding_period: "30 minutes"
+reported_results:
+  sample_period: "Not stated in the abstract; it names the 2008 crisis and the early pandemic as the strong periods"
+  markets: "US market indices; no effect in index funds of other countries"
+  headline: "A high overnight return is followed by a lower first half-hour return. Stronger when volatility is high, weaker after the 2010s and in the later pandemic. Strategies built on it are said to be profitable for US indices and not elsewhere. The abstract gives no number."
+  costs_included: "Not stated"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Written from the SSRN abstract page and the journal's RePEc listing (page reader, 2026-12-29); the full text is behind SSRN and ScienceDirect and was not opened, so the rules above are the lab's reading of the finding, not the authors' strategy. Not known: thresholds, sizing, sample dates, any Sharpe ratio or cost. Cautions: the authors themselves say the effect has weakened since the 2010s; a half-hour index move is small against a round-trip cost. The authors' reason: private buyers push prices overnight and professional sellers push back after the open, so the overnight buyers are the losing side. Related here: the built-in gap trigger fades or follows an opening gap with the lab's exits and has confirmed nothing."

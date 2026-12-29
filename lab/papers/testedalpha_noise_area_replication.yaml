@@ -1,0 +1,35 @@
+id: testedalpha_noise_area_replication
+title: "SSRN 4824172 Replication: Does the Viral SPY Noise-Area Intraday Momentum Strategy Still Work in 2025-2026?"
+authors: "TestedAlpha Research Institute (no person named)"
+published: "2026-12-14"      # date on the page
+url: "https://testedalpha.com/en/research/ssrn-4824172-spy-noise-area-intraday-momentum"
+found: "2026-12-29"
+status: cant_test
+market: "SPY, the S&P 500 fund, in regular US trading hours (QQQ and IWM as side tests)"
+timeframe: "1-minute bars, decisions every 30 minutes, nothing held overnight"
+data_needed:
+  - "1-minute prices and volume of SPY in regular hours, for the half-hour checks and the day's VWAP"
+  - "the 09:30 open and the 16:00 close of every day"
+testable_here: false
+why_not: "Same as the paper it replicates (`ssrn_4824172`): half-hour checks against a band and a volume-weighted average price built from 1-minute cash-session bars. The lab holds 1-hour bars of an index contract."
+missing_data: ["intraday_bars_under_1h", "vwap", "session_open_close"]
+formulas:
+  - name: "Noise area"
+    definition: "band(HH:MM) = reference price * (1 +/- average over 14 days of |price at HH:MM / that day's open - 1|)"
+    variables: "The page describes the band in words and prints no formula; this line is the original paper's, as written in `ssrn_4824172`. The reference price takes the overnight gap into account."
+rules:
+  entry_long: "At a half-hour mark, price above the upper band and above the day's VWAP: go long."
+  entry_short: "At a half-hour mark, price below the lower band and below VWAP: go short."
+  exit: "A stop that follows the band or VWAP; everything closed at the end of the session."
+  holding_period: "Minutes to hours, inside one session"
+reported_results:
+  sample_period: "May 2007 to April 2024 for the replication; May 2024 to August 2026 as later periods"
+  markets: "SPY; also QQQ and IWM"
+  headline: "2007 to 2024 with costs: +1,989% in total, Sharpe 1.32 (the paper: about 1,985% and 1.33). May 2024 to August 2025: Sharpe about 1.06 to 1.28. September 2025 to August 2026: -8.1%, Sharpe -0.46. On the page's own 2025 to 2026 holdout with fills one minute later: Sharpe -0.10 at fixed size, -0.29 with volatility sizing. QQQ about 0.99 and IWM about 0.45 for the base rule. Chance of an overfitted backtest across 25 band multipliers: 38% to 41%."
+  costs_included: "Yes for the replication: 0.0035 USD a share commission and 0.001 USD a share slippage, fills at the next minute. The page does not say whether the 2025 to 2026 figures are after costs."
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Read in full through the page reader on 2026-12-29 (a search returned the link). This is the first independent check of `ssrn_4824172` the lab has been able to read. Its verdict in its own words is that the old result reproduces, the edge depends on the market's state, and it failed on the newest year; the page says it is tracking one frozen version forward for 252 trading days and will retire the family if that stays flat or negative. Cautions: no author is named, the site sells research, and the data vendor is named only in passing, so treat the numbers as one unaudited source. It supports the lab's decision of 2026-11-29 not to buy 1-minute S&P bars for this rule. The lab's one-market cousin on 1-hour bars, the trigger `noise_band_break`, confirmed nothing."

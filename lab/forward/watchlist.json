@@ -1274,5 +1274,31 @@
    "need_t": 3.74
   },
   "verdict": null
+ },
+ {
+  "id": "761f009e93",
+  "name": "amax_bubble_k10_train200.follow.high_vol.asia.stop3_rr2.5",
+  "spec": {
+   "trigger": "plugin:amax_bubble",
+   "params": {
+    "k": 10,
+    "train": 200
+   },
+   "direction": "follow",
+   "regime": "high_vol",
+   "session": "asia",
+   "exit": 3,
+   "universe": "fifteen"
+  },
+  "why": "near miss",
+  "registered": "2026-12-29",
+  "start": "2026-12-30",
+  "confirm": {
+   "trades": 256,
+   "pf": 1.233,
+   "t": 1.52,
+   "need_t": 3.75
+  },
+  "verdict": null
  }
 ]

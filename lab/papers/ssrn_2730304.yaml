@@ -1,0 +1,38 @@
+id: ssrn_2730304
+title: "Overnight-Intraday Reversal Everywhere"
+authors: "Chun Liu, Yang Liu, Tianyu Wang, Guofu Zhou, Yingzi Zhu"
+published: "2016-02-11"      # posted on SSRN; last revised 19 April 2025
+url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2730304"
+found: "2026-12-29"
+status: cant_test
+market: "Many assets in each of several asset classes (the abstract does not name the classes or count the assets)"
+timeframe: "Daily; the signal is the overnight move, the trade is held through the trading day"
+data_needed:
+  - "the session open and close of every asset in each class, every day"
+  - "enough assets in each class to rank them against each other"
+testable_here: false
+why_not: "The rule ranks the assets of one class against each other on their close-to-open move and holds from the open to the close. The lab has fifteen markets in all (two coins, two commodities, four stock indices, seven currency pairs), hourly bars with no exchange open or close, and for currencies and coins no overnight break at all."
+missing_data: ["session_open_close", "futures_universe"]
+formulas:
+  - name: "Overnight return"
+    definition: "r_on(i, t) = Open(i, t) / Close(i, t-1) - 1"
+    variables: "i is an asset, t a day. The abstract describes it as the close-to-open return and prints no formula."
+  - name: "Intraday return"
+    definition: "r_id(i, t) = Close(i, t) / Open(i, t) - 1"
+    variables: "What the position earns."
+rules:
+  entry_long: "Buy the assets with the lowest overnight return (entry time not stated; by the title, at the open)."
+  entry_short: "Sell the assets with the highest overnight return."
+  exit: "Not stated in the abstract; by the description, at the same day's close."
+  holding_period: "One trading session"
+reported_results:
+  sample_period: "Not stated in the abstract"
+  markets: "Said to hold across asset classes and out of sample; neither is spelled out"
+  headline: "Sharpe ratios two to five times those of ordinary reversal strategies. The abstract gives no absolute return, Sharpe ratio or t-statistic."
+  costs_included: "Not stated"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Written from the SSRN abstract page (page reader, stored copy of 2026-12-28); the 58-page text was not opened, and a copy on another host failed at the site. Not known: how many assets are bought and sold, the weights, the classes, the sample, costs. Cautions: a rule that trades every asset twice a day pays the spread at the open, when it is widest, so results before costs say little; the paper is ten years old. The authors' reason is that the trade is paid for supplying liquidity at the open in each asset class, so the losing side is whoever pushed the price overnight and needs to trade at the open. Related here: `ssrn_5807282` (the same reversal in one index's first half hour) and the built-in gap trigger."
