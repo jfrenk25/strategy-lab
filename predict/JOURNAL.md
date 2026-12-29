@@ -447,3 +447,18 @@ Append-only. Every rule tested is logged here with its verdict.
 - **Checks on made-up data:** hand-built cases pass. A fair pair of markets fails both speeds. A planted lasting gap is found. A first version of the planted gap (one market 8 seconds late) did not pass, so the test was changed to a lasting gap. The rules were not touched. A second program agrees on 3,744 orders.
 - **Next:** a pipeline trial on the two excluded days, counts only, then the one run.
 - **Trial (job 52431098013):** 12 of 12 hours paired, 306,670 trades, 155 of 168 minutes with quotes, no errors. At least one side won in every pair.
+
+### 2026-12-29 · Study 14 result: both speeds FAIL, the idea is closed (attempts 99 and 100)
+- **The run (job 52431390267):** 8,293 hours used, 323 skipped because a market was missing (mostly 6 to 9 a.m. UTC, and January), no errors. In every hour at least one side of every pair won, so the pairing is right.
+- **Part A, the count:** 108,849 minutes with quotes. A gap above zero after both fees in 0.50% of minutes, 1 cent or more in 0.16%. 23% of the 1-cent gaps were still there a minute later. None of 1 cent or more in November or December.
+- **Part B, bar 3.72:** 4,856 orders. 0.25 seconds: +3.07 cents a contract, t 2.80. 1 second: +3.01 cents, t 2.57. Both fail on the t-stat only.
+- **Both sides filled** on 865 orders (0.25 s) and 592 (1 s), +6.5 cents a pair, none lost. In dollars, one contract each: $56.24 and $38.95 for the year. Median size on offer about 5 contracts. Full pairs a month at 0.25 s: 172 in August, 25 in October, 7 in November, 5 in December.
+- **One side filled** on about 3,000 orders. Those made $51 and $41, a bet on bitcoin's direction, about 2 standard errors above zero.
+- **Checks:** the second program matched on 23 of 23 stored hours, but those held only 7 orders (3,744 matched on made-up data). The fixed rule picked 24 hours and one had been skipped. The t-stats were recomputed separately and agree.
+- **Against the expected result:** gaps under 1% of minutes and both speeds failing were right. Single sides were expected to lose and did not.
+- **Count:** 100 attempts used.
+
+### 2026-12-29 · alphadesk's audit, second opinion (no attempt used)
+- Jeff asked for github.com/helicerat/alphadesk (commit c3eb8f6) to be used. Its code was read, its self-test passed 13 of 13, and `alphadesk audit` was run on daily results. It says how often luck alone would look as good, given the number of tries.
+- **Study 14:** luck explains it 25% (0.25 s) and 35% (1 s) of the time at 100 tries.
+- **Bitcoin favourite, first in line (Study 9), 94 tries:** luck under 1%, deflated Sharpe 0.93 against its bar of 0.95. It still can't be traded: Measurement 11 landed near the back of the line.
