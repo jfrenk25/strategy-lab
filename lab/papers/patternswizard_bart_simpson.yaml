@@ -1,0 +1,37 @@
+id: patternswizard_bart_simpson
+title: "Bart Simpson pattern explained: tested on 6 markets"
+authors: "Amaury (PatternsWizard)"
+published: "2022-03-10"      # page metadata; statistics updated 23 November 2026
+url: "https://patternswizard.com/bart-simpson-pattern/"
+found: "2026-12-30"
+status: extracted
+market: "Crypto, forex, US stocks, ETFs, indices and commodities"
+timeframe: "Daily bars for the headline numbers; 1-hour and 4-hour bars for crypto and forex. Held to a stop, a target or 100 bars"
+data_needed:
+  - "Open, high, low and close bars of one market"
+testable_here: true
+why_not: ""
+missing_data: []
+formulas:
+  - name: "Spike"
+    definition: "rise = top - last confirmed swing low; rise >= 3 ATR, over at least 3 bars, and rise / bars >= 0.5 ATR"
+    variables: "ATR: average true range (the page gives no length). Swing points are turns of 2, 4 or 8 ATR; how a turn is confirmed is not stated."
+  - name: "Plateau"
+    definition: "starts at the first bar within 0.10 x rise of the top; lasts 1 to 3 times as long as the rise; never dips more than 0.50 x rise below the top; mean(high - low) of its bars < 1 ATR; a straight line fitted to its closes moves less than 0.10 x rise end to end"
+    variables: "The bullish shape is the mirror image after a fall of 3 ATR or more."
+rules:
+  entry_long: "Mirror image: at the first close above the plateau's highest high after a fast fall."
+  entry_short: "At the first close below the plateau's lowest low."
+  exit: "Stop at the top of the spike (bottom, for longs). Target at 2 times the risk. Otherwise the close after 100 bars. If one bar touches both, the loss is counted."
+  holding_period: "Up to 100 bars"
+reported_results:
+  sample_period: "1971 to 2026"
+  markets: "Six asset classes, 17,470 cases on daily bars"
+  headline: "Bearish shape, daily: target hit 24.9% of the time against 25.2% on random dates, -0.19 R a trade against -0.18 R. Bullish: 35.9% against 35.6%. Bearish on 1-hour crypto: -0.03 R against +0.03 R. The page's verdict: no edge over random dates."
+  costs_included: "No fees or slippage"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: pending
+may_stop_working: ""
+notes: "Not coded. The lab holds the bars, but the trade leaves by a stop at the pattern's own top and a 100-bar time limit, which the signal engine does not do (it leaves by an ATR stop or target), and the rule was not bent to fit. The source itself reports no edge before costs. A trigger was written from the detection rule (swing sizes 2, 4 and 8 ATR, with a 24-bar ATR and a close-confirmed swing added by the lab) and counted before any check: 566, 251 and 33 firings on fifteen markets in the screen years, too few to screen, so the file was deleted unregistered and the page's numbers were not loosened. The stop, target and time-limit details came from the reader's summary of the cut-off part of the page; the detection rule was read word for word."

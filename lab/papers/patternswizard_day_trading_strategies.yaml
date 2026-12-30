@@ -1,0 +1,38 @@
+id: patternswizard_day_trading_strategies
+title: "5 Day Trading Strategies for Beginners and What Testing Shows"
+authors: "PatternsWizard"
+published: "2024-03-20"      # page metadata; checked and last changed 2 November 2026
+url: "https://patternswizard.com/day-trading-strategies/"
+found: "2026-12-30"
+status: extracted
+market: "EURUSD and GBPUSD (London range break); 25 currency pairs and 10 coins (morning momentum)"
+timeframe: "1-hour bars; trades opened and closed at set hours inside one day"
+data_needed:
+  - "1-hour bars of EURUSD and GBPUSD"
+  - "1-hour bars of 25 currency pairs and of 10 coins, for the morning-momentum test"
+testable_here: true
+why_not: ""
+missing_data: []
+formulas:
+  - name: "London range"
+    definition: "range high = highest high, range low = lowest low, from midnight to 08:00 London time"
+    variables: "R = range high - range low, the risk of one trade."
+  - name: "Morning move"
+    definition: "currencies: price change from 08:00 to 12:00 London; coins: from 00:00 to 12:00 UTC. Strong morning: larger than the average of the last 20 mornings"
+    variables: ""
+rules:
+  entry_long: "Range break: on the first bar between 08:00 and 12:00 London whose high crosses the range high, buy at the range high (at the bar's open if it opened above). Skip the day if that bar crosses both sides. Momentum: buy at the noon close after an up morning."
+  entry_short: "The mirror image of each."
+  exit: "Range break: stop at the other side of the range, target 1 R, otherwise the 16:00 close. Momentum: no stop; currencies leave at the close of the hour ending 16:00 New York, coins at midnight UTC."
+  holding_period: "Hours, inside one day"
+reported_results:
+  sample_period: "Currencies 2012 to October 2026; coins September 2017 to October 2026"
+  markets: "EURUSD 3,277 trades and GBPUSD 3,359 trades (range break); 92,255 pair-days and 29,724 coin-days (momentum)"
+  headline: "Range break before costs: EURUSD +1.79 pips a trade, GBPUSD +2.65; with 2 pips of cost -0.21 and +0.65; EURUSD lost in 2016, 2018 and 2019. Momentum: currencies -0.25 USD per 10,000 before costs; coins +0.11% a trade before and -0.09% after a 0.20% cost."
+  costs_included: "Yes: 2 pips a trade (range break), 0.03% and 0.20% a round trip (momentum)"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: pending
+may_stop_working: ""
+notes: "Not coded. The lab holds hourly EURUSD and GBPUSD, but both rules leave at a set clock time and the range break enters at a price level inside the bar with a stop at the range's far side; neither lab engine does that, and the rules were not bent to fit. The source's own result is the caution: the range break earns about one spread before costs and nothing clear after, and the coin momentum is smaller than its cost. Against the lab's table (about 1.3 pips a round trip on EURUSD) the EURUSD rule would keep about half a pip a trade if the source's figure held. The page's other three items (pullback, scalping, news) state no rule with numbers. No trigger: a break of the overnight range in London hours is the built-in breakout or session_open under a session filter. The lab's clock-rule study (study 13) is closed and is not re-run."

@@ -1,0 +1,39 @@
+id: fxbacktest_gold_strategies
+title: "Gold Trading Strategies: XAUUSD Setups With Real Results"
+authors: "fxbacktest.app (no author named)"
+published: "2026-12-30"      # the page shows no date; this is the day the stored copy was read
+url: "https://fxbacktest.app/gold-trading-strategies/"
+found: "2026-12-30"
+status: cant_test
+market: "Gold (XAUUSD)"
+timeframe: "1-hour bars (inside-bar break) and 1-minute bars (opening range break); every trade is closed by 16:00 New York"
+data_needed:
+  - "1-hour bars of gold"
+  - "1-minute bars of gold around 09:30 New York"
+  - "The 14-day average daily range of gold"
+testable_here: false
+why_not: "The rule that shows a gain before costs needs 1-minute bars; the lab's tracks read 1-hour bars only."
+missing_data: [one_minute_bars]
+formulas:
+  - name: "Inside bar"
+    definition: "high <= mother high and low >= mother low, where the mother bar is the bar before it"
+    variables: "Stop distance = mother high - mother low; it must lie between 0.05 and 0.5 of the 14-day average daily range."
+  - name: "Opening range"
+    definition: "the high and low of the one-minute bar at 09:30 New York"
+    variables: "R = that bar's high minus its low."
+rules:
+  entry_long: "Inside bar: a bar opening between 03:00 and 11:00 New York closes above the mother bar's high; buy at the next open. Opening range: buy at the range high on the first one-minute bar from 09:31 to 09:59 that trades through it."
+  entry_short: "The mirror image of each."
+  exit: "Stop at the other end of the mother bar or of the range. Target at 2 times the risk. Otherwise close at 16:00 New York. One trade at a time; one a weekday for the opening range."
+  holding_period: "Minutes to hours, inside one day"
+reported_results:
+  sample_period: "January 2016 to September 2026"
+  markets: "Gold"
+  headline: "Inside bar: 593 trades, 37.8% winners, -16.6 R in all before costs; random bars with the same stop and target made +5.7 R; the page says no edge. Opening range: 2,773 trades, 36.5% winners, +258.9 R before costs (+0.093 R a trade); a random one-minute range made +215.1 R; a 0.61 USD spread cut the last year's +41.9 R to +9.1 R."
+  costs_included: "No, except the one-year spread check"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: cant_test
+may_stop_working: ""
+notes: "Two rules on one page. The hourly inside-bar break could be read from the lab's gold bars, but it leaves at a clock time with a stop at the mother bar's far end, which the signal engine does not do, and the page itself finds it worse than random entries, so it was not coded. The opening range rule needs 1-minute bars. Its own control is the caution: a randomly placed one-minute range earned about five sixths as much, so most of the gain is gold's upward drift in those hours with a 2-to-1 exit, and a normal spread removed most of what was left. The lab's own opening-range studies on 1-minute bars (studies 1 to 5) were all rejected and are closed. No trigger: an inside-bar break is already in the catalogue (double_inside, strong_bar_inside, hikkake) and the opening range is opening_range_break."

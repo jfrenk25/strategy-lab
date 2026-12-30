@@ -1,0 +1,37 @@
+id: patternswizard_dead_cat_bounce
+title: "Dead cat bounce: how to trade it, tested on 6 markets"
+authors: "PatternsWizard"
+published: "2020-08-06"      # page metadata; statistics updated 23 November 2026
+url: "https://patternswizard.com/dead-cat-bounce/"
+found: "2026-12-30"
+status: extracted
+market: "Crypto, forex, US stocks, ETFs, indices and commodities"
+timeframe: "Daily bars for the headline numbers; 1-hour bars for crypto and forex. Held to a stop or a target"
+data_needed:
+  - "Open, high, low and close bars of one market"
+testable_here: true
+why_not: ""
+missing_data: []
+formulas:
+  - name: "Sell-off"
+    definition: "drop = peak - low; drop >= 4 ATR and drop / bars >= 0.5 ATR"
+    variables: "ATR: average true range (no length given). Peak and low are swing points, turns of 2, 4 or 8 ATR, at least 3 bars apart."
+  - name: "Bounce"
+    definition: "bounce high - low <= 0.5 x drop, and the bounce lasts at most 3 times as many bars as the drop"
+    variables: ""
+rules:
+  entry_long: ""
+  entry_short: "At a close below the low of the drop. A close above the bounce's high before that cancels the setup."
+  exit: "Stop at the top of the bounce. Target at 2 times the risk."
+  holding_period: "Not stated on this page beyond stop and target"
+reported_results:
+  sample_period: "Not stated on this page; the site's data runs to October 2026"
+  markets: "Six asset classes; 4,614 cases on daily bars, 5,340 on 1-hour crypto, 1,463 on 1-hour forex"
+  headline: "Daily: target hit 20.7% against 21.3% on random dates, -0.24 R a trade against -0.19 R. 1-hour crypto: -0.06 R against 0.00 R. 1-hour forex: -0.04 R against -0.01 R. Daily ETFs: -0.46 R against -0.12 R. The page's verdict: no clear edge."
+  costs_included: "No fees or slippage"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: pending
+may_stop_working: ""
+notes: "Not coded. The lab holds the bars, but the trade's stop sits at the pattern's own bounce high, which the signal engine does not do (it leaves by an ATR stop or target), and the rule was not bent to fit. The source reports a small loss against random dates before any cost. The page is short-only; it states no long side. A trigger was written from the detection rule (with a 24-bar ATR, a close-confirmed swing and a mirrored long side added by the lab) and counted before any check: 270, 30 and 3 firings on fifteen markets in the screen years for swing sizes of 2, 4 and 8 ATR, far too few to screen. It was deleted unregistered and the page's numbers were not loosened. The page's headline box and its table disagree on how often the target was reached (51.2% against 20.7%); the table's figures are used here."
