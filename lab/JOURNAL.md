@@ -4596,3 +4596,21 @@ Attempt counter starts at 96.
 ### 2026-12-29 · forward watch · 1 ideas registered
 - `amax_bubble_k10_train200.follow.high_vol.asia.stop3_rr2.5`
 - Forward trades count from 2026-12-30 00:00 UTC. Verdict at 200 trades. Rules: "Forward watch" in `LAB_RULES.md`.
+
+### 2026-12-31 · screen survivor 575 · `pw_key_reversal_n10.fade.high_vol.ny.stop2_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id 0f8d687a85). No stated reason.
+- Screen years: 554 trades, profit factor 1.17, t-stat 1.66
+- Confirm years: 415 trades, profit factor 1.09, +28.1R, t-stat 0.84 (needed 3.75); markets 10 of 15; double-cost profit factor 1.02; beats 91% of random entries
+- Failed: profit factor >= 1.15; beats 95% of random entries; t-stat >= 3.75 (bar for survivor 575)
+
+### 2026-12-31 · screen survivor 576 · `pw_key_reversal_n10.fade.with_trend.ny.stop2_rr2.5` · REJECT
+- Source: machine-built from parts (screen catalogue, id f09b153f65). No stated reason.
+- Screen years: 655 trades, profit factor 1.16, t-stat 1.72
+- Confirm years: 498 trades, profit factor 1.08, +30.7R, t-stat 0.83 (needed 3.75); markets 8 of 15; double-cost profit factor 1.00; beats 86% of random entries
+- Failed: profit factor >= 1.15; profit factor > 1 at double costs; beats 95% of random entries; t-stat >= 3.75 (bar for survivor 576)
+
+### 2026-12-31 · screen batch · 320 ideas
+- New triggers registered: pw_j_hook, pw_key_reversal.
+- Passed the screen: 2. Confirmed on unseen years: 0. Candidates: 0.
+- Totals under version 4: 33120 of 33120 catalogue ideas screened, 421 survivors (576 with the 155 from earlier versions, which set the bar), 0 confirmed, 0 candidates.
+- Every screened idea is in `lab/screen/log.csv`.

@@ -1,0 +1,40 @@
+id: patternswizard_trendlines
+title: "Trendlines: How to Draw Them by Rule and Trade a Break"
+authors: "Amaury (PatternsWizard)"
+published: "2026-10-28"      # last day of the page's sample; the page's first date was not read
+url: "https://patternswizard.com/trendlines/"
+found: "2026-12-31"
+status: extracted
+market: "15 stock indices and 46 ETFs"
+timeframe: "Daily bars. Measured 5 and 20 sessions after the break; a second test holds 20 bars"
+data_needed:
+  - "Open, high, low and close bars of one market, on a log scale"
+testable_here: true
+why_not: ""
+missing_data: []
+formulas:
+  - name: "Swing point"
+    definition: "swing high: a bar whose high is above the highs of the 10 bars before and the 10 bars after it (swing low: the reverse). It is known only 10 bars later."
+    variables: "The page's second test uses 5 bars each side."
+  - name: "Line"
+    definition: "a down line joins the latest swing high to the nearest earlier, higher swing high at most 250 sessions back, with no high between them above the line, drawn on log prices. An up line does the same with swing lows."
+    variables: ""
+  - name: "Third touch"
+    definition: "after a close more than 1 ATR(14, Wilder) away from the line, the first bar whose high comes within 0.25 ATR of a down line (low, for an up line) while its close stays on the right side. A wick through the line by more than 0.25 ATR before that drops the line."
+    variables: "ATR(14, Wilder): Wilder's 14-day average true range."
+rules:
+  entry_long: "At the first close above a down line, within 250 sessions of its third touch."
+  entry_short: "At the first close below an up line, within 250 sessions of its third touch."
+  exit: "None for the main test, which measures the next 5 and 20 sessions. The second test leaves after 20 bars."
+  holding_period: "20 sessions"
+reported_results:
+  sample_period: "1970-01-02 to 2026-10-28"
+  markets: "61 indices and ETFs: 13,909 lines, 7,134 with a third touch, 6,555 breaks"
+  headline: "After an upward break: +0.74% in 20 sessions against +0.70% on random days, judged no edge. After a downward break prices still rose, +1.04% against +0.72%. Half of the breaks closed back across the line within 5 sessions. Second test (5-bar swings, 20-bar hold): -0.14% against the market after costs for upward breaks, -0.03% for downward ones."
+  costs_included: "The second test is after costs (amount not read); the main test has none"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: pending
+may_stop_working: ""
+notes: "Not coded. The lab holds the bars, but the trade is measured by a set holding time of 20 bars, which the signal engine does not do, and the source reports no edge. No trigger was written: a line through two swing points broken by a close is the registered `td_line_break`, and the three-touch version needs swings 10 bars each side plus a third touch, a multi-swing shape of the kind that has been too rare on 1-hour bars. The page's text and a chart caption disagree on the count of confirmed lines (7,134 against 7,112)."

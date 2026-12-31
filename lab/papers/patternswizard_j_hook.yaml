@@ -1,0 +1,37 @@
+id: patternswizard_j_hook
+title: "J hook pattern explained: tested on 6 markets"
+authors: "Amaury (PatternsWizard)"
+published: "2026-11-23"      # date of the page's statistics; the page's first date was not read
+url: "https://patternswizard.com/j-hook-pattern/"
+found: "2026-12-31"
+status: extracted
+market: "Crypto, forex, US stocks, ETFs, indices and commodities"
+timeframe: "Daily bars. Held to a stop at the pause's low or a target at twice the risk"
+data_needed:
+  - "Open, high, low and close bars of one market"
+testable_here: true
+why_not: ""
+missing_data: []
+formulas:
+  - name: "Advance"
+    definition: "advance = H - L10, where H is the highest high of the 9 bars before the signal bar, made 4 to 9 bars ago, and L10 is the lowest low of the 10 bars ending at H. Needs advance >= 4 x ATR(14) and at least 3 bars from L10 to H."
+    variables: "ATR(14): 14-bar average true range. The page says the textbook has no numbers and these are its own."
+  - name: "Pause"
+    definition: "the 3 to 8 bars after H: lowest low > H - 0.5 x advance, and no close below the 20-bar average of closes"
+    variables: "The bearish shape is the mirror image after a fall of 4 ATR or more."
+rules:
+  entry_long: "When a bar closes above the previous bar's high after such a pause."
+  entry_short: "Mirror image: a close below the previous bar's low after a shallow rebound that never closed above the 20-bar average."
+  exit: "Stop at the lowest low of the pause (highest high of the rebound for shorts). Target at 2 times the risk."
+  holding_period: "Not stated beyond the stop and target"
+reported_results:
+  sample_period: "1970 to 2026"
+  markets: "Six asset classes, daily bars: 62,017 bullish cases on 2,159 assets, 48,436 bearish cases on 2,321 assets"
+  headline: "Bullish: target hit 37.3% of the time against 37.4% on random dates, +0.12 R against +0.12 R. Bearish: 16.6% against 16.3%; over 10 bars prices fell less often than on random dates (44.8% against 46.8%). The page's verdict: no clear edge."
+  costs_included: "No fees or slippage stated"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: pending
+may_stop_working: ""
+notes: "Not coded as a main-track idea. The lab holds the bars, but the trade leaves by a stop at the pattern's own low, which the signal engine does not do (it leaves by an ATR stop or target), and the rule was not bent to fit. The source itself reports no edge before costs. The detection rule alone was registered as the screen trigger `pw_j_hook` on 2026-12-31, where the screen applies its own exits; that is a screen result, not a test of this page's trade. The page's summary box and its tables disagree on one figure (24.1% against 37.3% for the bullish target rate); the tables were used."

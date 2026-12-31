@@ -1,0 +1,37 @@
+id: patternswizard_key_reversal
+title: "Key reversal bar pattern: tested on 6 markets"
+authors: "Amaury (PatternsWizard)"
+published: "2026-11-23"      # date of the page's statistics; the page's first date was not read
+url: "https://patternswizard.com/key-reversal-bar-pattern/"
+found: "2026-12-31"
+status: extracted
+market: "Crypto, forex, US stocks, ETFs, indices and commodities"
+timeframe: "Daily bars for the headline numbers; hourly crypto is mentioned. Held to a stop or a target at twice the risk"
+data_needed:
+  - "Open, high, low and close bars of one market"
+testable_here: true
+why_not: ""
+missing_data: []
+formulas:
+  - name: "Bullish key reversal bar"
+    definition: "high > previous high and low < previous low; low < lowest low of the previous 10 bars; (high - low) >= average (high - low) of those 10 bars; close > each of the two previous closes"
+    variables: "The bearish bar is the mirror image at the highest high of the previous 10 bars, closing below the two previous closes."
+  - name: "Prior move"
+    definition: "close of the bar before <= close 10 bars earlier - 1 ATR, and that close lies in the lower half of the last 40 closes (mirror image for the bearish bar)"
+    variables: "ATR: average true range; the page gives no length. How 'lower half' is measured (median or midpoint) is not stated."
+rules:
+  entry_long: "After a bullish key reversal bar that follows a fall."
+  entry_short: "After a bearish key reversal bar that follows a rise."
+  exit: "A trade with the target at 2 times the risk. Where the stop sits was not in the part of the page that was read."
+  holding_period: "Not stated; the page also measures the move over the next 10 bars"
+reported_results:
+  sample_period: "1970 to 2026"
+  markets: "Six asset classes, daily bars: 23,281 bullish cases on 2,235 assets, 39,867 bearish cases on 2,216 assets"
+  headline: "Bullish: target hit 38.4% of the time against 36.0% on random dates, +0.18 R against +0.10 R, judged no clear edge. Bearish: 27.8% against 28.5%, -0.16 R against -0.14 R, no clear edge. On hourly crypto the bearish bar was followed by a small move the wrong way."
+  costs_included: "No fees or slippage stated"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: pending
+may_stop_working: ""
+notes: "Not coded as a main-track idea: the page's stop was not read, so the trade cannot be written as stated, and the source itself reports no clear edge before costs. The detection rule alone was registered as the screen trigger `pw_key_reversal` on 2026-12-31, with a 14-bar ATR and the median of 40 closes added by the lab; that is a screen result, not a test of this page's trade."

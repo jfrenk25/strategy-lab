@@ -1,0 +1,34 @@
+id: patternswizard_v_pattern
+title: "V pattern trading strategy: tested on 6 markets"
+authors: "Amaury (PatternsWizard)"
+published: "2026-11-23"      # date of the page's statistics; the page's first date was not read
+url: "https://patternswizard.com/v-bottom-pattern/"
+found: "2026-12-31"
+status: extracted
+market: "Crypto, forex, US stocks, ETFs, indices and commodities"
+timeframe: "Daily bars. Held to a stop or a target at twice the risk"
+data_needed:
+  - "Open, high, low and close bars of one market"
+testable_here: true
+why_not: ""
+missing_data: []
+formulas:
+  - name: "V bottom"
+    definition: "a fall of depth D >= 4 ATR over N >= 5 bars with D / N >= 0.5 ATR, followed by a close above the price where the fall began within 1.5 x N bars of the low"
+    variables: "ATR: average true range (no length given). How the start and the low of the fall are located is not stated in the part read. The V top is the mirror image after a rally."
+rules:
+  entry_long: "At the close that takes back the start of the fall, inside the time limit. With no such close there is no pattern."
+  entry_short: "Mirror image: a close below the start of a fast rally within 1.5 times its length."
+  exit: "A trade with the target at 2 times the risk; the stop's place was not in the part of the page that was read."
+  holding_period: "Not stated; the page also measures the move over the next 10 bars"
+reported_results:
+  sample_period: "1970 to 2026"
+  markets: "Six asset classes, daily bars: 4,689 V bottoms on 1,518 assets, 4,738 V tops on 1,563 assets"
+  headline: "V bottom: up after 10 bars 54.2% of the time against 54.1% on random dates, with an average move 0.49% worse than random; target hit 24.9% against 26.0%. V top: target hit 11.3% against 12.2%. Only 12% of fast falls completed the V. The page's verdict: no edge, and the bottom did worse than chance over 10 bars."
+  costs_included: "No fees or slippage stated"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: pending
+may_stop_working: ""
+notes: "Not coded. The page's stop and the way it finds the start of the fall were not read, so the trade cannot be written as stated, and the source reports no edge before costs. No trigger was written either: the page counts about 9,400 cases in roughly 7.5 million daily bars, which on the lab's fifteen markets in the screen years would be about 200 firings, too few to screen. Not the registered `v_pivot`, which is a three-bar V."

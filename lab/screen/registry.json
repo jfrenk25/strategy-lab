@@ -2169,5 +2169,33 @@
   ],
   "timed": false,
   "universe": "fifteen"
+ },
+ {
+  "name": "pw_j_hook",
+  "hash": "840e0529246a",
+  "added": "2026-12-31",
+  "source": "PatternsWizard, \"J hook pattern explained: tested on 6 markets\", https://patternswizard.com/j-hook-pattern/",
+  "summary": "+1 when a rise of `adv` ATR or more peaked 4 to 9 bars ago, the pause since gave back less than half of it and never closed under the 20-bar average, and this bar closes above the previous bar's high; -1 for the mirror image.",
+  "variants": [
+   {
+    "adv": 4.0
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
+ },
+ {
+  "name": "pw_key_reversal",
+  "hash": "df87c1669c2b",
+  "added": "2026-12-31",
+  "source": "PatternsWizard, \"Key reversal bar pattern: tested on 6 markets\", https://patternswizard.com/key-reversal-bar-pattern/",
+  "summary": "+1 when, after a fall of 1 ATR or more over 10 bars, an outside bar makes the lowest low of the previous `n` bars, is at least as wide as their average and closes above the two closes before it; -1 for the mirror image after a rise.",
+  "variants": [
+   {
+    "n": 10
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
  }
 ]
