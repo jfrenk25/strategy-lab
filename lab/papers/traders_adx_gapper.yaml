@@ -1,0 +1,41 @@
+id: traders_adx_gapper
+title: "Short-Term Pattern: ADX Gapper"
+authors: "Paolo Pezzutti (Traders.com Advantage), restating a setup from Raschke and Connors, 'Street Smarts' (1995)"
+published: "2005-12-15"
+url: "http://technical.traders.com/tradersonline/display.asp?art=2794"
+found: "2027-01-01"
+status: extracted
+market: "Stocks and futures with a daily opening gap (the example is Microsoft in 1999)"
+timeframe: "Daily bars; a short-term trade, closed the same day or carried overnight after a strong close"
+data_needed:
+  - "daily open, high, low and close"
+  - "prices inside the day, to fill a resting order near yesterday's low or high"
+testable_here: true
+why_not: ""
+missing_data: []
+formulas:
+  - name: "Trend strength"
+    definition: "ADX(12) > 30"
+    variables: "ADX(12): Wilder's average directional index over 12 days."
+  - name: "Trend direction"
+    definition: "Buy side: +DI(28) > -DI(28). Sell side: the opposite."
+    variables: "+DI and -DI: Wilder's directional indicators over 28 days."
+  - name: "Gap against the trend"
+    definition: "Buy side: Open[t] < Low[t-1]. Sell side: Open[t] > High[t-1]."
+    variables: "t: today. The sell side is described only as the opposite."
+rules:
+  entry_long: "With ADX(12) above 30 and +DI above -DI, when today opens below yesterday's low, place a buy stop around yesterday's low (the offset is not stated)."
+  entry_short: "The opposite: a strong downtrend, an open above yesterday's high, a sell stop around yesterday's high."
+  exit: "A stop below today's low once filled (above today's high for shorts); then a trailing stop, left to the trader."
+  holding_period: "Not fixed: the day of entry, or overnight after a strong close"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "One chart: Microsoft, 1999"
+  markets: "One stock"
+  headline: "None. One chart shows three setups in two months; no statistics."
+  costs_included: "Not stated"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: pending
+may_stop_working: ""
+notes: "Read on 2027-01-01 through the page-reading helper, in its own words; the book was not opened. NOT coded for the main track: the entry is a resting order inside the day and the exit is a discretionary trailing stop, which the lab's signal engine does not have, and the article reports no result. It also needs a market that opens with a gap, which rules out the lab's currency and crypto bars. No reason is given beyond 'a pullback in a strong trend', and no loser is named. Not written as a screen trigger: it is an indicator filter (ADX and DI, a closed class) on top of the built-in gap."

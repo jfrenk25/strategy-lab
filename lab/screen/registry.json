@@ -2197,5 +2197,33 @@
   ],
   "timed": false,
   "universe": "fifteen"
+ },
+ {
+  "name": "hoffman_irb",
+  "hash": "55adb3ea7337",
+  "added": "2027-01-01",
+  "source": "WH SelfInvest, \"Rob Hoffman IRB (Inventory Retracement Bar)\", https://www.whselfinvest.de/en-de/trading-platform/trader-tools/technical-analysis/13-rob-hoffman-irb-inventory-retracement-bar",
+  "summary": "+1 on the first bar that trades above the high of the latest bar whose open and close both sit at least `pct` of its range below its high; -1 on the first bar that trades below the low of the latest bar whose open and close both sit at least `pct` of its range above its low.",
+  "variants": [
+   {
+    "pct": 0.45
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
+ },
+ {
+  "name": "oxford_false_breakout",
+  "hash": "5a41a0cfcfcf",
+  "added": "2027-01-01",
+  "source": "Oxford Strat R&D, \"False Breakout | Trading Strategy (Setup & Exit 1 and 2)\", https://oxfordstrat.com/trading-strategies/false-breakout-1/ (after Wyckoff, Williams and Connors)",
+  "summary": "+1 when, within 4 bars after a bar that closed at or below the lowest low of the `n` bars before it (a low set at least 5 bars earlier), a bar trades above that breakout bar's high; -1 for the mirror image.",
+  "variants": [
+   {
+    "n": 20
+   }
+  ],
+  "timed": false,
+  "universe": "fifteen"
  }
 ]

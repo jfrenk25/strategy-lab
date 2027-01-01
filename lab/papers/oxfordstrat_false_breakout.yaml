@@ -1,0 +1,41 @@
+id: oxfordstrat_false_breakout
+title: "False Breakout | Trading Strategy (Setup & Exit 1 and Setup & Exit 2)"
+authors: "Oxford Strat R&D pages; they credit the entry to Richard Wyckoff and Larry Williams and the setup to Laurence Connors"
+published: "2012-08-09"
+url: "https://oxfordstrat.com/trading-strategies/false-breakout-1/"
+found: "2027-01-01"
+status: extracted
+market: "42 US futures: commodities, currencies, interest rates and equity indexes"
+timeframe: "Daily bars; held a set number of days (1 to 40, swept) or until a second channel is broken"
+data_needed:
+  - "daily open, high, low and close"
+  - "prices inside the entry day, to fill a resting order at the breakout bar's high or low"
+testable_here: true
+why_not: ""
+missing_data: []
+formulas:
+  - name: "Long setup"
+    definition: "Low[b] < LL and Close[b] <= LL, where LL = min(Low[b-N] .. Low[b-1]) and LL was set at bar b-5 or earlier"
+    variables: "b: the breakout bar. N: Channel_#1, default 20 bars, swept from 10 to 100. LL: the lowest low of the N bars before b."
+  - name: "Short setup"
+    definition: "High[b] > HH and Close[b] >= HH, where HH = max(High[b-N] .. High[b-1]) and HH was set at bar b-5 or earlier"
+    variables: "HH: the highest high of the N bars before b."
+  - name: "Protective stop"
+    definition: "Long: Entry - 6 * ATR(20). Short: Entry + 6 * ATR(20)"
+    variables: "ATR(20): the 20-day average true range."
+rules:
+  entry_long: "From the bar after a long setup, a resting buy order one tick above the breakout bar's high. It must fill less than 5 bars after the breakout bar."
+  entry_short: "The mirror image: a resting sell order one tick below the breakout bar's low, inside the same window."
+  exit: "Version 1: the close of the n-th day (n = Time_Index, 1 to 40). Version 2: a stop one tick beyond the lowest low (highest high for shorts) of the last Channel_#2 bars (1 to 40). Both also list a 'quick exit' stop one tick beyond the extreme between setup and entry and the 6 ATR stop. The pages do not say how the exits rank."
+  holding_period: "Days; not fixed (both exit lengths are swept and no default is given)"
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: "1980-01-01 to 2011-12-31"
+  markets: "42 US futures"
+  headline: "No figures in the text (results are in charts the helper could not read). Both pages rate the idea C on their A to D scale."
+  costs_included: "One chart with no costs, one with 50 USD per round turn"
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: pending
+may_stop_working: ""
+notes: "Read on 2027-01-01 through the page-reading helper, in its own words; pages 1 and 2 share the setup and entry and differ only in the exit. NOT coded for the main track: the entry is a resting order inside the day, the exits are a set number of days or a second channel plus a stop behind the setup, none of which the lab's signal engine has, and no default is given for either exit length, so there is no single rule to run as written. The pages give no reason and name no loser. Earlier sessions ruled this page out by its title as the built-in sweep; read in full it differs (the breakout bar must close beyond the old extreme and the turn comes up to four bars later), so the event was written as the screen trigger `oxford_false_breakout` on 1-hour bars. That is not a test of this rule on daily bars."

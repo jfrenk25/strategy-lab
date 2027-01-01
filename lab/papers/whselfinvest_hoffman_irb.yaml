@@ -1,0 +1,38 @@
+id: whselfinvest_hoffman_irb
+title: "Rob Hoffman IRB (Inventory Retracement Bar)"
+authors: "WH SelfInvest platform help page, on a setup credited to the trader Rob Hoffman"
+published: "2027-01-01"      # the page is undated; this is the day it was read
+url: "https://www.whselfinvest.de/en-de/trading-platform/trader-tools/technical-analysis/13-rob-hoffman-irb-inventory-retracement-bar"
+found: "2027-01-01"
+status: extracted
+market: "Not stated (chart examples only)"
+timeframe: "Usually daily bars; the page says 60 minutes or less is also used. Holding time not stated."
+data_needed:
+  - "open, high, low and close"
+  - "a definition of the trend, which the page does not give"
+testable_here: true
+why_not: ""
+missing_data: []
+formulas:
+  - name: "Inventory retracement bar in an uptrend"
+    definition: "High - max(Open, Close) >= 0.45 * (High - Low)"
+    variables: "The page says the bar opens and closes at least 45 percent below its high and names no denominator; the bar's own range is the lab's reading."
+  - name: "Inventory retracement bar in a downtrend"
+    definition: "min(Open, Close) - Low >= 0.45 * (High - Low)"
+    variables: "The mirror image, which the page implies and does not spell out."
+rules:
+  entry_long: "In an uptrend, after an inventory retracement bar, buy when price rises above that bar's high. The bar itself is a signal to wait. A newer such bar before the break replaces the older one."
+  entry_short: "In a downtrend, the mirror image: sell when price falls below the bar's low."
+  exit: "Not given. The page says a complete strategy needs Hoffman's own stop management and does not describe it."
+  holding_period: ""
+reported_results:            # as the authors state them, never the lab's numbers
+  sample_period: ""
+  markets: ""
+  headline: "None. The page shows chart examples and no statistics."
+  costs_included: ""
+idea: ""
+lab_markets: []
+lab_result: {}
+verdict: pending
+may_stop_working: ""
+notes: "Read on 2027-01-01 through the page-reading helper, in its own words. NOT coded for the main track: the page gives no trend definition, no stop, no target and no time limit, so there is no complete rule to run as written, and it reports no result. Other public descriptions add a moving average with a slope test; none was opened, so none is used. The page gives no reason and names no loser. The event (the break of the latest retracement bar's tip) was written as the screen trigger `hoffman_irb` on 1-hour bars, with the trend left to the screen's own regime filters. That is not a test of Hoffman's method."
